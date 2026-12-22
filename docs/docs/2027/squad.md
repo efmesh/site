@@ -114,7 +114,8 @@ A few more things to know:
 - **No squad yet?** Then `forest-chat` becomes your first position channel. That's why the EF settings keep `forest-chat` to about 90 meters, never exact. Remember that anyone with `forest-chat` can see that rough area.
 - **Position requests are different.** When someone asks for your location on a channel, your node replies at that channel's precision. If position is off on that channel, it doesn't reply.
 - **Order matters.** If you add channels by hand, or join a squad with "Add", your squad may end up below `forest-chat`. Your location then goes to `forest-chat` (about 90 meters, visible to anyone with that channel) and **not to your squad**. Move the squad up, or use the setup page to fix it.
-- **On the EF firmware** this is handled for you: your most precise channel (your squad) always gets your location, wherever it sits in the list, and other channels with position on get an occasional coarse copy.
+- **On the EF firmware** this is handled for you: your most precise channel (your squad) always gets your location, wherever it sits in the list. Every other channel with position on gets a copy every 30 minutes **at that channel's own precision**: `forest-chat` never finer than about 90 m, `chgme-squad` nothing at all, but any other channel set to precise gets your exact location.
+- **On stock firmware, precise means exact.** A public channel (`forest-chat`, `Weather`, channel 0) or `chgme-squad` set to precise gives your exact location to anyone who asks on it. The 2026 guide said **Precise Location: Enabled** for `forest-chat` and `Weather`; for 2027 turn that down. The setup page's checker flags it in red and fixes it.
 - **Firmware 2.7 or newer** is needed for this to work the way we describe.
 
 ---

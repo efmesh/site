@@ -43,7 +43,7 @@ meshtastic --configure ef27.yaml
 | **Device role** | `Client` | Router and Repeater roles flood a crowded mesh. Never use them at Forest. |
 | **Position on primary and Weather** | Off | Keeps your squad first in line for your position. See [where your position goes](squad.md#where-your-position-goes). |
 | **Position on your squad** | Exact, automatic | So your friends can find you. |
-| **Position on forest-chat** | About 90 m / 300 ft (19 bits) | Feeds the anonymous stage busy levels the EF bot gives on the mesh. Fine enough to tell small stages apart, never an exact pin. **`forest-chat` is a public channel: anyone with its key (printed below) can see your node in an area about 90 by 65 m (300 by 215 ft).** To stop that, set forest-chat position to off (0), or opt out on the setup page, which turns it off for you. (Turning off OK to MQTT alone only keeps you off our server.) On the EF firmware, forest-chat gets a coarse copy every 30 minutes, or sooner when you move into a different area, while your squad gets the exact one. On stock firmware only your first position channel (your squad) gets automatic updates, so forest-chat gets none. |
+| **Position on forest-chat** | About 90 m / 300 ft (19 bits) | Feeds the anonymous stage busy levels the EF bot gives on the mesh. Fine enough to tell small stages apart, never an exact pin. **`forest-chat` is a public channel: anyone with its key (printed below) can see your node in an area about 90 by 65 m (300 by 215 ft).** To stop that, set forest-chat position to off (0), or opt out on the setup page, which turns it off for you. (Turning off OK to MQTT alone only keeps you off our server.) On the EF firmware, forest-chat gets a copy at about 90 m every 30 minutes, or sooner when you move into a different area, while your squad gets the exact one. On stock firmware only your first position channel (your squad) gets automatic updates, so forest-chat gets none, but it still answers anyone who asks at whatever precision it's set to: **keep it at 19 bits or off, never precise** (see [Firmware](#firmware)). |
 | **Position broadcast** | Every 1 hour | A slow backup. Smart position does the real work. |
 | **Smart position** | On: at most every 5 minutes, after you move 200 meters | Updates your squad when you move, not when you're standing still, without filling the air with updates. |
 | **GPS update** | Every 30 seconds | Fresh fixes for your squad. We're testing 60 to 120 seconds to save battery. |
@@ -80,9 +80,19 @@ You need firmware **2.7 or newer**. Older nodes may not send your position to yo
 Each year we build an EF version of the official firmware from the same source code, with two changes:
 
 - **The public channel never carries locations.** The event setting built into Meshtastic stops your node sending its location on the public channel, and stops it relaying anyone else's there.
-- **Your squad always gets your exact location**, wherever the squad sits in your channel list. That fixes the "Add puts the squad at the bottom" problem. Other channels with position on, such as `forest-chat`, get only a coarse copy (about 90 m): every 30 minutes, or when you move into a different area, and never more than once every 15 minutes. These copies are position updates only, never text, and wait for a quiet moment on the air.
+- **Your squad always gets your exact location**, wherever the squad sits in your channel list. That fixes the "Add puts the squad at the bottom" problem. Every other channel with position on also gets a copy, **at that channel's own precision**: every 30 minutes, or when you move into a different area, and never more than once every 15 minutes. These copies are position updates only, never text, and wait for a quiet moment on the air.
+    - `forest-chat` never gets anything finer than about 90 m on the EF firmware, whatever it's set to.
+    - The sample squad `chgme-squad` never gets a position at all, because its key is public.
+    - Any **other** channel you set to precise (a second squad, a family channel) gets your **exact** location. Only turn position on for channels where you trust everyone.
 
 Stock firmware works fine at EF too. Just keep your squad as the first channel with position on (the setup page checks this for you).
+
+!!! danger "On stock firmware, a channel set to precise sends your exact location"
+    The 90 m limit on `forest-chat` is a setting on your node, not a lock. On stock firmware, if `forest-chat`, `Weather` or channel 0 is set to **precise**, your node sends your exact location there whenever someone asks for it, and automatically if that channel is first in your list. Anyone can read those channels, and so can anyone with the public `chgme-squad` key.
+
+    **If you followed the 2026 [Recommended Settings](../recommended-settings.md)**, they said **Precise Location: Enabled** for `forest-chat` and `Weather`. For 2027, change that: `forest-chat` to about 90 m (19 bits) or off, `Weather` off, and position off on `chgme-squad` (or delete it).
+
+    The checker on our setup page flags all of these in red and fixes them in one click: any public channel finer than about 90 m, and `chgme-squad` with position on. <!-- TODO: link efmesh.com/setup once it exists. -->
 
 ---
 
