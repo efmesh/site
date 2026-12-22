@@ -39,7 +39,7 @@ MQTT is a simple way for radios to pass what they hear to a server on the intern
 | Who | What they see |
 |:--|:--|
 | **Your squad** | Your exact spot, a few meters off at most. This goes over your private squad channel only. |
-| **Anyone with the `forest-chat` channel** | Your node in an area about 90 by 65 meters (roughly 300 by 215 feet), if you share position on `forest-chat`. The `forest-chat` key is public, so that can be anyone at the festival or anyone listening to the mesh. That's small enough to tell which stage you're near. Never your exact spot. |
+| **Anyone with the `forest-chat` channel** | Your node in an area about 90 by 65 meters (roughly 300 by 215 feet), if you share position on `forest-chat`. The `forest-chat` key is public, so that can be anyone at the festival or anyone listening to the mesh. That's small enough to tell which stage you're near. Never your exact spot, as long as `forest-chat` stays at the EF setting: on stock firmware, a `forest-chat` set to precise sends your exact spot (see [EF27 Settings](settings.md#firmware); our setup page checks this). |
 | **The EF Mesh server** | The same area, about 90 meters (300 feet). Never your exact spot. |
 | **The EF bot** | If you DM the EF bot on the mesh, it can tell you how busy a stage is ("Stage X: Busy"), a level built from anonymous counts. No names, no node IDs, no map. Nothing about stages or crowds is posted on our website. |
 
