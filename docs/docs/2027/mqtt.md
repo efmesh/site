@@ -69,15 +69,15 @@ Gateways forward packets from the **public channels only** (`MediumFast`, `fores
 
 **What we keep:**
 
-- **Your node's ID**, when one of our gateways last heard it, and which gateway that was.
-- **Your rough area (about 90 meters)**, only the latest one, if you share position on `forest-chat`. We don't keep a trail of where you've been.
-- **Signal numbers per gateway per hour** (how many packets, how strong, how many hops). These carry no node IDs.
+- **Your node's ID**, when a gateway last heard it, and which of **our camp gateways** last heard it. Gateways run by other attendees (phones and their nodes) are never named: we only note "a public gateway".
+- **Your rough area (about 90 meters)**, only the latest one, if your node shares position on a public channel: `forest-chat`, or channel 0 or `Weather` if you turned position on there. We don't keep a trail of where you've been.
+- **Signal numbers per hour** (how many packets, how strong, how many hops): per gateway for our own camp gateways, and one combined total for all public gateways. These carry no attendee node IDs.
 - **How many** messages are posted in each public channel each hour. We count them; **we never keep the text.**
-- For up to 6 hours: a scrambled fingerprint of each packet, so we count it once even when several gateways hear it. This holds no content.
+- For up to 6 hours: a short record of each packet so we count it once even when several gateways hear it: **your node's ID, the packet's number, when it was heard, the channel and the kind of packet** (position, text, telemetry...), plus a scrambled fingerprint. It holds no content: no text, no position. It does show when your node was sending, so we delete it after 6 hours.
 
 **What we don't keep:** message text, names you gave your node, battery or other health numbers, who can hear whom, or any history of your locations.
 
-The internet address (IP) of each gateway is seen when it connects, as with any website. We don't log it. Our firewall briefly remembers an address only to block floods.
+The internet address (IP) of each gateway is seen when it connects, as with any website. Our MQTT server doesn't log it. Our firewall remembers an address for up to an hour only to limit or block floods, and when it blocks or limits one it writes that address to the server's system log (a few lines a minute at most).
 
 ## What we use it for
 
@@ -124,7 +124,7 @@ With **OK to MQTT** off, your node asks every gateway not to forward your packet
 
 ## How to ask us to delete your data
 
-Want your data gone before the 30 days are up? Send us your **node ID**. It looks like `!a1b2c3d4` and you can find it in the app under your node's info. We'll delete every row from that node and confirm when it's done.
+Want your data gone before the 30 days are up? Send us your **node ID**. It looks like `!a1b2c3d4` and you can find it in the app under your node's info. We'll delete every row about that node: its packets, its latest area and when it was heard, any signal numbers from it as a gateway, and any other node's note that it was heard through it. Then we confirm when it's done.
 
 **Contact:** `TODO-deletion-contact@efmesh.com` <!-- TODO (owner): real contact address or form. -->
 

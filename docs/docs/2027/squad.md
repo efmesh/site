@@ -22,7 +22,7 @@ There's one question: **new squad or existing squad?**
 
 1. **Pick a squad name.** Keep it to 11 letters or fewer, with no emoji. Capitals matter: `TacoTuesday` and `tacotuesday` are two different squads.
 2. **Get a fresh key.** The setup page makes a new 256-bit key (the strongest Meshtastic® offers) right in your browser. **It's never sent to us, logged, or stored by us.**
-3. **Save it to your node.** The setup page puts your squad in slot 1, with exact position on and MQTT uplink off.
+3. **Save it to your node.** The setup page puts your squad where the sample squad `chgme-squad` was (it replaces it), or in the first free slot if there isn't one, with exact position on and MQTT uplink off. It then checks the order and offers to move your squad up if another channel with position on comes first.
 4. **Invite your crew.** You'll get an invite screen with two QR codes and a copy button:
     - **Full EF setup + squad (recommended for new nodes and iPhones).** Friends scan it and choose **Replace**. In one step it sets everything for EF, with your squad first, so their exact location goes to the squad. **Replace removes any other channels on their node**, so it's best for a node used only at EF.
     - **Squad only.** For friends whose node has other channels they need to keep. They scan it, choose **Add**, then check the order (step 5 under [Existing squad](#existing-squad)).
