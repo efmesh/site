@@ -48,22 +48,27 @@ If anything finer than "about a block" ever reaches our server by accident, the 
 
 ---
 
-## What reaches us
+## What reaches us, and what we keep
 
-From the public channels only:
+Gateways forward packets from the **public channels only** (`MediumFast`, `forest-chat`, `Weather`). Squad channels never reach us.
 
-- Your node's ID and the names you gave it (long and short name).
-- Battery level and other health numbers your node shares.
-- Which nodes can hear which other nodes.
-- Your rough area (about a block), if you share position on `forest-chat`.
-- **How many** messages are posted in the public channels each hour. We count them; **we don't keep the text.**
-- The internet address (IP) of each gateway when it connects, as with any website. We don't log it.
+**What we keep:**
+
+- **Your node's ID**, when one of our gateways last heard it, and which gateway that was.
+- **Your rough area (about a block)**, only the latest one, if you share position on `forest-chat`. We don't keep a trail of where you've been.
+- **Signal numbers per gateway per hour** (how many packets, how strong, how many hops). These carry no node IDs.
+- **How many** messages are posted in each public channel each hour. We count them; **we never keep the text.**
+- For up to 6 hours: a scrambled fingerprint of each packet, so we count it once even when several gateways hear it. This holds no content.
+
+**What we don't keep:** message text, names you gave your node, battery or other health numbers, who can hear whom, or any history of your locations.
+
+The internet address (IP) of each gateway is seen when it connects, as with any website. We don't log it. Our firewall briefly remembers an address only to block floods.
 
 ## What we use it for
 
 - **Mesh health.** Is the mesh up? Is one area overloaded?
 - **Dead spots.** Where do messages fail to get through, so we know where a camp node would help most.
-- **"Why can't I talk?" help.** If you ask us for help, we can see whether your node is on the wrong setting.
+- **"Why can't I talk?" help.** DM `check` to the EF bot and it tells you whether our gateways are hearing your node, and how recently. It only ever answers about you.
 - **Stage busy levels.** Quiet, Normal, Busy or Packed, built only from anonymous counts.
 
 ---
