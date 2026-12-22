@@ -50,6 +50,11 @@ nav:
   - Wish Machine Letter: docs/wish-machine-request.md
   - Advanced Options: docs/advanced.md
   - Troubleshooting: docs/troubleshooting.md
+  - 2027 (draft):
+      - How EF Mesh Uses MQTT: docs/2027/mqtt.md
+      - EF27 Settings: docs/2027/settings.md
+      - Your Squad: docs/2027/squad.md
+      - Can't See Anyone?: docs/2027/cant-see-anyone.md
 
 plugins:
   - offline

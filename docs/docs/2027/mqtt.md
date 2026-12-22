@@ -1,0 +1,110 @@
+---
+hide:
+  - navigation
+title: How EF Mesh Uses MQTT
+---
+
+# How EF Mesh Uses MQTT
+
+!!! warning "Draft, not live yet"
+    This page is a draft for EF Mesh 2027. Nothing described here is turned on yet. Details may change before the festival, and this page will go live **before** any EF settings turn MQTT on.
+
+---
+
+## What is MQTT?
+
+MQTT is a simple way for radios to pass what they hear to a server on the internet. A node (or the phone it's paired with) that has internet access acts as a **gateway**. It forwards public mesh traffic it hears to our server. That's it. Your messages still travel radio to radio, just like before. MQTT only gives us a view of how the mesh is doing, so we can help when it isn't.
+
+---
+
+## How the data gets to us
+
+```text
+  Your node                 A gateway                     EF Mesh server
+ (on your hip)  --radio-->  (a camp node, or a phone  --internet-->  (run by the
+                             with signal)                             EF Mesh crew)
+```
+
+1. Your node sends a packet over the air, like it always does.
+2. A nearby gateway hears it. That might be a camp node with Wi-Fi, or someone's phone with a bar of signal.
+3. If your node said "OK to MQTT," the gateway forwards it to our server. If it didn't, the gateway skips it.
+
+!!! info "Only the public channels"
+    Gateways only forward the three **public** channels: the blank primary channel (`MediumFast`), `forest-chat`, and `Weather`. Your **squad channel never reaches us.** Neither do direct messages. Our server is set up to refuse them even if a gateway tried to send them.
+
+---
+
+## Your squad sees exact. We see about a block.
+
+| Who | What they see |
+|:--|:--|
+| **Your squad** | Your exact spot, a few meters off at most. This goes over your private squad channel only. |
+| **The EF Mesh server** | A rough area, about a block or two (roughly 600 to 1,200 feet). Never your exact spot. |
+| **Everyone else, on public pages** | Only totals, like "Stage X: Busy." No names, no node IDs, no dots on a map. |
+
+If anything finer than "about a block" ever reaches our server by accident, the server blurs it before saving it.
+
+<!-- TODO (owner): confirm 17 vs 18 bits after Phase 0. 18 bits is about 600 ft, 17 bits about 1,200 ft. -->
+
+---
+
+## What reaches us
+
+From the public channels only:
+
+- Your node's ID and the names you gave it (long and short name).
+- Battery level and other health numbers your node shares.
+- Which nodes can hear which other nodes.
+- Your rough area (about a block), if you share position on `forest-chat`.
+- Messages people post in the public channels. These are already readable by anyone on the mesh.
+
+<!-- TODO (owner): decide whether the server keeps public-channel message text at all, or drops it at ingest. If dropped, change the last bullet to say so. -->
+
+## What we use it for
+
+- **Mesh health.** Is the mesh up? Is one area overloaded?
+- **Dead spots.** Where do messages fail to get through, so we know where a camp node would help most.
+- **"Why can't I talk?" help.** If you ask us for help, we can see whether your node is on the wrong setting.
+- **Stage busy levels.** Quiet, Normal, Busy or Packed, built only from anonymous counts.
+
+---
+
+## Our promises
+
+- **We never sell your data.** Not to anyone, not ever.
+- **We never use it to track individual people.**
+- **Raw data is deleted 30 days after the festival.**
+- **Only anonymous totals are ever made public.** Areas with fewer than 5 nodes are hidden.
+- If we ever share crowd levels with anyone else, even as totals, we'll say so on this page first.
+
+---
+
+## How to opt out
+
+Sharing is **on** by default with the EF settings, because the more nodes we see, the better the help gets. Turning it off is easy, and the mesh works exactly the same for you either way.
+
+**Option 1: our setup page.** Flip the **Share with EF Mesh** switch to off. <!-- TODO: link to efmesh.com/setup once it exists. -->
+
+**Option 2: the Meshtastic® app.**
+
+1. Open the app and tap your node.
+2. Go to **Radio Configuration → LoRa**.
+3. Turn off **OK to MQTT**.
+4. Tap **Save**. Your radio will reboot.
+
+With **OK to MQTT** off, your node asks every gateway not to forward your packets. Official Meshtastic firmware honors that request, so they never reach us.
+
+!!! note "A polite request, not a lock"
+    **OK to MQTT** is a flag on your packets that official firmware respects. It isn't encryption. A gateway running modified firmware could ignore it. Our own gateways and server always honor it.
+
+---
+
+## How to ask us to delete your data
+
+Want your data gone before the 30 days are up? Send us your **node ID**. It looks like `!a1b2c3d4` and you can find it in the app under your node's info. We'll delete every row from that node and confirm when it's done.
+
+**Contact:** `TODO-deletion-contact@efmesh.com` <!-- TODO (owner): real contact address or form. -->
+
+---
+
+<small>Meshtastic® is a registered trademark of Meshtastic LLC. EF Mesh is a community project and is not affiliated with or endorsed by the Meshtastic project.</small>
