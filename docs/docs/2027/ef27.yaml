@@ -1,0 +1,71 @@
+# start of Meshtastic configure yaml
+#
+# EF Mesh 2027 settings (ef27.yaml) -- DRAFT, NOT FOR USE YET.
+# Values may change after bench testing. Do not load this onto a node until
+# efmesh.com says it is final.
+#
+# Format: the Meshtastic(R) Python CLI --export-config / --configure YAML.
+# Load it with:   meshtastic --configure ef27.yaml
+#
+# Placeholders to fill in before use (search for "REPLACE_"):
+#   - channel_url: the EF27 channel link with YOUR squad name and key in slot 1.
+#     Get it from efmesh.com/setup ("New squad" or "Existing squad").
+#   - module_config.mqtt address / username / password: published by EF Mesh.
+#
+# Channels live inside channel_url (this format has no separate channel list).
+# The EF27 channel link sets:
+#   slot 0  (blank name = MediumFast)  key AQ==   position OFF   uplink ON  downlink OFF
+#   slot 1  your squad                 your key   position EXACT uplink OFF downlink OFF
+#   slot 2  forest-chat                published  position ~1 block (17-18 bits, TBD)  uplink ON  downlink OFF
+#   slot 3  Weather                    Ww==       position OFF   uplink ON  downlink OFF
+#
+# Your node name (owner / owner_short) is not set here. Set it yourself.
+
+channel_url: https://meshtastic.org/e/#REPLACE_WITH_EF27_CHANNEL_URL_FROM_SETUP_PAGE
+
+config:
+  device:
+    role: CLIENT                 # never Router/Repeater for attendees
+    rebroadcastMode: ALL
+  lora:
+    usePreset: true
+    modemPreset: MEDIUM_FAST     # same as 2026
+    region: US
+    hopLimit: 3
+    txEnabled: true
+    configOkToMqtt: true         # "OK to MQTT". Set false to opt out of sharing.
+  position:
+    positionBroadcastSecs: 3600              # 1 hour
+    positionBroadcastSmartEnabled: true
+    broadcastSmartMinimumIntervalSecs: 30
+    broadcastSmartMinimumDistance: 100       # meters
+    gpsMode: ENABLED
+    gpsUpdateInterval: 30                    # bench 60-120 for battery
+    positionFlags: 0
+  display:
+    units: IMPERIAL
+    screenOnSecs: 30
+    autoScreenCarouselSecs: 0
+    wakeOnTapOrMotion: false
+
+module_config:
+  telemetry:
+    deviceTelemetryEnabled: true   # 2.8 turns this off on upgrade; set it explicitly
+    deviceUpdateInterval: 3600     # 60 minutes
+  neighborInfo:
+    enabled: true
+    updateInterval: 14400          # 4 hours (firmware minimum)
+    transmitOverLora: false        # goes to the server via gateways, not over the air
+  mqtt:
+    enabled: true
+    address: REPLACE_WITH_EF_MQTT_HOST
+    username: REPLACE_WITH_EF_MQTT_USER
+    password: REPLACE_WITH_EF_MQTT_PASSWORD
+    root: msh/EF
+    encryptionEnabled: true
+    jsonEnabled: false
+    tlsEnabled: true
+    proxyToClientEnabled: true     # phone acts as gateway (pending owner decision)
+    mapReportingEnabled: false
+  externalNotification:
+    enabled: false
