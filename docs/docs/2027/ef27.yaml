@@ -16,8 +16,10 @@
 # The EF27 channel link sets:
 #   slot 0  (blank name = MediumFast)  key AQ==   position OFF   uplink ON  downlink OFF
 #   slot 1  your squad                 your key   position EXACT uplink OFF downlink OFF
-#   slot 2  forest-chat                published  position ~1 block (17-18 bits, TBD)  uplink ON  downlink OFF
+#   slot 2  forest-chat                published  position ~90 m (19 bits)  uplink ON  downlink OFF
 #   slot 3  Weather                    Ww==       position OFF   uplink ON  downlink OFF
+# forest-chat's key is public, so anyone with it can see a node's forest-chat
+# position to about 90 x 65 m. Set its position to 0 (off) to stop that.
 #
 # Your node name (owner / owner_short) is not set here. Set it yourself.
 
@@ -37,8 +39,8 @@ config:
   position:
     positionBroadcastSecs: 3600              # 1 hour
     positionBroadcastSmartEnabled: true
-    broadcastSmartMinimumIntervalSecs: 30
-    broadcastSmartMinimumDistance: 100       # meters
+    broadcastSmartMinimumIntervalSecs: 300   # 5 minutes
+    broadcastSmartMinimumDistance: 200       # meters
     gpsMode: ENABLED
     gpsUpdateInterval: 30                    # bench 60-120 for battery
     positionFlags: 0
