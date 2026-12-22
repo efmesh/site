@@ -29,6 +29,9 @@ MQTT is a simple way for radios to pass what they hear to a server on the intern
 2. A nearby gateway hears it. That might be a camp node with Wi-Fi, or someone's phone with a bar of signal.
 3. If your node said "OK to MQTT," the gateway forwards it to our server. If it didn't, the gateway skips it.
 
+!!! note "OK to MQTT is a yes to every gateway, not just ours"
+    The flag doesn't say *whose* server. With it on, **any** gateway that hears you may forward your public-channel packets to **any** MQTT server its owner chose, including hobbyist servers we don't run. Our rules on this page only cover our server.
+
 !!! info "Only the public channels"
     Gateways only forward the three **public** channels: the blank primary channel (`MediumFast`), `forest-chat`, and `Weather`. Your **squad channel never reaches us.** Neither do private direct messages, the default kind with the lock icon: our server refuses them even if a gateway sends them. Old-style direct messages that travel on the public channel do reach the server. They are counted and then thrown away, never read or stored.
 
@@ -44,6 +47,14 @@ MQTT is a simple way for radios to pass what they hear to a server on the intern
 | **The EF bot** | If you DM the EF bot on the mesh, it can tell you how busy a stage is ("Stage X: Busy"), a level built from anonymous counts. No names, no node IDs, no map. Nothing about stages or crowds is posted on our website. |
 
 If anything finer than about 90 meters ever reaches our server by accident, the server blurs it before saving it.
+
+### What the forest-chat copy is, plainly
+
+With the EF settings, your node sends a normal Meshtastic® **position update** on `forest-chat`, blurred to about 90 meters: on the EF firmware **every 30 minutes, day and night, even when you're not moving**, and sooner when you move into a different area. It's never text. It's fine for others on `forest-chat` to see this rough area; that's how it's meant to work.
+
+Like every Meshtastic packet, it carries your **node's ID**, and your node's name is public on the mesh. So someone who records `forest-chat` all weekend can build a list of your rough area every 30 minutes, under your node's name, **including roughly where you sleep**. Our server keeps only your latest area, but we can't stop other people's radios from recording.
+
+**Don't want that?** Set position on `forest-chat` to **off (0)**, or opt out on our setup page, which does it for you. Your squad still gets your exact location.
 
 !!! warning "Don't want to be seen near a stage?"
     Set **position on `forest-chat` to off (0)**, or opt out with the switch on our setup page (below), which turns it off for you. Either one stops your node sending its rough area on `forest-chat`. Your squad still gets your exact location.
