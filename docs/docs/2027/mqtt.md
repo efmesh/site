@@ -75,6 +75,9 @@ Gateways forward packets from the **public channels only** (`MediumFast`, `fores
 - **How many** messages are posted in each public channel each hour. We count them; **we never keep the text.**
 - For up to 6 hours: a short record of each packet so we count it once even when several gateways hear it: **your node's ID, the packet's number, when it was heard, the channel and the kind of packet** (position, text, telemetry...), plus a scrambled fingerprint. It holds no content: no text, no position. It does show when your node was sending, so we delete it after 6 hours.
 
+!!! info "\"Which camp gateway heard you\" is a place too"
+    Our camp gateways sit at known spots, so "last heard by the gateway at camp X, 2 minutes ago" says roughly where your node was, **even with `forest-chat` position off**. We keep only the latest one, never a history, and delete it 30 days after the festival. To keep it off our server entirely, turn off **OK to MQTT** (or use the opt-out switch).
+
 **What we don't keep:** message text, names you gave your node, battery or other health numbers, who can hear whom, or any history of your locations.
 
 The internet address (IP) of each gateway is seen when it connects, as with any website. Our MQTT server doesn't log it. Our firewall remembers an address for up to an hour only to limit or block floods, and when it blocks or limits one it writes that address to the server's system log (a few lines a minute at most).
