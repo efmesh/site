@@ -105,7 +105,7 @@ The internet address (IP) of each gateway is seen when it connects, as with any 
 
 Sharing is **on** by default with the EF settings, because the more nodes we see, the better the help gets. Turning it off is easy, and the mesh works exactly the same for you either way.
 
-**Option 1: our setup page.** Flip the **Share with EF Mesh** switch to off. This also turns off your position on `forest-chat`, so nobody on the mesh sees your rough area there. <!-- TODO: link to efmesh.com/setup once it exists. -->
+**Option 1: [our setup page](/setup/).** Flip the **Share with EF Mesh** switch to off. This also turns off your position on `forest-chat`, so nobody on the mesh sees your rough area there.
 
 **Option 2: the Meshtastic® app.**
 

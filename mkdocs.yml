@@ -5,6 +5,8 @@ site_url: https://efmesh.com/
 theme:
   name: material
   custom_dir: overrides
+  # No Google Fonts: system fonts, so no page makes a third-party request (EF27 site build check).
+  font: false
   favicon: assets/img/favicon/favicon.svg
   icon:
     logo: material/pine-tree

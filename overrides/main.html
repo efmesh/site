@@ -21,6 +21,19 @@
   {% endif %}
 {% endblock %}
 
+{#
+  EF27 site build: no page makes a third-party request.
+  - libs: the offline plugin adds https://unpkg.com/iframe-worker/shim to the polyfills. It only helps
+    search when the site is opened from file://, and with no signal at the festival it can't load anyway.
+    Only same-origin polyfills are emitted.
+  - partials/source.html is overridden so the repo link doesn't call the GitHub API for star counts.
+#}
+{% block libs %}
+  {% for script in config.extra.polyfills %}
+    {% if "://" not in script|string %}{{ script | script_tag }}{% endif %}
+  {% endfor %}
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
 

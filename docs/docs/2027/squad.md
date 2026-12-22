@@ -31,7 +31,7 @@ There's one question: **new squad or existing squad?**
 !!! tip "Doing it by hand instead?"
     In the Meshtastic app, open your squad channel, change the name, and tap the **blue lock** (or key) icon to make a fresh key. Then share it the way described under [Existing squad](#existing-squad).
 
-<!-- TODO: link efmesh.com/setup once it exists. -->
+**Open the setup page:** [efmesh.com/setup](/setup/). It needs Chrome or Edge on a computer and a USB cable for your node. New node? Install the EF firmware first with the [EF Mesh Flasher](/flash/).
 
 ---
 
