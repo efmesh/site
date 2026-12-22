@@ -43,12 +43,12 @@ meshtastic --configure ef27.yaml
 | **Device role** | `Client` | Router and Repeater roles flood a crowded mesh. Never use them at Forest. |
 | **Position on primary and Weather** | Off | Keeps your squad first in line for your position. See [where your position goes](squad.md#where-your-position-goes). |
 | **Position on your squad** | Exact, automatic | So your friends can find you. |
-| **Position on forest-chat** | About a block (17 or 18 bits, to be decided) | Feeds the anonymous stage busy map. Never an exact pin. |
+| **Position on forest-chat** | About a block (17 or 18 bits, to be decided) | Feeds the anonymous stage busy map. Never an exact pin. On the EF firmware, forest-chat gets an occasional coarse copy while your squad gets the exact one. On stock firmware only your first position channel (your squad) gets automatic updates, so forest-chat gets none. |
 | **Position broadcast** | Every 1 hour | A slow backup. Smart position does the real work. |
 | **Smart position** | On: every 30 seconds or 100 meters | Updates your squad when you move, not when you're standing still. |
 | **GPS update** | Every 30 seconds | Fresh fixes for your squad. We're testing 60 to 120 seconds to save battery. |
 | **Device telemetry** | On, every 60 minutes | Shows battery and health for the network pages. Firmware 2.8 turns this **off** when you upgrade, so we set it on explicitly. |
-| **Neighbor info** | On, every 4 hours | Shows which nodes hear which. Four hours is the firmware minimum. Sent through gateways rather than over the air where possible. |
+| **Neighbor info** | On, every 4 hours | Shows which nodes hear which. Four hours is the firmware minimum. Not sent over the air, to save airtime. It reaches the map only from nodes that upload to MQTT themselves. |
 | **MQTT** | Our server, OK to MQTT on, uplink on the 3 public channels, downlink off, map reports off | Lets us see mesh health. See [How EF Mesh Uses MQTT](mqtt.md). Turn off **OK to MQTT** to opt out. |
 | **External notifications** | Off | Saves battery, and saves your sanity with hundreds of nodes around. |
 | **Display units** | Imperial | Feet and miles. |

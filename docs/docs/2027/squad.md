@@ -47,9 +47,11 @@ Ask a friend who's already in the squad to share it with you.
 
 **You do this:**
 
-1. Scan the QR with your phone's camera, or with the Meshtastic app.
-2. When the app asks, choose **Add**. **Not Replace.** Replace wipes your other channels.
-3. Check that the squad shows up in your channel list with the exact same name.
+1. **If you still have `chgme-squad`, delete it first.** It's the sample squad from the EF QR, and everyone has its key. If you keep it, your location keeps going there instead of to your friends.
+2. Scan your friend's QR with your phone's camera, or with the Meshtastic app.
+3. When the app asks, choose **Add**. **Not Replace.** Replace wipes your other channels.
+4. Check that the squad shows up in your channel list with the exact same name, capital letters included.
+5. **Check the order.** "Add" puts the new squad at the **bottom** of your list. Your node sends your location automatically to only one channel (see [Where your position goes](#where-your-position-goes)), so the squad needs to be the first channel with position on. The quickest fix is plugging your node into a computer and opening our setup page. It spots the problem and moves your squad up in one click.
 
 | | iPhone | Android |
 |:--|:--|:--|
@@ -107,7 +109,8 @@ A few more things to know:
 
 - **No squad yet?** Then `forest-chat` becomes your first position channel. That's why the EF settings keep `forest-chat` to about a block, never exact.
 - **Position requests are different.** When someone asks for your location on a channel, your node replies at that channel's precision. If position is off on that channel, it doesn't reply.
-- **Order matters.** If you add channels by hand, keep your squad in slot 1.
+- **Order matters.** If you add channels by hand, or join a squad with "Add", your squad may end up below `forest-chat`. Your location then goes to `forest-chat` (about a block) and **not to your squad**. Move the squad up, or use the setup page to fix it.
+- **On the EF firmware** this is handled for you: your most precise channel (your squad) always gets your location, wherever it sits in the list, and other channels with position on get an occasional coarse copy.
 - **Firmware 2.7 or newer** is needed for this to work the way we describe.
 
 ---
