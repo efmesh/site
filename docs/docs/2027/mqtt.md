@@ -30,7 +30,7 @@ MQTT is a simple way for radios to pass what they hear to a server on the intern
 3. If your node said "OK to MQTT," the gateway forwards it to our server. If it didn't, the gateway skips it.
 
 !!! info "Only the public channels"
-    Gateways only forward the three **public** channels: the blank primary channel (`MediumFast`), `forest-chat`, and `Weather`. Your **squad channel never reaches us.** Neither do direct messages. Our server is set up to refuse them even if a gateway tried to send them.
+    Gateways only forward the three **public** channels: the blank primary channel (`MediumFast`), `forest-chat`, and `Weather`. Your **squad channel never reaches us.** Neither do private direct messages, the default kind with the lock icon: our server refuses them even if a gateway sends them. Old-style direct messages that travel on the public channel do reach the server. They are counted and then thrown away, never read or stored.
 
 ---
 
@@ -56,9 +56,8 @@ From the public channels only:
 - Battery level and other health numbers your node shares.
 - Which nodes can hear which other nodes.
 - Your rough area (about a block), if you share position on `forest-chat`.
-- Messages people post in the public channels. These are already readable by anyone on the mesh.
-
-<!-- TODO (owner): decide whether the server keeps public-channel message text at all, or drops it at ingest. If dropped, change the last bullet to say so. -->
+- **How many** messages are posted in the public channels each hour. We count them; **we don't keep the text.**
+- The internet address (IP) of each gateway when it connects, as with any website. We don't log it.
 
 ## What we use it for
 
@@ -92,10 +91,13 @@ Sharing is **on** by default with the EF settings, because the more nodes we see
 3. Turn off **OK to MQTT**.
 4. Tap **Save**. Your radio will reboot.
 
-With **OK to MQTT** off, your node asks every gateway not to forward your packets. Official Meshtastic firmware honors that request, so they never reach us.
+With **OK to MQTT** off, your node asks every gateway not to forward your packets, and other people's gateways running official Meshtastic firmware honor that. **Our server also drops any packet that doesn't carry the OK**, wherever it came from.
 
 !!! note "A polite request, not a lock"
-    **OK to MQTT** is a flag on your packets that official firmware respects. It isn't encryption. A gateway running modified firmware could ignore it. Our own gateways and server always honor it.
+    **OK to MQTT** is a flag on your packets that official firmware respects. It isn't encryption. A gateway running modified firmware could ignore it, but our server checks the flag on every packet and drops the ones without it.
+
+!!! tip "If your own node is a gateway"
+    If your node uploads to MQTT itself (over Wi-Fi or your phone), the firmware still uploads **your own** packets even with OK to MQTT off. Our server drops them anyway. To stop the upload completely, use the switch on our setup page, which also turns off your node's MQTT uploading.
 
 ---
 
