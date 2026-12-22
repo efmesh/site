@@ -86,7 +86,7 @@ The internet address (IP) of each gateway is seen when it connects, as with any 
 
 - **Mesh health.** Is the mesh up? Is one area overloaded?
 - **Dead spots.** Where do messages fail to get through, so we know where a camp node would help most.
-- **"Why can't I talk?" help.** DM `check` to the EF bot and it tells you whether our gateways are hearing your node, and how recently. It only ever answers about you.
+- **"Why can't I talk?" help.** DM `check` to the EF bot and it tells you whether our gateways are hearing your node, and how recently. It only ever answers about you, and only to a private DM (the kind with the lock icon), which proves the message really came from your node.
 - **Stage busy levels, on the mesh only.** DM `busy` to the EF bot and it replies Quiet, Normal, Busy or Packed, built only from anonymous counts. These levels are not posted on our website.
 
 ---
