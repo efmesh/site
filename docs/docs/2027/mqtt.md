@@ -71,7 +71,7 @@ Gateways forward packets from the **public channels only** (`MediumFast`, `fores
 
 - **Your node's ID**, when a gateway last heard it, and which of **our camp gateways** last heard it. Gateways run by other attendees (phones and their nodes) are never named: we only note "a public gateway".
 - **Your rough area (about 90 meters)**, only the latest one, if your node shares position on a public channel: `forest-chat`, or channel 0 or `Weather` if you turned position on there. We don't keep a trail of where you've been.
-- **Signal numbers per hour** (how many packets, how strong, how many hops): per gateway for our own camp gateways, and one combined total for all public gateways. These carry no attendee node IDs.
+- **Signal numbers per hour** (how many packets, how strong, how many hops): per gateway for our own camp gateways, and one pooled total for all public gateways. We don't keep which public gateway heard anything, so these carry no attendee node IDs.
 - **How many** messages are posted in each public channel each hour. We count them; **we never keep the text.**
 - For up to 6 hours: a short record of each packet so we count it once even when several gateways hear it: **your node's ID, the packet's number, when it was heard, the channel and the kind of packet** (position, text, telemetry...), plus a scrambled fingerprint. It holds no content: no text, no position. It does show when your node was sending, so we delete it after 6 hours.
 
@@ -127,7 +127,7 @@ With **OK to MQTT** off, your node asks every gateway not to forward your packet
 
 ## How to ask us to delete your data
 
-Want your data gone before the 30 days are up? Send us your **node ID**. It looks like `!a1b2c3d4` and you can find it in the app under your node's info. We'll delete every row about that node: its packets, its latest area and when it was heard, any signal numbers from it as a gateway, and any other node's note that it was heard through it. Then we confirm when it's done.
+Want your data gone before the 30 days are up? Send us your **node ID**. It looks like `!a1b2c3d4` and you can find it in the app under your node's info. We'll delete every row about that node: its packets, its latest area and when it was heard, any signal numbers from it if it's one of our camp gateways, and any other node's note that it was heard through it. **We also block that node from then on:** our server drops its packets until 30 days after the festival, so it can't reappear while it keeps transmitting. (We keep only the node ID and the date the block ends, to make the block work.) Then we confirm when it's done.
 
 **Contact:** `TODO-deletion-contact@efmesh.com` <!-- TODO (owner): real contact address or form. -->
 
