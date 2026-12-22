@@ -75,6 +75,15 @@ meshtastic --configure ef27.yaml
 
 You need firmware **2.7 or newer**. Older nodes may not send your position to your squad, and newer nodes may not hear you at all. We'll name the exact EF27 firmware version in May 2027.
 
+### The EF firmware (optional, recommended)
+
+Each year we build an EF version of the official firmware from the same source code, with two changes:
+
+- **The public channel never carries locations.** The event setting built into Meshtastic stops your node sending its location on the public channel, and stops it relaying anyone else's there.
+- **Your squad always gets your exact location**, wherever the squad sits in your channel list. That fixes the "Add puts the squad at the bottom" problem. Other channels with position on get only an occasional coarse copy: when you move about a block, or every 2 hours.
+
+Stock firmware works fine at EF too. Just keep your squad as the first channel with position on (the setup page checks this for you).
+
 ---
 
 <small>Meshtastic® is a registered trademark of Meshtastic LLC. EF Mesh is a community project and is not affiliated with or endorsed by the Meshtastic project.</small>
