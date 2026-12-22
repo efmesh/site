@@ -40,7 +40,7 @@ MQTT is a simple way for radios to pass what they hear to a server on the intern
 |:--|:--|
 | **Your squad** | Your exact spot, a few meters off at most. This goes over your private squad channel only. |
 | **The EF Mesh server** | A rough area, about a block or two (roughly 600 to 1,200 feet). Never your exact spot. |
-| **Everyone else, on public pages** | Only totals, like "Stage X: Busy." No names, no node IDs, no dots on a map. |
+| **Everyone else** | Nothing about you. If you DM the EF bot on the mesh, it can tell you how busy a stage is ("Stage X: Busy"), a level built from anonymous counts. No names, no node IDs, no map. Nothing about stages or crowds is posted on our website. |
 
 If anything finer than "about a block" ever reaches our server by accident, the server blurs it before saving it.
 
@@ -69,7 +69,7 @@ The internet address (IP) of each gateway is seen when it connects, as with any 
 - **Mesh health.** Is the mesh up? Is one area overloaded?
 - **Dead spots.** Where do messages fail to get through, so we know where a camp node would help most.
 - **"Why can't I talk?" help.** DM `check` to the EF bot and it tells you whether our gateways are hearing your node, and how recently. It only ever answers about you.
-- **Stage busy levels.** Quiet, Normal, Busy or Packed, built only from anonymous counts.
+- **Stage busy levels, on the mesh only.** DM `busy` to the EF bot and it replies Quiet, Normal, Busy or Packed, built only from anonymous counts. These levels are not posted on our website.
 
 ---
 
@@ -78,7 +78,7 @@ The internet address (IP) of each gateway is seen when it connects, as with any 
 - **We never sell your data.** Not to anyone, not ever.
 - **We never use it to track individual people.**
 - **Raw data is deleted 30 days after the festival.**
-- **Only anonymous totals are ever made public.** Areas with fewer than 5 nodes are hidden.
+- **We publish nothing about crowds or locations on our website.** The only crowd information anyone gets is a stage busy level from the EF bot on the mesh, and stages with fewer than 5 nodes always read Quiet.
 - If we ever share crowd levels with anyone else, even as totals, we'll say so on this page first.
 
 ---

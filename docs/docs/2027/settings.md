@@ -43,7 +43,7 @@ meshtastic --configure ef27.yaml
 | **Device role** | `Client` | Router and Repeater roles flood a crowded mesh. Never use them at Forest. |
 | **Position on primary and Weather** | Off | Keeps your squad first in line for your position. See [where your position goes](squad.md#where-your-position-goes). |
 | **Position on your squad** | Exact, automatic | So your friends can find you. |
-| **Position on forest-chat** | About a block (17 or 18 bits, to be decided) | Feeds the anonymous stage busy map. Never an exact pin. On the EF firmware, forest-chat gets an occasional coarse copy while your squad gets the exact one. On stock firmware only your first position channel (your squad) gets automatic updates, so forest-chat gets none. |
+| **Position on forest-chat** | About a block (17 or 18 bits, to be decided) | Feeds the anonymous stage busy levels the EF bot gives on the mesh. Never an exact pin. On the EF firmware, forest-chat gets an occasional coarse copy while your squad gets the exact one. On stock firmware only your first position channel (your squad) gets automatic updates, so forest-chat gets none. |
 | **Position broadcast** | Every 1 hour | A slow backup. Smart position does the real work. |
 | **Smart position** | On: every 30 seconds or 100 meters | Updates your squad when you move, not when you're standing still. |
 | **GPS update** | Every 30 seconds | Fresh fixes for your squad. We're testing 60 to 120 seconds to save battery. |
