@@ -129,7 +129,7 @@ With **OK to MQTT** off, your node asks every gateway not to forward your packet
 
 Want your data gone before the 30 days are up? Send us your **node ID**. It looks like `!a1b2c3d4` and you can find it in the app under your node's info. We'll delete every row about that node: its packets, its latest area and when it was heard (stored under today's daily name), any signal numbers from it if it's one of our camp gateways, and any other node's note that it was heard through it. **Deleted immediately; nothing older than a day is linkable to your node.** **We also block that node from then on:** our server drops its packets until 30 days after the festival, so it can't reappear while it keeps transmitting. (We keep only the node ID and the date the block ends, to make the block work.) Then we confirm when it's done.
 
-**Contact:** `TODO-deletion-contact@efmesh.com` <!-- TODO (owner): real contact address or form. -->
+**Contact:** [privacy@efmesh.com](mailto:privacy@efmesh.com)
 
 ---
 
