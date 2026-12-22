@@ -29,6 +29,43 @@ To build a production bundle locally:
 mkdocs build --strict
 ```
 
+## Full site build with the 2027 tools (local only)
+
+```bash
+make site      # = scripts/build-all.sh -> dist/
+make verify    # local server + headless Chromium; screenshots in screenshots/ef27-site/
+```
+
+`dist/` is one folder: the MkDocs site (`mkdocs build --strict`) at `/`, plus
+
+| Path | From | Notes |
+|---|---|---|
+| `/setup/` | `~/code/efmesh-setup` `web/` (`npm run -s build`) | Web Serial checker + squad builder. No network at all (`connect-src 'none'`). |
+| `/flash/` | `~/code/efmesh-flasher` branch `ef27` (`nuxt generate`, base `/flash/`) | Fetches only `/flash/ef27/` on the same origin. |
+| `/flash/ef27/` | `ef27-manifest.json` + `FIRMWARE_DIR` | Default `FIRMWARE_DIR` is `ef27-local`: **placeholder files, not firmware**. Set it for a release. |
+| `/talk/` | `~/code/efmesh-pages` `site/public/` only | "Why can't I talk?". `site/organiser/` is never copied; the build refuses organiser or busy/flow files. |
+
+The script waits for 1-minute load < 12 and runs builds under `nice -n 10`. It needs the repos'
+`node_modules` and this repo's `.venv` already installed; it downloads nothing.
+
+### Hosting and headers
+
+Today the site is GitHub Pages (`mkdocs gh-deploy` from `.github/workflows/deploy.yml`), which **cannot
+send custom headers** and deploys only the MkDocs output. So:
+
+- Each tool page carries its CSP as a `<meta http-equiv>` tag, written by `scripts/csp.mjs` with sha256
+  hashes of its inline code. That works on GitHub Pages.
+- `dist/_headers` (Cloudflare Pages format) has the full set: the same CSPs plus `frame-ancestors 'none'`,
+  `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`,
+  `Cross-Origin-Opener-Policy: same-origin` and a `Permissions-Policy` (Web Serial for `/setup` and
+  `/flash` only). Those header-only parts need a host that sends headers: Cloudflare Pages reads
+  `_headers` as is; with GitHub Pages behind the Cloudflare proxy, the same values would go in a
+  Cloudflare Response Header Transform Rule. Neither is set up yet, and the deploy workflow still
+  publishes only MkDocs: moving to `dist/` is an owner decision.
+- MkDocs pages get no CSP (the theme inlines scripts). They make no third-party requests: `font: false`
+  (no Google Fonts), off-origin polyfills dropped (the offline plugin's unpkg shim), and the repo link
+  no longer calls the GitHub API (`overrides/partials/source.html`).
+
 ## Contributing
 
 Open a pull request, or drop suggestions in the

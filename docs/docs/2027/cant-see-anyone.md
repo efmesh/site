@@ -55,7 +55,7 @@ But if someone **typed** a name like `Primary` or `Forest`, that's a different c
 
 You need **2.7 or newer**. Very old firmware can't talk to newer nodes, and your squad may not get your position.
 
-**Fix:** update with the [Meshtastic Web Flasher](https://flasher.meshtastic.org){ target=_blank } in Chrome. See [Step 1 of How to Connect](../how-to-connect.md#step-1-update-your-firmware). Write down your security key first, as that page explains.
+**Fix:** update with the [EF Mesh Flasher](/flash/) in Chrome or Edge on a computer. It offers the EF build for nodes on the EF list. For any other node, use the [Meshtastic Web Flasher](https://flasher.meshtastic.org){ target=_blank }. See [Step 1 of How to Connect](../how-to-connect.md#step-1-update-your-firmware). Write down your security key first, as that page explains.
 
 ---
 
@@ -65,6 +65,7 @@ You need **2.7 or newer**. Very old firmware can't talk to newer nodes, and your
 - **Get up high.** Hold your node above your head, away from your body.
 - **Check the other node too.** Two nodes on different settings can't hear each other, even if one is right.
 - **Re-scan the EF QR code.** It sets the preset, region and channels in one go.
+- **Seeing people but can't message them?** Go through [Why can't I talk?](/talk/), nine quick checks with a fix for each.
 
 More fixes are on the [Troubleshooting](../troubleshooting.md) page. Or ask in the [EF Discord thread](https://discord.com/channels/260909643574935553/1514411058066882671){ target=_blank } (not in the Discord? join at [discord.gg/electricforest](https://discord.gg/electricforest){ target=_blank } first).
 

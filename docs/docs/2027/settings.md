@@ -9,7 +9,7 @@ title: EF27 Settings
 !!! warning "Draft, not live yet"
     This is a draft for EF Mesh 2027. These are starting values. We'll test them on real radios before the festival, and some may change. Until this page goes live, keep using [Recommended Settings](../recommended-settings.md).
 
-This page is for people who like to set things up by hand. Every setting is listed with **why** we picked it. If you'd rather not, the EF setup page will do all of this for you. <!-- TODO: link efmesh.com/setup once it exists. -->
+This page is for people who like to set things up by hand. Every setting is listed with **why** we picked it. If you'd rather not, the [EF setup page](/setup/) will do all of this for you.
 
 ---
 
@@ -92,7 +92,7 @@ Stock firmware works fine at EF too. Just keep your squad as the first channel w
 
     **If you followed the 2026 [Recommended Settings](../recommended-settings.md)**, they said **Precise Location: Enabled** for `forest-chat` and `Weather`. For 2027, change that: `forest-chat` to about 90 m (19 bits) or off, `Weather` off, and position off on `chgme-squad` (or delete it).
 
-    The checker on our setup page flags all of these in red and fixes them in one click: any public channel finer than about 90 m, and `chgme-squad` with position on. <!-- TODO: link efmesh.com/setup once it exists. -->
+    The checker on [our setup page](/setup/) flags all of these in red and fixes them in one click: any public channel finer than about 90 m, and `chgme-squad` with position on.
 
 ---
 
