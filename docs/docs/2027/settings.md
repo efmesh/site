@@ -43,9 +43,9 @@ meshtastic --configure ef27.yaml
 | **Device role** | `Client` | Router and Repeater roles flood a crowded mesh. Never use them at Forest. |
 | **Position on primary and Weather** | Off | Keeps your squad first in line for your position. See [where your position goes](squad.md#where-your-position-goes). |
 | **Position on your squad** | Exact, automatic | So your friends can find you. |
-| **Position on forest-chat** | About a block (17 or 18 bits, to be decided) | Feeds the anonymous stage busy levels the EF bot gives on the mesh. Never an exact pin. On the EF firmware, forest-chat gets an occasional coarse copy while your squad gets the exact one. On stock firmware only your first position channel (your squad) gets automatic updates, so forest-chat gets none. |
+| **Position on forest-chat** | About 90 m / 300 ft (19 bits) | Feeds the anonymous stage busy levels the EF bot gives on the mesh. Fine enough to tell small stages apart, never an exact pin. **`forest-chat` is a public channel: anyone with its key (printed below) can see your node in an area about 90 by 65 m (300 by 215 ft).** To stop that, set forest-chat position to off (0), or opt out on the setup page, which turns it off for you. (Turning off OK to MQTT alone only keeps you off our server.) On the EF firmware, forest-chat gets a coarse copy every 30 minutes, or sooner when you move into a different area, while your squad gets the exact one. On stock firmware only your first position channel (your squad) gets automatic updates, so forest-chat gets none. |
 | **Position broadcast** | Every 1 hour | A slow backup. Smart position does the real work. |
-| **Smart position** | On: every 30 seconds or 100 meters | Updates your squad when you move, not when you're standing still. |
+| **Smart position** | On: at most every 5 minutes, after you move 200 meters | Updates your squad when you move, not when you're standing still, without filling the air with updates. |
 | **GPS update** | Every 30 seconds | Fresh fixes for your squad. We're testing 60 to 120 seconds to save battery. |
 | **Device telemetry** | On, every 60 minutes | Shows battery and health for the network pages. Firmware 2.8 turns this **off** when you upgrade, so we set it on explicitly. |
 | **Neighbor info** | On, every 4 hours | Shows which nodes hear which. Four hours is the firmware minimum. Not sent over the air, to save airtime. It reaches the map only from nodes that upload to MQTT themselves. |
@@ -63,7 +63,7 @@ meshtastic --configure ef27.yaml
 |:--|:--|:--|:--|:--|
 | 0 | *blank* | `AQ==` | Off | Yes |
 | 1 | Your squad | Your own key | Exact | **Never** |
-| 2 | `forest-chat` | `oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=` | About a block | Yes |
+| 2 | `forest-chat` | `oU03W9b8s0vpL0IjhBIIHZtuW/sHui3QDhmlaOLflkk=` | About 90 m (public: anyone with this key can see it) | Yes |
 | 3 | `Weather` | `Ww==` | Off | Yes |
 
 !!! tip "The order matters"
@@ -80,7 +80,7 @@ You need firmware **2.7 or newer**. Older nodes may not send your position to yo
 Each year we build an EF version of the official firmware from the same source code, with two changes:
 
 - **The public channel never carries locations.** The event setting built into Meshtastic stops your node sending its location on the public channel, and stops it relaying anyone else's there.
-- **Your squad always gets your exact location**, wherever the squad sits in your channel list. That fixes the "Add puts the squad at the bottom" problem. Other channels with position on get only an occasional coarse copy: when you move about a block, or every 2 hours.
+- **Your squad always gets your exact location**, wherever the squad sits in your channel list. That fixes the "Add puts the squad at the bottom" problem. Other channels with position on, such as `forest-chat`, get only a coarse copy (about 90 m): every 30 minutes, or when you move into a different area, and never more than once every 15 minutes. These copies are position updates only, never text, and wait for a quiet moment on the air.
 
 Stock firmware works fine at EF too. Just keep your squad as the first channel with position on (the setup page checks this for you).
 

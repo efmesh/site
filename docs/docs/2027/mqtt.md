@@ -34,17 +34,21 @@ MQTT is a simple way for radios to pass what they hear to a server on the intern
 
 ---
 
-## Your squad sees exact. We see about a block.
+## Your squad sees exact. forest-chat sees about 90 meters.
 
 | Who | What they see |
 |:--|:--|
 | **Your squad** | Your exact spot, a few meters off at most. This goes over your private squad channel only. |
-| **The EF Mesh server** | A rough area, about a block or two (roughly 600 to 1,200 feet). Never your exact spot. |
-| **Everyone else** | Nothing about you. If you DM the EF bot on the mesh, it can tell you how busy a stage is ("Stage X: Busy"), a level built from anonymous counts. No names, no node IDs, no map. Nothing about stages or crowds is posted on our website. |
+| **Anyone with the `forest-chat` channel** | Your node in an area about 90 by 65 meters (roughly 300 by 215 feet), if you share position on `forest-chat`. The `forest-chat` key is public, so that can be anyone at the festival or anyone listening to the mesh. That's small enough to tell which stage you're near. Never your exact spot. |
+| **The EF Mesh server** | The same area, about 90 meters (300 feet). Never your exact spot. |
+| **The EF bot** | If you DM the EF bot on the mesh, it can tell you how busy a stage is ("Stage X: Busy"), a level built from anonymous counts. No names, no node IDs, no map. Nothing about stages or crowds is posted on our website. |
 
-If anything finer than "about a block" ever reaches our server by accident, the server blurs it before saving it.
+If anything finer than about 90 meters ever reaches our server by accident, the server blurs it before saving it.
 
-<!-- TODO (owner): confirm 17 vs 18 bits after Phase 0. 18 bits is about 600 ft, 17 bits about 1,200 ft. -->
+!!! warning "Don't want to be seen near a stage?"
+    Set **position on `forest-chat` to off (0)**, or opt out with the switch on our setup page (below), which turns it off for you. Either one stops your node sending its rough area on `forest-chat`. Your squad still gets your exact location.
+
+    Turning off **OK to MQTT** by hand in the app is not enough on its own: it keeps your packets off our server, but people on the mesh with `forest-chat` can still hear your rough area. Turn off forest-chat position too.
 
 ---
 
@@ -55,7 +59,7 @@ Gateways forward packets from the **public channels only** (`MediumFast`, `fores
 **What we keep:**
 
 - **Your node's ID**, when one of our gateways last heard it, and which gateway that was.
-- **Your rough area (about a block)**, only the latest one, if you share position on `forest-chat`. We don't keep a trail of where you've been.
+- **Your rough area (about 90 meters)**, only the latest one, if you share position on `forest-chat`. We don't keep a trail of where you've been.
 - **Signal numbers per gateway per hour** (how many packets, how strong, how many hops). These carry no node IDs.
 - **How many** messages are posted in each public channel each hour. We count them; **we never keep the text.**
 - For up to 6 hours: a scrambled fingerprint of each packet, so we count it once even when several gateways hear it. This holds no content.
@@ -87,7 +91,7 @@ The internet address (IP) of each gateway is seen when it connects, as with any 
 
 Sharing is **on** by default with the EF settings, because the more nodes we see, the better the help gets. Turning it off is easy, and the mesh works exactly the same for you either way.
 
-**Option 1: our setup page.** Flip the **Share with EF Mesh** switch to off. <!-- TODO: link to efmesh.com/setup once it exists. -->
+**Option 1: our setup page.** Flip the **Share with EF Mesh** switch to off. This also turns off your position on `forest-chat`, so nobody on the mesh sees your rough area there. <!-- TODO: link to efmesh.com/setup once it exists. -->
 
 **Option 2: the Meshtastic® app.**
 
@@ -95,6 +99,7 @@ Sharing is **on** by default with the EF settings, because the more nodes we see
 2. Go to **Radio Configuration → LoRa**.
 3. Turn off **OK to MQTT**.
 4. Tap **Save**. Your radio will reboot.
+5. Also set **position on `forest-chat` to off** (Channels → `forest-chat` → Position). OK to MQTT only keeps your packets off our server; anyone with `forest-chat` on the mesh can still hear your rough area until you turn this off.
 
 With **OK to MQTT** off, your node asks every gateway not to forward your packets, and other people's gateways running official Meshtastic firmware honor that. **Our server also drops any packet that doesn't carry the OK**, wherever it came from.
 
