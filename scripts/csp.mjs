@@ -8,7 +8,7 @@
 //    (frame-ancestors, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, COOP).
 //
 // Policies, strictest that works:
-//   /setup/  Web Serial needs no network: connect-src 'none'; QR codes are data: images.
+//   /setup/  Web Serial needs no network: connect-src 'none'; QR codes are data: images or inline SVG.
 //   /talk/   fetches nothing: connect-src 'none'.
 //   /flash/  manifest + firmware come only from this origin (/flash/ef27/): connect-src 'self'.
 import { createHash } from 'node:crypto'
@@ -50,12 +50,14 @@ const COMMON = {
   'Cross-Origin-Opener-Policy': 'same-origin',
 }
 const PERMS_TOOLS = 'serial=(self), usb=(), camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()'
+// /setup/ also needs the camera, for "Join a friend's squad: scan their QR" (the picture never leaves the page).
+const PERMS_SETUP = 'serial=(self), camera=(self), usb=(), microphone=(), geolocation=(), payment=(), interest-cohort=()'
 const PERMS_TALK = 'serial=(), usb=(), camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()'
 
 const tools = [
   {
     path: '/setup/',
-    perms: PERMS_TOOLS,
+    perms: PERMS_SETUP,
     policy: ({ scripts, styles }) => ({
       'default-src': ["'none'"],
       'script-src': ["'self'", ...scripts],

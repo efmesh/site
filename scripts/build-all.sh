@@ -2,7 +2,7 @@
 # Build the whole efmesh.com site into one folder (default: dist/). Local only: no network, no deploy.
 #
 #   /            MkDocs (mkdocs build --strict)
-#   /setup/      efmesh-setup web/ bundle (Web Serial checker + squad builder)
+#   /setup/      efmesh-setup web/ bundle: "Start here" (USB wizard, phone path, squad, checker) + card.html (printable)
 #   /flash/      efmesh-flasher (branch ef27) static output, base path /flash/, firmware same-origin
 #   /flash/ef27/ ef27-manifest.json + firmware files (FIRMWARE_DIR, default: ef27-local PLACEHOLDERS)
 #   /talk/       efmesh-pages site/public/ ("Why can't I talk?"). Never site/organiser/.
@@ -48,7 +48,7 @@ say "2/5 Setup page (efmesh-setup)"
 wait_load
 (cd "$SETUP_REPO" && nice -n 10 npm run -s build)
 mkdir -p "$OUT/setup"
-cp "$SETUP_REPO/web/index.html" "$SETUP_REPO/web/app.js" "$OUT/setup/"
+cp "$SETUP_REPO/web/index.html" "$SETUP_REPO/web/card.html" "$SETUP_REPO/web/app.js" "$OUT/setup/"
 
 say "3/5 Flasher (efmesh-flasher, nuxt generate under /flash/)"
 manifest="$FLASHER_REPO/ef27-manifest.json"
