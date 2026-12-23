@@ -95,6 +95,13 @@ for (const p of ['/organiser/flow.html', '/flow.html', '/organiser/data/busy.jso
     check(`${p} CSP header (${needle}, frame-ancestors 'none') + X-Frame-Options DENY`, csp.includes(needle) && csp.includes("frame-ancestors 'none'") && r.headers.get('x-frame-options') === 'DENY')
     check(`${p} meta CSP in the HTML (${needle})`, new RegExp(`http-equiv="Content-Security-Policy" content="[^"]*${needle}`).test(html))
   }
+  // Camera only where the squad scanner needs it (/setup/); everywhere else stays off.
+  const pp = async p => (await fetch(`${ORIGIN}${p}`)).headers.get('permissions-policy') || ''
+  check('/setup/ Permissions-Policy: camera and serial for this origin only', /camera=\(self\)/.test(await pp('/setup/')) && /serial=\(self\)/.test(await pp('/setup/')))
+  check('/flash/ and /talk/ Permissions-Policy: camera off', /camera=\(\)/.test(await pp('/flash/')) && /camera=\(\)/.test(await pp('/talk/')))
+  const card = await fetch(`${ORIGIN}/setup/card.html`)
+  const cardHtml = await card.text()
+  check('/setup/card.html served with the /setup/ CSP and no script', card.status === 200 && (card.headers.get('content-security-policy') || '').includes("connect-src 'none'") && !/<script/i.test(cardHtml))
 }
 
 // ---- pages ---------------------------------------------------------------------------------------
@@ -139,7 +146,7 @@ async function open(path, viewport, mobile) {
   return { ctx, page }
 }
 
-const SHOT = new Set(['/', '/setup/', '/talk/', '/flash/', '/docs/2027/squad.html', '/docs/2027/settings.html', '/docs/2027/mqtt.html', '/docs/2027/cant-see-anyone.html'])
+const SHOT = new Set(['/', '/setup/', '/setup/card.html', '/docs/2027/start-here.html', '/talk/', '/flash/', '/docs/2027/squad.html', '/docs/2027/settings.html', '/docs/2027/mqtt.html', '/docs/2027/cant-see-anyone.html'])
 const shotName = p => (p === '/' ? 'home' : p.replace(/^\/|\/$|\.html$/g, '').replace(/\//g, '-'))
 const links = new Map() // href -> first page seen on
 const textHits = []
@@ -150,9 +157,22 @@ for (const path of pages) {
     // Exercise each tool a little (stubs only, no device).
     if (path === '/talk/') await page.locator('details.viewall summary').click()
     if (path === '/setup/' && label === 'desktop') {
+      // Start here: pick the USB door, press Connect. The stub refuses, as a person cancelling the picker would.
+      await page.locator('#door-usb').click()
       await page.locator('#connect').click()
-      await page.waitForTimeout(300)
+      await page.waitForFunction(() => document.getElementById('error').textContent.length > 0, null, { timeout: 5000 }).catch(() => {})
       check('/setup/ connect uses the serial stub only', await page.evaluate(() => window.__serialCalls) === 1)
+      const err = await page.locator('#error').innerText()
+      check('/setup/ a cancelled port picker gives a plain-English message, no stack trace', /No node was picked/.test(err) && !/Error\b|\bat \S+:\d|\.js\b/.test(err), err)
+      const saved = await page.evaluate(() => localStorage.getItem('efmesh-start-v1') || '')
+      check('/setup/ saved progress holds no channel link or key', !/meshtastic\.org|psk|key/i.test(saved), saved)
+    }
+    if (path === '/setup/' && label === '390') {
+      // A phone has no Web Serial: the USB door must say so and offer the phone path.
+      await page.evaluate(() => { delete navigator.serial; delete Navigator.prototype.serial })
+      await page.locator('#door-usb').click()
+      check('/setup/ [390] no Web Serial: says to use the phone path', /Phone path|Chrome|Edge/.test(await page.locator('#unsup-text').innerText()))
+      await page.locator('#unsup-phone').click()
     }
     if (path === '/flash/' && label === 'desktop') {
       await page.locator('[data-testid=device-option]').first().click()
@@ -193,7 +213,7 @@ for (const [p, from] of links) {
   if (r.status !== 200) broken.push(`${p} (from ${from}, HTTP ${r.status})`)
 }
 check(`internal links resolve (${links.size} distinct paths)`, broken.length === 0, broken.join(', '))
-for (const p of ['/setup/', '/flash/', '/talk/']) {
+for (const p of ['/setup/', '/setup/card.html', '/flash/', '/talk/']) {
   const from = [...links].filter(([l]) => l === p).map(([, f]) => f)
   check(`${p} is linked from the site`, from.length > 0, from.join(', '))
 }
