@@ -7,7 +7,10 @@ title: Your Squad
 # Set Up Your Squad
 
 !!! warning "Draft, not live yet"
-    This is a draft for EF Mesh 2027. The setup page it describes isn't built yet. Until this page goes live, follow [Step 8 of How to Connect](../how-to-connect.md#step-8-set-up-your-squads-encrypted-channel).
+    This is a draft for EF Mesh 2027. Until this page goes live, follow [Step 8 of How to Connect](../how-to-connect.md#step-8-set-up-your-squads-encrypted-channel).
+
+!!! tip "The quick way"
+    The [setup page](/setup/) does all of this for you, one step at a time. Pick **Start a new squad** or **Join a friend's squad**. To join, you can scan your friend's QR code with your computer's camera, or paste the link they sent. New here? Begin at [Start Here](start-here.md).
 
 Your squad channel is how your crew finds each other. It's private: only people with your squad's **name and key** can read it or see where you are.
 
@@ -31,7 +34,7 @@ There's one question: **new squad or existing squad?**
 !!! tip "Doing it by hand instead?"
     In the Meshtastic app, open your squad channel, change the name, and tap the **blue lock** (or key) icon to make a fresh key. Then share it the way described under [Existing squad](#existing-squad).
 
-**Open the setup page:** [efmesh.com/setup](/setup/). It needs Chrome or Edge on a computer and a USB cable for your node. New node? Install the EF firmware first with the [EF Mesh Flasher](/flash/).
+**Open the setup page:** [efmesh.com/setup](/setup/). With a computer and a USB cable (Chrome or Edge), it puts the squad on your node for you. With just a phone, it gives you one link with the EF settings and your squad in the right order. If your firmware is old, the page sends you to the [EF Mesh Flasher](/flash/) first and picks up where you left off.
 
 ---
 
@@ -65,7 +68,7 @@ Ask a friend who's already in the squad to share it with you.
 <!-- TODO: confirm the exact menu labels on current iOS and Android apps; they differ. Bench-check that "Add" keeps exact position on the squad. -->
 
 !!! note "Using our setup page instead?"
-    Pick **Existing squad** and paste the squad's exact name and key. The page checks the key looks right, and warns you if the name only differs from your friend's by capitals.
+    Pick **Join a friend's squad**. Scan your friend's QR code with your camera, or paste the link they sent. No link? Type the squad's exact name and key instead. The page checks the key looks right, and warns you if the name only differs from your friend's by capitals.
 
 !!! info "After you join, check your position"
     Open your squad channel's settings and make sure **position** is on and set to **precise**. Some app versions may turn it off when you add a channel. If it's off, your squad won't see where you are.
