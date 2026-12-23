@@ -30,7 +30,7 @@ The setup page walks you through it one step at a time. Pick the way that fits y
 1. **Reads your node.** It shows the model, the firmware, and the radio settings, in plain words.
 2. **Updates the firmware if needed.** *Firmware* is the software inside your node. If yours is old, a button takes you to the [EF Mesh Flasher](/flash/) with your node already picked. Come back when it's done. The page remembers where you were.
 3. **Sets up your squad.** Your *squad* is a private channel for your crew. Start a new one (the page makes a strong key just for you) or join a friend's by scanning their QR code.
-4. **Applies the EF settings in one click.** Your node saves them and restarts once.
+4. **Applies the EF settings in one click.** Your node saves them and restarts once. If you share (you can say no), nodes without Wi-Fi send anonymous public-channel data through your phone: a few MB of phone data a day, and only while the Meshtastic app is connected.
 5. **Checks everything.** You get a green tick for each thing that's right, and a **Fix it** button for anything that isn't.
 
 Then send a test message to your squad. That's it.
@@ -48,7 +48,7 @@ The setup page shows pictures for each one.
 2. **Pair your phone with your node.** Turn on Bluetooth, open the app's Bluetooth tab, and tap your node. The PIN shows on the node's screen. No screen? Try `123456`.
 3. **Scan the EF settings QR** on the [setup page](/setup/). Choose **Replace** when the app asks.
 4. **Make or join your squad** on the setup page. It gives you one link with the EF settings and your squad in the right order.
-5. **Double-check a few settings by hand.** The setup page has a checklist you can tick off. It includes turning on MQTT, which makes your node a *gateway*: it passes public-channel data (never your squad) to EF Mesh. Opted out? Skip that one.
+5. **Double-check a few settings by hand.** The setup page has a checklist you can tick off. It includes turning on MQTT, which makes your node a *gateway*: it passes public-channel data (never your squad) to EF Mesh. Opted out? Skip that one. If your node has no Wi-Fi, it sends that data through your phone: a little phone data (a few MB a day), and only while the Meshtastic app is connected.
 
 ---
 
