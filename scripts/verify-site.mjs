@@ -12,7 +12,7 @@ const DIST = resolve(process.env.OUT || join(SITE, 'dist'))
 const PORT = Number(process.env.PORT || 4329)
 const ORIGIN = `http://localhost:${PORT}`
 const SHOTS = join(SITE, 'screenshots/ef27-site')
-const PW = process.env.PLAYWRIGHT_PATH || '/Users/openclaw/code/beta-sonoran-all/node_modules/playwright/index.js'
+const PW = process.env.PLAYWRIGHT_PATH || `${process.env.HOME}/code/beta-sonoran-all/node_modules/playwright/index.js`
 const pw = await import(PW)
 const { chromium } = pw.chromium ? pw : pw.default
 mkdirSync(SHOTS, { recursive: true })
