@@ -81,13 +81,18 @@ mkdir -p "$OUT/talk"
 cp -R "$PAGES_REPO/site/public/." "$OUT/talk/"
 mv "$OUT/talk/talk.html" "$OUT/talk/index.html"
 # Organiser pages and data must never be in the public build.
-if find "$OUT" \( -iname '*organiser*' -o -iname '*organizer*' -o -name 'flow.html' -o -name 'flow.json' -o -name 'busy.json' \) | grep -q .; then
-  echo "organiser/busy files found in $OUT; refusing." >&2; exit 1
+if find "$OUT" \( -iname '*organiser*' -o -iname '*organizer*' -o -name 'flow.html' -o -name 'flow.json' -o -name 'busy.json' \
+     -o -iname 'heat*.html' -o -iname 'heat*.json' \) | grep -q .; then
+  echo "organiser/busy/heat files found in $OUT; refusing." >&2; exit 1
 fi
 
 say "5/5 Security headers (meta CSP in each tool page + _headers)"
 node "$SITE/scripts/csp.mjs" "$OUT"
 touch "$OUT/.nojekyll"
+
+# Last gate on the whole public build: organiser pages/data by name AND by content marker (the organiser
+# heat page's efmesh-scope meta, the ingest heat export's "kind": "efmesh-heat", the busy JSON shape).
+node "$PAGES_REPO/test/public-guard.mjs" "$OUT" || { echo "public-guard refused $OUT (organiser or crowd data)." >&2; exit 1; }
 
 say "Done: $OUT"
 echo "Check it: node scripts/verify-site.mjs   (or: make verify)"
