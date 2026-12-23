@@ -48,7 +48,7 @@ The setup page shows pictures for each one.
 2. **Pair your phone with your node.** Turn on Bluetooth, open the app's Bluetooth tab, and tap your node. The PIN shows on the node's screen. No screen? Try `123456`.
 3. **Scan the EF settings QR** on the [setup page](/setup/). Choose **Replace** when the app asks.
 4. **Make or join your squad** on the setup page. It gives you one link with the EF settings and your squad in the right order.
-5. **Double-check a few settings by hand.** The setup page has a checklist you can tick off.
+5. **Double-check a few settings by hand.** The setup page has a checklist you can tick off. It includes turning on MQTT, which makes your node a *gateway*: it passes public-channel data (never your squad) to EF Mesh. Opted out? Skip that one.
 
 ---
 
