@@ -9,7 +9,12 @@ title: Can't See Anyone?
 !!! warning "Draft, not live yet"
     This is a draft for EF Mesh 2027. Until it goes live, see [Troubleshooting](../troubleshooting.md).
 
-Your node is on, but the node list is empty, or nobody answers your messages. Work through these four checks in order. Most of the time it's the first one.
+Your node is on, but the node list is empty, or nobody answers your messages.
+
+!!! tip "Have a computer and a USB cable?"
+    The [setup page](/setup/) checks all four things below for you. It shows a green tick for each one that's right and a **Fix it** button for each one that isn't.
+
+Or work through these four checks by hand, in order. Most of the time it's the first one.
 
 Find these settings in the Meshtastic® app: tap your node, then **Radio Configuration**.
 

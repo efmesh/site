@@ -9,7 +9,10 @@ title: EF27 Settings
 !!! warning "Draft, not live yet"
     This is a draft for EF Mesh 2027. These are starting values. We'll test them on real radios before the festival, and some may change. Until this page goes live, keep using [Recommended Settings](../recommended-settings.md).
 
-This page is for people who like to set things up by hand. Every setting is listed with **why** we picked it. If you'd rather not, the [EF setup page](/setup/) will do all of this for you.
+!!! tip "New to this? Use Start Here instead"
+    You don't need this page. [Start Here](start-here.md) sets up your node for you in about 5 minutes, with a computer and USB cable or with just your phone.
+
+This page is for people who like to set things up by hand. Every setting is listed with **why** we picked it.
 
 ---
 
