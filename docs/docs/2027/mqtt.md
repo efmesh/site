@@ -156,6 +156,8 @@ With **OK to MQTT** off, your node asks every gateway not to forward your packet
 
 Want your data gone before the 30 days are up? Send us your **node ID**. It looks like `!a1b2c3d4` and you can find it in the app under your node's info. We'll delete every row about that node: its packets, its latest area and when it was heard (stored under today's daily name), any signal numbers from it if it's one of our camp gateways, and any other node's note that it was heard through it. **Deleted immediately; nothing older than a day is linkable to your node.** The [organizer map](#the-organizer-map) only ever had a separate daily name that nothing can tie back to your node ID; it is gone within 24 hours, and from then on your node is kept off the map too. **We also block that node from then on:** our server drops its packets until 30 days after the festival, so it can't reappear while it keeps transmitting. (We keep only the node ID and the date the block ends, to make the block work.) Then we confirm when it's done.
 
+**Totals stay as they were.** Our organizer team sees headcounts, like "12 people near Honeycomb at 9 pm", counted every 15 minutes and only for groups of 5 or more. Those totals contain no names or node IDs, so there is nothing in them to delete: a total of 12 stays 12. From the moment you ask, your node isn't counted in new totals. Totals are deleted with everything else, 30 days after the festival.
+
 **Contact:** [privacy@efmesh.com](mailto:privacy@efmesh.com)
 
 ---
