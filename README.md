@@ -40,7 +40,7 @@ make verify    # local server + headless Chromium; screenshots in screenshots/ef
 
 | Path | From | Notes |
 |---|---|---|
-| `/setup/` | `~/code/efmesh-setup` `web/` (`npm run -s build`) | Web Serial checker + squad builder. No network at all (`connect-src 'none'`). |
+| `/setup/` | `~/code/efmesh-setup` `web/` (`scripts/build.mjs`) | Start here: USB wizard, phone path, squad, checker; `card.html` printable. No network at all (`connect-src 'none'`). Carries the shared EF gateway login (EF-3): test placeholder unless `SETUP_MQTT_PWFILE=<file outside the repo, mode 600>` is set; check a release with `VERIFY_RELEASE=1 make verify`. |
 | `/flash/` | `~/code/efmesh-flasher` branch `ef27` (`nuxt generate`, base `/flash/`) | Fetches only `/flash/ef27/` on the same origin. |
 | `/flash/ef27/` | `ef27-manifest.json` + `FIRMWARE_DIR` | Default `FIRMWARE_DIR` is `ef27-local`: **placeholder files, not firmware**. Set it for a release. |
 | `/talk/` | `~/code/efmesh-pages` `site/public/` only | "Why can't I talk?". `site/organiser/` is never copied; the build refuses organiser or busy/flow files. |

@@ -101,6 +101,13 @@ for (const p of ['/organiser/flow.html', '/flow.html', '/organiser/data/busy.jso
   check('/flash/ and /talk/ Permissions-Policy: camera off', /camera=\(\)/.test(await pp('/flash/')) && /camera=\(\)/.test(await pp('/talk/')))
   const card = await fetch(`${ORIGIN}/setup/card.html`)
   const cardHtml = await card.text()
+  {
+    // EF gateway login: local builds carry the test placeholder; a release (VERIFY_RELEASE=1) must not.
+    const js = readFileSync(join(DIST, 'setup/app.js'), 'utf8')
+    const placeholder = js.includes('EF-TEST-PLACEHOLDER-NOT-THE-REAL-LOGIN')
+    if (process.env.VERIFY_RELEASE === '1') check('/setup/app.js release: no test placeholder login', !placeholder)
+    else check('/setup/app.js local build: marked as a test build (placeholder login)', placeholder)
+  }
   check('/setup/card.html served with the /setup/ CSP and no script', card.status === 200 && (card.headers.get('content-security-policy') || '').includes("connect-src 'none'") && !/<script/i.test(cardHtml))
 }
 

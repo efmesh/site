@@ -8,7 +8,7 @@
 #   /talk/       efmesh-pages site/public/ ("Why can't I talk?"). Never site/organiser/.
 #   /_headers    security headers per path (Cloudflare Pages format; see README "Hosting and headers")
 #
-# Env: OUT (default dist), SETUP_REPO, FLASHER_REPO, PAGES_REPO, FIRMWARE_DIR, MAX_LOAD (default 12)
+# Env: OUT (default dist), SETUP_MQTT_PWFILE (release login for /setup), SETUP_REPO, FLASHER_REPO, PAGES_REPO, FIRMWARE_DIR, MAX_LOAD (default 12)
 set -euo pipefail
 
 SITE="$(cd "$(dirname "$0")/.." && pwd)"
@@ -46,7 +46,13 @@ cp -R "$BUILD/mkdocs/." "$OUT/"
 
 say "2/5 Setup page (efmesh-setup)"
 wait_load
-(cd "$SETUP_REPO" && nice -n 10 npm run -s build)
+# The setup page carries the shared EF gateway login (EF-3). SETUP_MQTT_PWFILE (a file outside every repo,
+# mode 600) makes a release build; without it the page gets the obvious test placeholder and says so.
+if [ -n "${SETUP_MQTT_PWFILE:-}" ]; then
+  (cd "$SETUP_REPO" && nice -n 10 node scripts/build.mjs --release "$SETUP_MQTT_PWFILE")
+else
+  (cd "$SETUP_REPO" && nice -n 10 node scripts/build.mjs)
+fi
 mkdir -p "$OUT/setup"
 cp "$SETUP_REPO/web/index.html" "$SETUP_REPO/web/card.html" "$SETUP_REPO/web/app.js" "$OUT/setup/"
 
