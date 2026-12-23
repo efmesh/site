@@ -73,4 +73,4 @@ Open a pull request, or drop suggestions in the
 
 ## License
 
-Content is community-contributed. Code is MIT. Hardware brand names and logos belong to their respective owners.
+Content is community-contributed. Code is MIT (`LICENSE`), copyright EF Mesh contributors. Hardware brand names and logos belong to their respective owners.
