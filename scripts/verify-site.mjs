@@ -104,7 +104,7 @@ for (const p of ['/organiser/flow.html', '/flow.html', '/organiser/data/busy.jso
   {
     // EF gateway login: local builds carry the test placeholder; a release (VERIFY_RELEASE=1) must not.
     const js = readFileSync(join(DIST, 'setup/app.js'), 'utf8')
-    const placeholder = js.includes('EF-TEST-PLACEHOLDER-NOT-THE-REAL-LOGIN')
+    const placeholder = js.includes('EF-TEST-NOT-REAL')
     if (process.env.VERIFY_RELEASE === '1') check('/setup/app.js release: no test placeholder login', !placeholder)
     else check('/setup/app.js local build: marked as a test build (placeholder login)', placeholder)
   }
