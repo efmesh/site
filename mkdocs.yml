@@ -54,6 +54,7 @@ nav:
   - Troubleshooting: docs/troubleshooting.md
   - 2027 (draft):
       - Start Here: docs/2027/start-here.md
+      - Get the App: docs/2027/app.md
       - How EF Mesh Uses MQTT: docs/2027/mqtt.md
       - EF27 Settings: docs/2027/settings.md
       - Your Squad: docs/2027/squad.md

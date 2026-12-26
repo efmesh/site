@@ -153,7 +153,7 @@ async function open(path, viewport, mobile) {
   return { ctx, page }
 }
 
-const SHOT = new Set(['/', '/setup/', '/setup/card.html', '/docs/2027/start-here.html', '/talk/', '/flash/', '/docs/2027/squad.html', '/docs/2027/settings.html', '/docs/2027/mqtt.html', '/docs/2027/cant-see-anyone.html'])
+const SHOT = new Set(['/', '/setup/', '/setup/card.html', '/docs/2027/start-here.html', '/talk/', '/flash/', '/docs/2027/squad.html', '/docs/2027/settings.html', '/docs/2027/mqtt.html', '/docs/2027/cant-see-anyone.html', '/docs/2027/app.html'])
 const shotName = p => (p === '/' ? 'home' : p.replace(/^\/|\/$|\.html$/g, '').replace(/\//g, '-'))
 const links = new Map() // href -> first page seen on
 const textHits = []
