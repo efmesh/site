@@ -1,10 +1,10 @@
 ---
 hide:
   - navigation
-title: How EF Mesh Uses MQTT
+title: Privacy (how EF Mesh uses MQTT)
 ---
 
-# How EF Mesh Uses MQTT
+# Privacy: How EF Mesh Uses MQTT
 
 !!! warning "Draft, not live yet"
     This page is a draft for EF Mesh 2027. Nothing described here is turned on yet. Details may change before the festival, and this page will go live **before** any EF settings turn MQTT on.
@@ -26,14 +26,14 @@ MQTT is a simple way for radios to pass what they hear to a server on the intern
 ```
 
 1. Your node sends a packet over the air, like it always does.
-2. A nearby gateway hears it. That might be a camp node with Wi-Fi, or someone's phone with a bar of signal.
+2. A nearby gateway hears it. That might be a camp node with Wi-Fi, or someone's phone with a bar of signal. **The EF Mesh app is a gateway by default**: it passes your node's public packets on through your phone (you can turn that off, see [the app page](app.md#privacy-in-plain-words)). It only ever talks to our server, over an encrypted connection, and only for the three public channels, matched by name and key.
 3. If your node said "OK to MQTT," the gateway forwards it to our server. If it didn't, the gateway skips it.
 
 !!! note "OK to MQTT is a yes to every gateway, not just ours"
     The flag doesn't say *whose* server. With it on, **any** gateway that hears you may forward your public-channel packets to **any** MQTT server its owner chose, including hobbyist servers we don't run. Our rules on this page only cover our server.
 
 !!! info "Only the public channels"
-    Gateways only forward the three **public** channels: the blank primary channel (`MediumFast`), `forest-chat`, and `Weather`. Your **squad channel never reaches us.** Neither do private direct messages, the default kind with the lock icon: our server refuses them even if a gateway sends them. Old-style direct messages that travel on the public channel do reach the server. They are counted and then thrown away, never read or stored.
+    Gateways only forward the three **public** channels: the blank primary channel (your phone shows it as "Primary channel" on iPhone or `MediumFast` on Android), `forest-chat`, and `Weather`. Your **squad channel never reaches us.** Neither do private direct messages, the default kind with the lock icon: our server refuses them even if a gateway sends them. Old-style direct messages that travel on the public channel do reach the server. They are counted and then thrown away, never read or stored.
 
 ---
 
@@ -44,7 +44,8 @@ MQTT is a simple way for radios to pass what they hear to a server on the intern
 | **Your squad** | Your exact spot, a few meters off at most. This goes over your private squad channel only. |
 | **Anyone with the `forest-chat` channel** | Your node in an area about 90 by 65 meters (roughly 300 by 215 feet), if you share position on `forest-chat`. The `forest-chat` key is public, so that can be anyone at the festival or anyone listening to the mesh. That's small enough to tell which stage you're near. Never your exact spot, as long as `forest-chat` stays at the EF setting: on stock firmware, a `forest-chat` set to precise sends your exact spot (see [EF27 Settings](settings.md#firmware); our setup page checks this). |
 | **The EF Mesh server** | The same area, about 90 meters (300 feet). Never your exact spot. |
-| **The EF bot** | If you DM the EF bot on the mesh, it can tell you how busy a stage is ("Stage X: Busy"), a level built from anonymous counts. No names, no node IDs, no map. Nothing about stages or crowds is posted on our website. |
+| **Other people's EF Mesh apps** | Each app works out, **on its own phone**, roughly how busy each stage is (Quiet, Normal, Busy, Packed) from the rough areas its radio hears on `forest-chat`. It sends nothing for this, asks nothing over the mesh, and never shows names or counts. If your node shares its rough area on `forest-chat`, it can count toward that estimate on phones nearby. |
+| **EF Mesh organisers** | Totals only: how many nodes are in each area every 15 minutes, and how many moved between neighbouring areas. Only groups of 5 or more, no node IDs, no names ([more below](#what-we-use-it-for)). Never on our website. |
 
 If anything finer than about 90 meters ever reaches our server by accident, the server blurs it before saving it.
 
@@ -80,6 +81,8 @@ Gateways forward packets from the **public channels only** (`MediumFast`, `fores
 
 **What we don't keep:** message text, names you gave your node, battery or other health numbers, who can hear whom, or any history of your locations beyond the organizer map's last 24 hours.
 
+Your node does send regular health reports (battery, voltage) on the public channel, and gateways (the EF Mesh app included) pass them on with everything else. When they reach our server, it counts the packet and **throws the numbers away** without storing them.
+
 The internet address (IP) of each gateway is seen when it connects, as with any website. Our MQTT server doesn't log it. Our firewall remembers an address for up to an hour only to limit or block floods, and when it blocks or limits one it writes that address to the server's system log (a few lines a minute at most).
 
 ## The organizer map
@@ -113,8 +116,8 @@ Two honest limits. Within those 24 hours, the map shows your node's rough areas,
 
 - **Mesh health.** Is the mesh up? Is one area overloaded?
 - **Dead spots.** Where do messages fail to get through, so we know where a camp node would help most.
-- **"Why can't I talk?" help.** DM `check` to the EF bot and it tells you whether our gateways are hearing your node, and how recently. It only ever answers about you, and only to a private DM (the kind with the lock icon), which proves the message really came from your node.
-- **Stage busy levels, on the mesh only.** DM `busy` to the EF bot and it replies Quiet, Normal, Busy or Packed, built only from anonymous counts. These levels are not posted on our website.
+- **Crowd totals for the organiser team.** Every 15 minutes: how many nodes are in each area (stages included), and how many moved between neighbouring areas. Only areas and moves with **5 or more** nodes are kept; smaller numbers are dropped before anything is written. These totals have **no node IDs or names** and can't be traced back to a node. They're internal, behind a login, and never on our website.
+- **A mesh help bot, maybe later.** We've built a bot you could ask by private message whether our gateways hear you, or how busy a stage is. It needs an EF node on site, so it's **on hold**: it isn't promised for 2027. If it runs, we'll say so here first. Meanwhile, the EF Mesh app shows stage busy levels worked out on your own phone (above).
 
 ---
 
@@ -123,7 +126,7 @@ Two honest limits. Within those 24 hours, the map shows your node's rough areas,
 - **We never sell your data.** Not to anyone, not ever.
 - **We never use it to track individual people.**
 - **Raw data is deleted 30 days after the festival.**
-- **We publish nothing about crowds or locations on our website.** The only crowd information anyone gets is a stage busy level from the EF bot on the mesh, and stages with fewer than 5 nodes always read Quiet.
+- **We publish nothing about crowds or locations on our website.** Organisers see the totals above (groups of 5 or more, no IDs). The busy levels in the EF Mesh app are worked out on each phone from the radios it hears, and never sent to us.
 - If we ever share crowd levels with anyone else, even as totals, we'll say so on this page first.
 
 ---
@@ -132,7 +135,9 @@ Two honest limits. Within those 24 hours, the map shows your node's rough areas,
 
 Sharing is **on** by default with the EF settings, because the more nodes we see, the better the help gets. Turning it off is easy, and the mesh works exactly the same for you either way.
 
-**Option 1: [our setup page](/setup/).** Flip the **Share with EF Mesh** switch to off. This also turns off your position on `forest-chat`, so nobody on the mesh sees your rough area there.
+**Option 1: [our setup page](/setup/) or the EF Mesh app.** Flip the **Share with EF Mesh** switch to off (in the app: **Squad → Who can see where I am**). This also turns off your position on `forest-chat`, so nobody on the mesh sees your rough area there.
+
+Not to be confused with the EF Mesh app's **Share network health through my phone**: that one only decides whether *your phone* carries packets to us. **Share with EF Mesh** decides whether your node's packets may reach us at all, through any gateway.
 
 **Option 2: the Meshtastic® app.**
 
@@ -156,9 +161,11 @@ With **OK to MQTT** off, your node asks every gateway not to forward your packet
 
 Want your data gone before the 30 days are up? Send us your **node ID**. It looks like `!a1b2c3d4` and you can find it in the app under your node's info. We'll delete every row about that node: its packets, its latest area and when it was heard (stored under today's daily name), any signal numbers from it if it's one of our camp gateways, and any other node's note that it was heard through it. **Deleted immediately; nothing older than a day is linkable to your node.** The [organizer map](#the-organizer-map) only ever had a separate daily name that nothing can tie back to your node ID; it is gone within 24 hours, and from then on your node is kept off the map too. **We also block that node from then on:** our server drops its packets until 30 days after the festival, so it can't reappear while it keeps transmitting. (We keep only the node ID and the date the block ends, to make the block work.) Then we confirm when it's done.
 
-**Totals stay as they were.** Our organizer team sees node counts, like "12 nodes near Honeycomb at 9 pm", counted every 15 minutes and only for groups of 5 or more. Those totals contain no names or node IDs, so there is nothing in them to delete: a total of 12 stays 12. From the moment you ask, your node isn't counted in new totals. Totals are deleted with everything else, 30 days after the festival.
+**Totals stay as they were.** Our organizer team sees node counts, like "12 nodes near Honeycomb at 9 pm", and how many moved between neighbouring areas, counted every 15 minutes and only for groups of 5 or more. Those totals contain no names or node IDs, so there is nothing in them to delete: a total of 12 stays 12. From the moment you ask, your node isn't counted in new totals. Totals are deleted with everything else, 30 days after the festival.
 
 **Contact:** [privacy@efmesh.com](mailto:privacy@efmesh.com)
+
+Every promise on this page maps to code and a test in our public repositories (the ingest server, the broker rules and the app's phone uplink): see [github.com/efmesh](https://github.com/efmesh){ target=_blank }.
 
 ---
 

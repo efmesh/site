@@ -58,14 +58,11 @@ Ask a friend who's already in the squad to share it with you.
 2. Scan your friend's QR with your phone's camera, or with the Meshtastic app.
 3. When the app asks, choose **Add**. **Not Replace.** Replace wipes your other channels.
 4. Check that the squad shows up in your channel list with the exact same name, capital letters included.
-5. **Check the order.** "Add" puts the new squad at the **bottom** of your list. Your node sends your location automatically to only one channel (see [Where your position goes](#where-your-position-goes)), so the squad needs to be the first channel with position on. The quickest fix is plugging your node into a computer and opening our setup page. It spots the problem and moves your squad up in one click.
-
-| | iPhone | Android |
-|:--|:--|:--|
-| Sharing the squad | *TODO: screenshot* | *TODO: screenshot* |
-| Choosing Add | *TODO: screenshot* | *TODO: screenshot* |
-
-<!-- TODO: confirm the exact menu labels on current iOS and Android apps; they differ. Bench-check that "Add" keeps exact position on the squad. -->
+5. **Check the order.** "Add" puts the new squad at the **bottom** of your list. Your node sends your location automatically to only one channel (see [Where your position goes](#where-your-position-goes)), so the squad needs to be the first channel with position on. If `forest-chat` sits above your squad, your squad gets nothing automatic. Fix it with whatever you have:
+    - **Just a phone, Meshtastic app:** open **Channels → `forest-chat`** and set its position to **off**. Check `Weather` and the first channel are off too. Now your squad is the first channel with position on. (The cost: strangers no longer see your rough area on `forest-chat`, which is more private anyway.)
+    - **The EF Mesh app:** connect once and tap **Set up for Electric Forest**. It runs the same checks as the setup page and fixes this over Bluetooth.
+    - **A computer:** plug your node in and open our [setup page](/setup/). It spots the problem and moves your squad up in one click.
+    - **The EF firmware** doesn't care about the order: your squad always gets your exact location ([EF27 Settings](settings.md#the-ef-firmware-optional-recommended)).
 
 !!! note "Using our setup page instead?"
     Pick **Join a friend's squad**. Scan your friend's QR code with your camera, or paste the link they sent. No link? Type the squad's exact name and key instead. The page checks the key looks right, and warns you if the name only differs from your friend's by capitals.

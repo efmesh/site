@@ -60,7 +60,7 @@ But if someone **typed** a name like `Primary` or `Forest`, that's a different c
 
 You need **2.7 or newer**. Very old firmware can't talk to newer nodes, and your squad may not get your position.
 
-**Fix:** update with the [EF Mesh Flasher](/flash/) in Chrome or Edge on a computer. It offers the EF build for nodes on the EF list. For any other node, use the [Meshtastic Web Flasher](https://flasher.meshtastic.org){ target=_blank }. See [Step 1 of How to Connect](../how-to-connect.md#step-1-update-your-firmware). Write down your security key first, as that page explains.
+**Fix:** update with the [EF Mesh Flasher](/flash/) in Chrome or Edge on a computer. It offers the EF build for nodes on the EF list. For any other node, use the [Meshtastic Web Flasher](https://flasher.meshtastic.org){ target=_blank }. On most nodes (the ones that install from the browser) **updating erases the node**: your squad, your other channels, its name and its security identity are gone, and friends' private messages to it fail until their app hears the new identity. Note your squad first, or keep a friend's squad QR handy, and re-join it afterwards. A brand-new node has nothing to lose.
 
 ---
 
