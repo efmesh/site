@@ -33,7 +33,7 @@ MQTT is a simple way for radios to pass what they hear to a server on the intern
     The flag doesn't say *whose* server. With it on, **any** gateway that hears you may forward your public-channel packets to **any** MQTT server its owner chose, including hobbyist servers we don't run. Our rules on this page only cover our server.
 
 !!! info "Only the public channels"
-    Gateways only forward the three **public** channels: the blank primary channel (your phone shows it as "Primary channel" on iPhone or `MediumFast` on Android), `forest-chat`, and `Weather`. Your **squad channel never reaches us.** Neither do private direct messages, the default kind with the lock icon: our server refuses them even if a gateway sends them. Old-style direct messages that travel on the public channel do reach the server. They are counted and then thrown away, never read or stored.
+    Gateways only forward the three **public** channels: the blank primary channel (your phone shows it as "Primary channel" on iPhone or `MediumFast` on Android), `forest-chat`, and `Weather`. Your **squad channel never reaches us.** Neither do private direct messages, the default kind with the lock icon: our server refuses them even if a gateway sends them. But a direct message that travels on the public channel does reach the server: in the stock Meshtastic app, that's what happens to a DM sent before the two radios have swapped keys. Private messages sent from the EF Mesh app travel on your squad channel instead. **Our server never stores message text from any channel**: it counts messages per channel, per hour, and throws the text away unread.
 
 ---
 
