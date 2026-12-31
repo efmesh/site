@@ -201,9 +201,9 @@ hide:
 
 <h1>Find Your Squad at Electric Forest — Without Cell Service.</h1>
 
-[Meshtastic](https://meshtastic.org){ target=_blank } is a tiny radio that clips to your pack and lets you text your friends across the Forest **even when cell service is dead**. No subscription. No SIM card. No monthly fee. About $30 to get on the mesh.
+[Meshtastic](https://meshtastic.org){ target=_blank } is a tiny radio that clips to your pack and lets you text your friends across the Forest **even when cell service is dead**. No subscription. No SIM card. No monthly fee. About $30–50 to get on the mesh.
 
-This is the community guide for using it at Electric Forest.
+This is the community guide for using it at Electric Forest 2027, with the free **EF Mesh app**: your squad and the festival map on your phone, offline.
 
 </div>
 
@@ -216,11 +216,11 @@ This is the community guide for using it at Electric Forest.
 </div>
 
 <span class="ef-cta-buttons">
-    [:fontawesome-brands-discord: Join EF Meshtastic on Discord](https://discord.com/channels/260909643574935553/1514411058066882671){ .md-button .md-button--primary target="_blank"}
-    [:material-information-outline: New here? Start with How to Connect](docs/how-to-connect.md){ .md-button }
+    [:material-rocket-launch: Start here](docs/2027/start-here.md){ .md-button .md-button--primary }
+    [:material-cellphone: Get the EF Mesh app](docs/2027/app.md){ .md-button }
 </span>
 
-*Not in the Discord? Join at [discord.gg/electricforest](https://discord.gg/electricforest){ target=_blank } first.*{ .discord-helper }
+*Set up at home, before you go: there's almost no signal at the festival.*{ .discord-helper }
 
 </div>
 
@@ -1380,31 +1380,39 @@ This is the community guide for using it at Electric Forest.
 
 ## Get Started in 3 Steps
 
+!!! warning "Draft for EF Mesh 2027"
+    The 2027 pages are drafts until go-live, and the EF Mesh app isn't in the stores yet. The 2026 guide is under **Archive (2026)** in the menu.
+
 <div class="grid cards" markdown>
 
 -   :material-cart:{ .lg } **1. Get a radio**
 
     ---
 
-    The easiest pick is the **SenseCAP MeshTracker X1** (~$50). It charges over USB-C. See our full picks.
+    About $30–50. The easiest pick is the **SenseCAP MeshTracker X1** (~$50). It charges over USB-C. See our full picks.
 
     [Recommended Hardware](docs/recommended-hardware.md){ .md-button }
 
--   :material-cog:{ .lg } **2. Configure it for the Forest**
+-   :material-cellphone:{ .lg } **2. Get the EF Mesh app**
 
     ---
 
-    There are a few specific settings you need to use to be compatible with the EF mesh. Don't get creative — just follow the steps.
+    It sets up your radio for the Forest in about two minutes. On a computer instead? The [setup page](/setup/) does it over USB. **Do this at home, before you go.**
 
-    [How to Connect](docs/how-to-connect.md){ .md-button }
+    [Start here](docs/2027/start-here.md){ .md-button }
 
--   :material-account-group:{ .lg } **3. Find your squad**
+-   :material-account-group:{ .lg } **3. Make your squad**
 
     ---
 
-    Scan the official EF channels QR, then set up your private squad channel. Then start texting.
+    Your squad is your crew's private channel. Make one in the app, or scan a friend's squad QR. Then start texting.
+
+    [Your Squad](docs/2027/squad.md){ .md-button }
 
 </div>
+
+!!! danger "Used EF Mesh in 2026? Change these 3 settings"
+    The 2026 guide said **Precise Location: Enabled** for `forest-chat` and `Weather`. That shares your exact spot with anyone. For 2027: set `forest-chat` position to about 90 m (or off), set `Weather` position off, and delete the sample squad `chgme-squad` (or turn its position off). Easiest: let the EF Mesh app or the [setup page](/setup/) check your radio. Details on [EF27 Settings](docs/2027/settings.md#firmware).
 
 ---
 

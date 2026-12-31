@@ -39,6 +39,9 @@ Ships from overseas and sometimes sells out, so **order early**.
 **Can't get an X1 in time?** The [RAK WisMesh Tag](https://store.rokland.com/products/wismesh-tag-from-rakwireless-mokosmart-meshtastic-compatible-card-sized-node-us915-mhz){ target=_blank } (~$30–50) and [SenseCAP T-1000-E](https://www.amazon.com/SenseCAP-Card-Tracker-T1000-Meshtastic/dp/B0DJ6KGXKB){ target=_blank } (~$40–60, make sure it says **T-1000-E**) work just as well and are often cheaper or easier to find last-minute, including on Amazon. The catch: they charge with their own **magnetic cable** instead of USB-C, so pack it and don't lose it.
 { .ef-footnote }
 
+All three picks, and more, are on the [EF Mesh Flasher](/flash/) list (marked "Our pick" there).
+{ .ef-footnote }
+
 ---
 
 ## :material-cart-outline: Buying Tips

@@ -45,20 +45,21 @@ repo_url: https://github.com/efmesh/site
 
 nav:
   - Home: index.md
-  - How to Connect: docs/how-to-connect.md
-  - Recommended Hardware: docs/recommended-hardware.md
-  - Recommended Settings: docs/recommended-settings.md
-  - Camp Nodes: docs/camp-nodes.md
-  - Wish Machine Letter: docs/wish-machine-request.md
-  - Advanced Options: docs/advanced.md
-  - Troubleshooting: docs/troubleshooting.md
-  - 2027 (draft):
-      - Start Here: docs/2027/start-here.md
-      - Get the App: docs/2027/app.md
-      - How EF Mesh Uses MQTT: docs/2027/mqtt.md
-      - EF27 Settings: docs/2027/settings.md
-      - Your Squad: docs/2027/squad.md
-      - Can't See Anyone?: docs/2027/cant-see-anyone.md
+  # 2027 first (drafts until go-live: each page keeps its draft banner). The 2026 guide is archived below.
+  - Start Here: docs/2027/start-here.md
+  - Get the App: docs/2027/app.md
+  - Your Squad: docs/2027/squad.md
+  - EF27 Settings: docs/2027/settings.md
+  - Can't See Anyone?: docs/2027/cant-see-anyone.md
+  - Privacy: docs/2027/mqtt.md
+  - Hardware: docs/recommended-hardware.md
+  - Archive (2026):
+      - How to Connect (2026): docs/how-to-connect.md
+      - Recommended Settings (2026): docs/recommended-settings.md
+      - Camp Nodes (2026): docs/camp-nodes.md
+      - Wish Machine Letter (2026): docs/wish-machine-request.md
+      - Advanced Options (2026): docs/advanced.md
+      - Troubleshooting (2026): docs/troubleshooting.md
 
 plugins:
   - offline
@@ -78,7 +79,7 @@ markdown_extensions:
 extra_css:
   - assets/css/extra.css
 
-copyright: Copyright &copy; 2026 EF Meshtastic Community &middot; Not affiliated with or endorsed by Electric Forest, Insomniac, or Madison House Presents.
+copyright: Copyright &copy; 2026 EF Meshtastic Community &middot; <a href="/docs/2027/mqtt.html">Privacy</a> &middot; Not affiliated with or endorsed by Electric Forest, Insomniac, or Madison House Presents.
 extra:
   social:
     - icon: fontawesome/brands/discord
