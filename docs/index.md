@@ -9,7 +9,7 @@ hide:
    for the home page only. Material lifts each page's H2 section list into the
    primary drawer under the active page item AND exposes a chevron toggle (label
    for="__toc") that reveals "Table of contents → What is Meshtastic / Get
-   Started / ..." on tap. owner reported this as junk UX on Home. Fix: hide the
+   Started / ..." on tap. the owner reported this as junk UX on Home. Fix: hide the
    toggle label + chevron + secondary nav, and force the plain anchor (normally
    hidden on mobile when the toggle is present) back into view so the active
    "Home" row still renders. Scoped to Home only via inline <style> in
@@ -24,7 +24,7 @@ hide:
    (>=76.25em, where md-nav--primary becomes the left sidebar) it forced a lone,
    redundant "Home" row into the sidebar — the Home tab is a leaf with no
    children and its page TOC is hidden via `hide: [toc]`, so that anchor was the
-   only thing left, reading as a stray orphan item. owner reported it on desktop.
+   only thing left, reading as a stray orphan item. the owner reported it on desktop.
    Fix: restore the active anchor ONLY inside the mobile drawer (where the row
    is the meaningful active-page label), and on desktop hide it so the Home
    tab's left sidebar collapses to empty. Breakpoint mirrors Material's own

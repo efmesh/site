@@ -864,7 +864,7 @@
    Desktop (>= 76.25em): CSS Grid with a 2-row x 2-col template. The intro and
    cta blocks occupy the left column (row 1 + row 2); the phone spans BOTH rows
    in the right column and is vertically centered (`align-self: center` +
-   `align-items: center`), giving the balance owner asked for. ~60/40 split via a
+   `align-items: center`), giving the balance the owner asked for. ~60/40 split via a
    flexible left column and a fixed-width phone column. The phone's own internal
    sizing/keyframes are untouched (they key off the phone element's own width).
 
@@ -885,7 +885,7 @@
        them). The phone spans both rows and is vertically centered on that same
        midpoint. The phone width is trimmed so its height ~= the left stack's,
        keeping the centered overhang small and even top & bottom — the balanced
-       look owner asked for, with the headline sitting comfortably (not pinned)
+       look the owner asked for, with the headline sitting comfortably (not pinned)
        under the nav. */
     grid-template-rows: auto auto;
     grid-template-areas:
