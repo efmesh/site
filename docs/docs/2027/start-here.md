@@ -38,8 +38,9 @@ Pick the way that fits you:
 1. **Reads your node.** It shows the model, the firmware, and the radio settings, in plain words.
 2. **Updates the firmware if needed.** *Firmware* is the software inside your node. If yours is old, a button takes you to the [EF Mesh Flasher](/flash/) with your node already picked. Come back when it's done. The page remembers where you were.
 3. **Sets up your squad.** Your *squad* is a private channel for your crew. Start a new one (the page makes a strong key just for you) or join a friend's by scanning their QR code.
-4. **Applies the EF settings in one click.** Your node saves them and restarts once. The **Share with EF Mesh** switch (on unless you turn it off) lets nodes pass public-channel mesh-health data to us: no messages, no exact location. A node without Wi-Fi sends it through your phone: a few MB of phone data a day, and only while the Meshtastic app is connected.
-5. **Checks everything.** You get a green tick for each thing that's right, and a **Fix it** button for anything that isn't.
+4. **Names your radio.** Type the name your squad sees next to your messages and on the map (up to 24 letters), and a short name for radio screens (up to 4 letters; the page makes one from your name). Anyone at Forest with a radio can see it. Happy with the name it has? Press **Keep my radio's name**.
+5. **Applies the EF settings in one click.** Your node saves them (and your new name) and restarts once. The **Share with EF Mesh** switch (on unless you turn it off) lets nodes pass public-channel mesh-health data to us: no messages, no exact location. A node without Wi-Fi sends it through your phone: a few MB of phone data a day, and only while the Meshtastic app is connected.
+6. **Checks everything.** You get a green tick for each thing that's right, and a **Fix it** button for anything that isn't.
 
 Then send a test message to your squad. That's it.
 
