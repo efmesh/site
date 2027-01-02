@@ -6,9 +6,6 @@ title: Your Squad
 
 # Set Up Your Squad
 
-!!! warning "Draft, not live yet"
-    This is a draft for EF Mesh 2027. Until this page goes live, follow [Step 8 of How to Connect](../how-to-connect.md#step-8-set-up-your-squads-encrypted-channel).
-
 !!! tip "The quick way"
     The [setup page](/setup/) does all of this for you, one step at a time. Pick **Start a new squad** or **Join a friend's squad**. To join, you can scan your friend's QR code with your computer's camera, or paste the link they sent. New here? Begin at [Start Here](start-here.md).
 
@@ -62,7 +59,7 @@ Ask a friend who's already in the squad to share it with you.
     - **Just a phone, Meshtastic app:** open **Channels → `forest-chat`** and set its position to **off**. Check `Weather` and the first channel are off too. Now your squad is the first channel with position on. (The cost: strangers no longer see your rough area on `forest-chat`, which is more private anyway.)
     - **The EF Mesh app:** connect once and tap **Set up for Electric Forest**. It runs the same checks as the setup page and fixes this over Bluetooth.
     - **A computer:** plug your node in and open our [setup page](/setup/). It spots the problem and moves your squad up in one click.
-    - **The EF firmware** doesn't care about the order: your squad always gets your exact location ([EF27 Settings](settings.md#the-ef-firmware-optional-recommended)).
+    - **The EF firmware** doesn't care about the order: your squad always gets your exact location ([Do It Yourself](by-hand.md#the-ef-firmware-optional-recommended)).
 
 !!! note "Using our setup page instead?"
     Pick **Join a friend's squad**. Scan your friend's QR code with your camera, or paste the link they sent. No link? Type the squad's exact name and key instead. The page checks the key looks right, and warns you if the name only differs from your friend's by capitals.

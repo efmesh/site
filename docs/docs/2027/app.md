@@ -6,9 +6,6 @@ title: Get the EF Mesh App
 
 # Get the EF Mesh App
 
-!!! warning "Draft, not live yet"
-    This is a draft for EF Mesh 2027. The app isn't in the App Store or Google Play yet, and details may change before it is. Until then, use the [setup page](/setup/) and the free Meshtastic® app, as described on [Start Here](start-here.md).
-
 !!! tip "Set up at home, before you go"
     Install the app and set up your node where you have Wi-Fi or signal: it takes about 5 minutes. There's almost no signal at the festival. After that, the app works with no signal at all: the map, your squad and chat all go over your node's radio.
 
@@ -84,9 +81,9 @@ Questions or a deletion request: [privacy@efmesh.com](mailto:privacy@efmesh.com)
 
 ## Stuck?
 
-- **Nobody shows up?** See [Can't See Anyone?](cant-see-anyone.md).
+- **Nobody shows up?** See [Help](help.md#cant-see-anyone).
 - **You see people but can't message them?** See [Why can't I talk?](/talk/), or tap **Help → Why can't I talk?** in the app.
-- **Want to know every setting, and why?** See [EF27 Settings](settings.md).
+- **Want to know every setting, and why?** See [Do It Yourself](by-hand.md).
 
 The app is free and open source (GPL-3.0): [efmesh/app](https://github.com/efmesh/app){ target=_blank } (the shared spec, map and tests), [efmesh/app-ios](https://github.com/efmesh/app-ios){ target=_blank } and [efmesh/app-android](https://github.com/efmesh/app-android){ target=_blank }. Store links are coming soon.
 

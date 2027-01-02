@@ -6,11 +6,11 @@ title: Privacy
 
 # Privacy
 
-!!! warning "Draft, not live yet"
-    This page is a draft for EF Mesh 2027. Nothing described here is turned on yet. Details may change before the festival, and this page will go live **before** any EF settings turn MQTT on.
+!!! note "Draft"
+    Nothing described here is turned on yet. Details may change before the festival, and this page will go live **before** any EF settings turn sharing on.
 
 !!! abstract "In short"
-    Your messages go radio to radio; no server needed. By default your radio also sends what it hears on the public channels (the main channel, `forest-chat` and `Weather`) to the EF Mesh server, so we can find dead spots and see how busy areas are. Public-channel messages are public, like a community chat: the server sees them but **keeps no message text**, only counts and rough areas (about 90 m) under an ID that changes every day, deleted 30 days after the festival. **Your squad chat and private (direct) messages are never sent to it.** Turn sharing off any time; everything on the mesh still works.
+    Your messages go radio to radio; no server needed. By default your radio also sends what it hears on the public channels (the main channel, `forest-chat` and `Weather`) to the EF Mesh server, so we can find dead spots and see how busy areas are. Public-channel messages are public, like a community chat: the server sees them but **keeps no message text**, only counts and rough areas (about 90 m) under an ID that changes every day, deleted 30 days after the festival. **Your squad chat and private (direct) messages are never sent to it** (one exception in the official Meshtastic app, [below](#how-the-data-gets-to-us)). Turn sharing off any time; everything on the mesh still works.
 
 ---
 
@@ -45,7 +45,7 @@ MQTT is a simple way for radios to pass what they hear to a server on the intern
 | Who | What they see |
 |:--|:--|
 | **Your squad** | Your exact spot, a few meters off at most. This goes over your private squad channel only. |
-| **Anyone with the `forest-chat` channel** | Your node in an area about 90 by 65 meters (roughly 300 by 215 feet), if you share position on `forest-chat`. The `forest-chat` key is public, so that can be anyone at the festival or anyone listening to the mesh. That's small enough to tell which stage you're near. Never your exact spot, as long as `forest-chat` stays at the EF setting: on stock firmware, a `forest-chat` set to precise sends your exact spot (see [EF27 Settings](settings.md#firmware); our setup page checks this). |
+| **Anyone with the `forest-chat` channel** | Your node in an area about 90 by 65 meters (roughly 300 by 215 feet), if you share position on `forest-chat`. The `forest-chat` key is public, so that can be anyone at the festival or anyone listening to the mesh. That's small enough to tell which stage you're near. Never your exact spot, as long as `forest-chat` stays at the EF setting: on stock firmware, a `forest-chat` set to precise sends your exact spot (see [Do It Yourself](by-hand.md#firmware); our setup page checks this). |
 | **The EF Mesh server** | The same area, about 90 meters (300 feet). Never your exact spot. |
 | **Other people's EF Mesh apps** | Each app works out, **on its own phone**, roughly how busy each stage is (Quiet, Normal, Busy, Packed) from the rough areas its radio hears on `forest-chat`. It sends nothing for this, asks nothing over the mesh, and never shows names or counts. If your node shares its rough area on `forest-chat`, it can count toward that estimate on phones nearby. |
 | **EF Mesh organisers** | Totals only: how many nodes are in each area every 15 minutes, and how many moved between neighbouring areas. Only groups of 5 or more, no node IDs, no names ([more below](#what-we-use-it-for)). Never on our website. |

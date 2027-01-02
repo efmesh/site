@@ -1412,7 +1412,7 @@ This is the community guide for using it at Electric Forest 2027. Use the free *
 </div>
 
 !!! danger "Used EF Mesh in 2026? Change these 3 settings"
-    The 2026 guide said **Precise Location: Enabled** for `forest-chat` and `Weather`. That shares your exact spot with anyone. For 2027: set `forest-chat` position to about 90 m (or off), set `Weather` position off, and delete the sample squad `chgme-squad` (or turn its position off). Easiest: let the EF Mesh app or the [setup page](/setup/) check your radio. Details on [EF27 Settings](docs/2027/settings.md#firmware).
+    The 2026 guide said **Precise Location: Enabled** for `forest-chat` and `Weather`. That shares your exact spot with anyone. For 2027: set `forest-chat` position to about 90 m (or off), set `Weather` position off, and delete the sample squad `chgme-squad` (or turn its position off). Easiest: let the EF Mesh app or the [setup page](/setup/) check your radio. Details on [EF27 Settings](docs/2027/by-hand.md#firmware).
 
 ---
 
