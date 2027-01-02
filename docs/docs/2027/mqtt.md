@@ -9,6 +9,9 @@ title: Privacy (how EF Mesh uses MQTT)
 !!! warning "Draft, not live yet"
     This page is a draft for EF Mesh 2027. Nothing described here is turned on yet. Details may change before the festival, and this page will go live **before** any EF settings turn MQTT on.
 
+!!! abstract "In short"
+    Your messages go radio to radio; no server needed. By default your radio also sends what it hears on the public channels (the main channel, `forest-chat` and `Weather`) to the EF Mesh server, so we can find dead spots and see how busy areas are. Public-channel messages are public, like a community chat: the server sees them but **keeps no message text**, only counts and rough areas (about 90 m) under an ID that changes every day, deleted 30 days after the festival. **Your squad chat and private (direct) messages are never sent to it.** Turn sharing off any time; everything on the mesh still works.
+
 ---
 
 ## What is MQTT?
