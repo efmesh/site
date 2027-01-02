@@ -85,6 +85,22 @@ const tools = [
     }),
   },
   {
+    // "Is my radio working?" (efmesh-pages check.html). A demo today: fetches nothing. When real data is
+    // connected, connect-src gets exactly that one endpoint (after the security review).
+    path: '/check/',
+    perms: PERMS_TALK,
+    policy: ({ scripts, styles }) => ({
+      'default-src': ["'none'"],
+      'script-src': ["'self'", ...scripts],
+      'style-src': ["'self'", ...styles],
+      'img-src': ["'self'", 'data:'],
+      'connect-src': ["'none'"],
+      'base-uri': ["'none'"],
+      'form-action': ["'none'"],
+      'object-src': ["'none'"],
+    }),
+  },
+  {
     path: '/flash/',
     perms: PERMS_TOOLS,
     policy: ({ scripts, styles, styleAttrs }) => ({

@@ -1391,7 +1391,7 @@ Every radio makes the mesh stronger for everyone. Use the free **EF Mesh app** o
 
 -   [**4. Test it**](docs/2027/start-here.md#test)
 
-    Send a message. Not working? A quick check shows the fix.
+    Check that other radios hear yours, and send a message. Not working? A quick check shows the fix.
 
 </div>
 
@@ -1401,6 +1401,7 @@ Used EF Mesh in 2026? Step 3 also fixes three settings that shared your exact sp
 
 <div class="grid cards ef-help-cards" markdown>
 
+-   [**Is my radio working?**](/check/): type your radio's name and see whether other radios have heard it.
 -   [**Help**](docs/2027/help.md): fixes for every step, most likely first.
 -   [**Why can't I talk?**](/talk/): nine quick questions when you see people but can't message them.
 -   [**Ask on Discord**](https://discord.com/channels/260909643574935553/1514411058066882671){ target=_blank }: the EF Discord's Meshtastic thread. Not in it? [Join first](https://discord.gg/electricforest){ target=_blank }.

@@ -10,6 +10,7 @@ description: Fixes for the things that go wrong with a Meshtastic radio at Elect
 Find the step you're on. Most problems are one of the first few fixes. Still stuck? [Ask on Discord](#still-stuck).
 
 !!! tip "Let a page check for you"
+    - **Is my radio working?** [Type its name](/check/) to see whether other radios have heard it today.
     - **You see people but can't message them:** [Why can't I talk?](/talk/) asks nine quick questions and shows the fix for each.
     - **Have a computer and a USB cable:** the [setup page](/setup/) reads your radio and shows a green tick for each setting that's right, and a **Fix it** button for each one that isn't.
 

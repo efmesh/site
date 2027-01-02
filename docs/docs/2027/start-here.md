@@ -59,11 +59,12 @@ Already have a friend's squad? Scan their invite code and choose **Replace**. Mo
 
 ## 4. Test it { #test }
 
-Send a message to your squad, or to `forest-chat`. Within a few minutes, other radios nearby should show up in your app's node list.
+Type your radio's name into **Is my radio working?**: it tells you whether other radios have heard yours today, or what to try. Then send a message to your squad, or to `forest-chat`.
 
-If that works, you're set for Forest. If not, **Why can't I talk?** asks nine quick questions, most likely first, and shows the fix for each.
+[:material-check-circle: Is my radio working?](/check/){ .md-button .md-button--primary }
+[Why can't I talk?](/talk/){ .md-button }
 
-[:material-check-circle: Why can't I talk?](/talk/){ .md-button .md-button--primary }
+**Why can't I talk?** is for when you see people but messages don't get through: nine quick questions, most likely first, with the fix for each.
 
 ??? question "Something's not working?"
     - **Nobody nearby to test with?** At home, a friend's radio is the best test. The setup page's last step also checks every setting and shows a green tick for each one that's right.

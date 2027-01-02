@@ -46,7 +46,9 @@ nav:
   # The easy path first (2027 drafts until go-live). Privacy is linked from the footer; moved pages
   # (mqtt, settings, cant-see-anyone) are redirect stubs and stay out of the menu.
   - Home: index.md
-  - Get Started: docs/2027/start-here.md
+  - Get Started:
+      - The four steps: docs/2027/start-here.md
+      - Is my radio working?: /check/
   - Radios: docs/recommended-hardware.md
   - The App: docs/2027/app.md
   - Your Squad: docs/2027/squad.md

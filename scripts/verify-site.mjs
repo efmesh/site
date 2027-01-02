@@ -87,7 +87,7 @@ for (const p of ['/organiser/flow.html', '/flow.html', '/organiser/data/busy.jso
   check(`organiser/busy path absent: ${p}`, r.status === 404, `HTTP ${r.status}`)
 }
 {
-  const want = { '/setup/': "connect-src 'none'", '/talk/': "connect-src 'none'", '/flash/': "connect-src 'self'" }
+  const want = { '/setup/': "connect-src 'none'", '/talk/': "connect-src 'none'", '/check/': "connect-src 'none'", '/flash/': "connect-src 'self'" }
   for (const [p, needle] of Object.entries(want)) {
     const r = await fetch(`${ORIGIN}${p}`)
     const csp = r.headers.get('content-security-policy') || ''
@@ -153,7 +153,7 @@ async function open(path, viewport, mobile) {
   return { ctx, page }
 }
 
-const SHOT = new Set(['/', '/setup/', '/setup/card.html', '/docs/2027/start-here.html', '/talk/', '/flash/', '/docs/2027/squad.html', '/docs/2027/by-hand.html', '/docs/2027/privacy.html', '/docs/2027/help.html', '/docs/recommended-hardware.html', '/docs/2027/app.html'])
+const SHOT = new Set(['/', '/check/', '/setup/', '/setup/card.html', '/docs/2027/start-here.html', '/talk/', '/flash/', '/docs/2027/squad.html', '/docs/2027/by-hand.html', '/docs/2027/privacy.html', '/docs/2027/help.html', '/docs/recommended-hardware.html', '/docs/2027/app.html'])
 const shotName = p => (p === '/' ? 'home' : p.replace(/^\/|\/$|\.html$/g, '').replace(/\//g, '-'))
 const links = new Map() // href -> first page seen on
 const textHits = []
@@ -220,7 +220,7 @@ for (const [p, from] of links) {
   if (r.status !== 200) broken.push(`${p} (from ${from}, HTTP ${r.status})`)
 }
 check(`internal links resolve (${links.size} distinct paths)`, broken.length === 0, broken.join(', '))
-for (const p of ['/setup/', '/setup/card.html', '/flash/', '/talk/']) {
+for (const p of ['/setup/', '/setup/card.html', '/flash/', '/talk/', '/check/']) {
   const from = [...links].filter(([l]) => l === p).map(([, f]) => f)
   check(`${p} is linked from the site`, from.length > 0, from.join(', '))
 }

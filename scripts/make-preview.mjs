@@ -75,7 +75,7 @@ for (const f of files) {
   } else if (!inFlasher && (ext === '.js' || ext === '.mjs')) {
     // Tool pages (setup, talk) carry a few root paths as string literals, e.g. FLASH_URL = "/flash/".
     let s = readFileSync(f, 'utf8')
-    s = s.replace(/(["'`])\/(setup|flash|talk|docs|assets|search)(\/[^"'`]*)?\1/g, (m, q, a, b = '') => { rewrites++; return `${q}${p}/${a}${b}${q}` })
+    s = s.replace(/(["'`])\/(setup|flash|talk|check|docs|assets|search)(\/[^"'`]*)?\1/g, (m, q, a, b = '') => { rewrites++; return `${q}${p}/${a}${b}${q}` })
     writeFileSync(f, s)
   }
 }

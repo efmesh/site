@@ -92,6 +92,16 @@ say "4/5 Talk page (efmesh-pages site/public only)"
 mkdir -p "$OUT/talk"
 cp -R "$PAGES_REPO/site/public/." "$OUT/talk/"
 mv "$OUT/talk/talk.html" "$OUT/talk/index.html"
+# "Is my radio working?" lives at the short address /check/ (easy to type off a flyer); /talk/check.html forwards.
+if [ -f "$OUT/talk/check.html" ]; then
+  mkdir -p "$OUT/check/assets"
+  mv "$OUT/talk/check.html" "$OUT/check/index.html"
+  cp "$OUT/talk/assets/ef.css" "$OUT/talk/assets/common.js" "$OUT/talk/assets/check.css" "$OUT/talk/assets/check.js" "$OUT/check/assets/"
+  rm -f "$OUT/talk/assets/check.css" "$OUT/talk/assets/check.js"
+  printf '%s\n' '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">' \
+    '<meta http-equiv="refresh" content="0; url=../check/"><title>Moved</title></head>' \
+    '<body><p>This page has moved: <a href="../check/">Is my radio working?</a></p></body></html>' > "$OUT/talk/check.html"
+fi
 # Organiser pages and data must never be in the public build.
 if find "$OUT" \( -iname '*organiser*' -o -iname '*organizer*' -o -name 'flow.html' -o -name 'flow.json' -o -name 'busy.json' \
      -o -iname 'heat*.html' -o -iname 'heat*.json' \) | grep -q .; then
