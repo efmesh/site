@@ -16,8 +16,8 @@ title: Do It Yourself
 - **Your messages go radio to radio.** No server and no cell service needed. Your phone only talks to your own radio, over Bluetooth.
 - **By default, your radio also sends what it hears on the public channels** (the main channel, `forest-chat` and `Weather`) to the EF Mesh server, so we can find dead spots and see how busy areas are. A radio without Wi-Fi does this through your phone ("MQTT via phone"), while the app is connected.
 - **Public-channel messages are public,** like a community chat: the server sees them but **keeps no message text**, only counts and rough areas (about 90 m) under an ID that changes every day, deleted 30 days after the festival.
-- **Your squad chat and private (direct) messages are never sent to it.** (One exception in the stock app: a direct message sent before two radios have swapped keys travels on the main channel, so it's public. [More](mqtt.md#what-reaches-us-and-what-we-keep).)
-- **Turn sharing off any time; everything on the mesh still works.** Details: [Privacy](mqtt.md).
+- **Your squad chat and private (direct) messages are never sent to it.** (One exception in the stock app: a direct message sent before two radios have swapped keys travels on the main channel, so it's public. [More](privacy.md#what-reaches-us-and-what-we-keep).)
+- **Turn sharing off any time; everything on the mesh still works.** Details: [Privacy](privacy.md).
 
 ---
 
@@ -117,7 +117,7 @@ Firmware: 2.7 or newer; the EF build is 2.8.4. Delete the 2026 sample squad `chg
 
 ### Opting out of sharing
 
-Turn off **OK to MQTT** (row 10), turn off **MQTT** (row 11), and set `forest-chat` position to **off**. Nothing changes on the mesh: your squad, chat and map work the same. More on [Privacy](mqtt.md#how-to-opt-out).
+Turn off **OK to MQTT** (row 10), turn off **MQTT** (row 11), and set `forest-chat` position to **off**. Nothing changes on the mesh: your squad, chat and map work the same. More on [Privacy](privacy.md#how-to-opt-out).
 
 ### Want it checked?
 

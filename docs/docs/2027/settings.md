@@ -71,14 +71,14 @@ Firmware: 2.7 or newer; the EF build is 2.8.4. Delete the 2026 sample squad `chg
 
 - **On the EF firmware,** position broadcast is every 15 minutes and device telemetry every 30 minutes by default; the values above are what the setup page writes on any firmware.
 - **Never turn on:** admin keys, managed mode, Store & Forward, or the Router or Repeater roles. They cause trouble on a festival mesh.
-- **Neighbor info** isn't sent over the air, to save airtime, and our server doesn't keep it: we keep no record of who can hear whom ([what we keep](mqtt.md#what-reaches-us-and-what-we-keep)).
+- **Neighbor info** isn't sent over the air, to save airtime, and our server doesn't keep it: we keep no record of who can hear whom ([what we keep](privacy.md#what-reaches-us-and-what-we-keep)).
 - **forest-chat position is public:** anyone can see it. [Why, and how to turn it off](#position-on-forest-chat).
 
 ### Position on forest-chat
 
 `forest-chat` gets your position at about 90 m (300 ft, 19 bits): fine enough to tell small stages apart, so the EF Mesh app can estimate how busy each stage is (on each phone, from the radios it hears; nothing is sent), and never an exact pin.
 
-- **It's public.** Anyone with the `forest-chat` key (printed below) can see your node in an area about 90 by 65 m (300 by 215 ft), under your node's name. On the EF firmware that's every 30 minutes, day and night, so someone recording all weekend sees roughly where you camp too ([more](mqtt.md#what-the-forest-chat-copy-is-plainly)).
+- **It's public.** Anyone with the `forest-chat` key (printed below) can see your node in an area about 90 by 65 m (300 by 215 ft), under your node's name. On the EF firmware that's every 30 minutes, day and night, so someone recording all weekend sees roughly where you camp too ([more](privacy.md#what-the-forest-chat-copy-is-plainly)).
 - **To stop it,** set forest-chat position to off (0), or turn off **Share with EF Mesh** on the setup page or in the app, which turns it off for you. (Turning off OK to MQTT alone only keeps you off our server.)
 - **On the EF firmware,** forest-chat gets a copy at about 90 m every 30 minutes, or sooner when you move into a different area, while your squad gets the exact one.
 - **On stock firmware,** only your first position channel (your squad) gets automatic updates, so forest-chat gets none, but it still answers anyone who asks at whatever precision it's set to: **keep it at 19 bits or off, never precise** (see [Firmware](#firmware)).

@@ -52,7 +52,6 @@ nav:
   - Your Squad: docs/2027/squad.md
   - EF27 Settings: docs/2027/settings.md
   - Can't See Anyone?: docs/2027/cant-see-anyone.md
-  - Privacy: docs/2027/mqtt.md
   - Hardware: docs/recommended-hardware.md
   - Archive (2026):
       - How to Connect (2026): docs/how-to-connect.md
@@ -80,7 +79,7 @@ markdown_extensions:
 extra_css:
   - assets/css/extra.css
 
-copyright: Copyright &copy; 2026 EF Meshtastic Community &middot; <a href="/docs/2027/mqtt.html">Privacy</a> &middot; Not affiliated with or endorsed by Electric Forest, Insomniac, or Madison House Presents.
+copyright: &copy; EF Meshtastic Community &middot; <a href="/docs/2027/privacy.html">Privacy</a> &middot; Not affiliated with or endorsed by Electric Forest, Insomniac, or Madison House Presents.
 extra:
   social:
     - icon: fontawesome/brands/discord
