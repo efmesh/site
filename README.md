@@ -74,3 +74,16 @@ Open a pull request, or drop suggestions in the
 ## License
 
 Content is community-contributed. Code is MIT (`LICENSE`), copyright EF Mesh contributors. Hardware brand names and logos belong to their respective owners.
+
+## Preview at /test/
+
+A preview of this branch can sit beside the live site without changing it:
+
+    BASE_PATH=/test/ OUT=$PWD/dist-preview-build scripts/build-all.sh
+    node scripts/make-preview.mjs dist-preview-build preview /test/
+
+`preview/test/` then holds the site with every link under `/test/`, a "Preview" banner and
+`noindex` on every page, no sitemap, and no firmware images (a public firmware release is its own
+decision). Publish it by adding that folder as `test/` to the branch the live site is served from;
+take it down by deleting `test/` there. A normal deploy of `main` (`mkdocs gh-deploy --force`)
+also removes it.

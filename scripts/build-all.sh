@@ -8,7 +8,7 @@
 #   /talk/       efmesh-pages site/public/ ("Why can't I talk?"). Never site/organiser/.
 #   /_headers    security headers per path (Cloudflare Pages format; see README "Hosting and headers")
 #
-# Env: OUT (default dist), SETUP_MQTT_PWFILE (release login for /setup), SETUP_REPO, FLASHER_REPO, PAGES_REPO, FIRMWARE_DIR, MAX_LOAD (default 12)
+# Env: OUT (default dist), BASE_PATH (default /), SETUP_MQTT_PWFILE (release login for /setup), SETUP_REPO, FLASHER_REPO, PAGES_REPO, FIRMWARE_DIR, MAX_LOAD (default 12)
 set -euo pipefail
 
 SITE="$(cd "$(dirname "$0")/.." && pwd)"
@@ -19,6 +19,10 @@ FLASHER_REPO="${FLASHER_REPO:-$HOME/code/efmesh-flasher}"
 PAGES_REPO="${PAGES_REPO:-$HOME/code/efmesh-pages}"
 FIRMWARE_DIR="${FIRMWARE_DIR:-$FLASHER_REPO/ef27-local}"
 MAX_LOAD="${MAX_LOAD:-12}"
+# BASE_PATH: where the site will be served (default /). A preview at /test/ builds the flasher for that path;
+# scripts/make-preview.mjs then rewrites the rest of the links (see README "Preview at /test/").
+BASE_PATH="${BASE_PATH:-/}"
+case "$BASE_PATH" in /*/|/) ;; *) echo "BASE_PATH must start and end with / (got $BASE_PATH)" >&2; exit 1 ;; esac
 MKDOCS="${MKDOCS:-$SITE/.venv/bin/mkdocs}"
 [ -x "$MKDOCS" ] || MKDOCS=mkdocs
 
@@ -64,7 +68,7 @@ sha_before=$(shasum -a 256 "$manifest" | awk '{print $1}')
 rm -rf "$BUILD/flash-output"
 wait_load
 (cd "$FLASHER_REPO" && \
-  NUXT_APP_BASE_URL=/flash/ EF_BASE_URL=/flash/ef27 EF_SETUP_URL=/setup/ \
+  NUXT_APP_BASE_URL="${BASE_PATH}flash/" EF_BASE_URL="${BASE_PATH}flash/ef27" EF_SETUP_URL="${BASE_PATH}setup/" \
   EF_NUXT_BUILD_DIR=.nuxt-efsite EF_NUXT_OUTPUT_DIR="$BUILD/flash-output" \
   nice -n 10 npx --no-install nuxt generate)
 mkdir -p "$OUT/flash/ef27"
