@@ -201,9 +201,9 @@ hide:
 
 <h1>Find Your Squad at Electric Forest — Without Cell Service.</h1>
 
-[Meshtastic](https://meshtastic.org){ target=_blank } is a tiny radio that clips to your pack and lets you text your friends across the Forest **even when cell service is dead**. No subscription. No SIM card. No monthly fee. About $30–50 to get on the mesh.
+[Meshtastic](https://meshtastic.org){ target=_blank } runs on a tiny radio that clips to your pack and lets you text your friends across the Forest **even when cell service is dead**. No subscription. No SIM card. No monthly fee. About $30–50 to get on the mesh.
 
-This is the community guide for using it at Electric Forest 2027, with the free **EF Mesh app**: your squad and the festival map on your phone, offline.
+This is the community guide for using it at Electric Forest 2027. Use the free **EF Mesh app** (your squad and the festival map on your phone, offline) or the official Meshtastic app: it's the same mesh either way.
 
 </div>
 
@@ -230,12 +230,12 @@ This is the community guide for using it at Electric Forest 2027, with the free 
 
 ## What is Meshtastic?
 
-[Meshtastic](https://meshtastic.org){ target=_blank } is free messaging on tiny radios that talk directly to each other — your message hops phone-to-phone through everyone nearby until it reaches your friend, no cell service needed.
+[Meshtastic](https://meshtastic.org){ target=_blank } is free messaging on tiny radios that talk directly to each other. Your phone connects to your own radio over Bluetooth, and your message hops radio-to-radio through everyone nearby until it reaches your friend. No cell service and no server needed.
 
 ---
 
 <div class="mesh-animation" aria-hidden="true">
-<svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animation of 12 phones across the Forest, with colored messages hopping phone-to-phone — each phone passes every message along to its neighbors, so a single text reaches the whole crowd in a few quick jumps.">
+<svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animation of 12 radios across the Forest, with colored messages hopping radio-to-radio — each radio passes every message along to its neighbors, so a single text reaches the whole crowd in a few quick jumps.">
   <defs>
     <symbol id="phone" viewBox="0 0 24 36">
       <rect x="2" y="2" width="20" height="32" rx="3" ry="3" fill="#2e1d4d" stroke="#a78bfa" stroke-width="1.5"/>
@@ -1373,7 +1373,7 @@ This is the community guide for using it at Electric Forest 2027, with the free 
     <circle class="mesh-msg mesh-msg--cyan mesh-seg-g-l3-p3-p2"  r="5" style="animation-delay:-28.572s"/>
   </g>
 </svg>
-<p class="mesh-caption">Each phone passes the message along to every phone nearby — so even from the far side of the Forest, your message can hop through the crowd until it reaches your crew.</p>
+<p class="mesh-caption">Each radio passes the message along to every radio nearby — so even from the far side of the Forest, your message can hop through the crowd until it reaches your crew.</p>
 </div>
 
 ---
@@ -1393,11 +1393,11 @@ This is the community guide for using it at Electric Forest 2027, with the free 
 
     [Recommended Hardware](docs/recommended-hardware.md){ .md-button }
 
--   :material-cellphone:{ .lg } **2. Get the EF Mesh app**
+-   :material-cellphone:{ .lg } **2. Set up your radio**
 
     ---
 
-    It sets up your radio for the Forest in about two minutes. On a computer instead? The [setup page](/setup/) does it over USB. **Do this at home, before you go.**
+    The free EF Mesh app sets it up for the Forest in about two minutes. On a computer instead? The [setup page](/setup/) does it over USB. Prefer the official Meshtastic app, or typing it in yourself? [Do it yourself](docs/2027/by-hand.md) has every step and value. **Do this at home, before you go.**
 
     [Start here](docs/2027/start-here.md){ .md-button }
 
