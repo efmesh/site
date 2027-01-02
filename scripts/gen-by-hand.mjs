@@ -68,6 +68,7 @@ const ENUMS = {
   'lora.region': Config.Config_LoRaConfig_RegionCode,
   'device.role': Config.Config_DeviceConfig_Role,
   'device.rebroadcastMode': Config.Config_DeviceConfig_RebroadcastMode,
+  'device.buzzerMode': Config.Config_DeviceConfig_BuzzerMode,
   'display.units': Config.Config_DisplayConfig_DisplayUnits,
 }
 function yamlProblems() {

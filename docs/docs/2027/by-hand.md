@@ -95,10 +95,11 @@ Every setting the EF Mesh app and the [setup page](/setup/) set, with what it is
 5. **Module Configuration → Telemetry**: Device metrics: on, every 60 minutes.<br>*Why:* Battery and health for the network pages. Firmware 2.8 turns it off when you update.
 6. **Module Configuration → Neighbor Info**: On, every 4 hours. Transmit over LoRa: off.<br>*Why:* Shows which nodes hear which, without using airtime.
 7. **Module Configuration → External Notification**: Off.<br>*Why:* Saves battery. Hundreds of nodes means hundreds of beeps.
-8. **Radio Configuration → Display**: Units: Imperial. Screen on: 30 seconds. Carousel: off. Wake on tap or motion: off.<br>*Why:* Feet and miles, and a screen that sleeps to save battery.
-9. **Module Configuration → Store & Forward**: Off.<br>*Why:* It floods a festival mesh.
-10. **Radio Configuration → LoRa**: OK to MQTT: on. To opt out, turn it off and set forest-chat position to off.<br>*Why:* This is the Share with EF Mesh switch: mesh-health data, no messages, no exact location. It's your choice.
-11. **Module Configuration → MQTT**: On. Address: mqtt.efmesh.com. Username: efgw. Password: shown on the [setup page](/setup/) (I already use the Meshtastic app, then Optional: become a gateway). Root topic: msh/EF. TLS: on. Encryption: on. JSON: off. Map reporting: off. MQTT client proxy ("MQTT via phone"): on, unless this node is on Wi-Fi (then off, so it sends over Wi-Fi). Then in Channels, turn Uplink on for the first channel, forest-chat and Weather only. Never on your squad.<br>*Why:* Makes your node a gateway: it passes public-channel data to EF Mesh so we can see dead spots. The phone proxy uses a little phone data (a few MB a day) and only works while the app is connected. Skip this if you opted out.
+8. **Radio Configuration → Device**: Buzzer mode: Disabled.<br>*Why:* Radios stay silent; turn sound on in any app if you want it.
+9. **Radio Configuration → Display**: Units: Imperial. Screen on: 30 seconds. Carousel: off. Wake on tap or motion: off.<br>*Why:* Feet and miles, and a screen that sleeps to save battery.
+10. **Module Configuration → Store & Forward**: Off.<br>*Why:* It floods a festival mesh.
+11. **Radio Configuration → LoRa**: OK to MQTT: on. To opt out, turn it off and set forest-chat position to off.<br>*Why:* This is the Share with EF Mesh switch: mesh-health data, no messages, no exact location. It's your choice.
+12. **Module Configuration → MQTT**: On. Address: mqtt.efmesh.com. Username: efgw. Password: shown on the [setup page](/setup/) (I already use the Meshtastic app, then Optional: become a gateway). Root topic: msh/EF. TLS: on. Encryption: on. JSON: off. Map reporting: off. MQTT client proxy ("MQTT via phone"): on, unless this node is on Wi-Fi (then off, so it sends over Wi-Fi). Then in Channels, turn Uplink on for the first channel, forest-chat and Weather only. Never on your squad.<br>*Why:* Makes your node a gateway: it passes public-channel data to EF Mesh so we can see dead spots. The phone proxy uses a little phone data (a few MB a day) and only works while the app is connected. Skip this if you opted out.
 
 ### The four channels
 
