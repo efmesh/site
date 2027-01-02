@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'sha256-pRCDxNQD4rYYAJvm6XZpOdWOJO7yR6Ys3rt/AACLrqM='; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Why can't I talk? · EF Mesh</title>
+<link rel="stylesheet" href="assets/ef.css">
+<style>
+  .progress { display: flex; gap: 4px; margin: 0.6rem 0 0.2rem; }
+  .progress i { flex: 1; height: 6px; border-radius: 3px; background: var(--hair); }
+  .progress i.done { background: var(--accent); }
+  .progress i.fix { background: var(--warn-bar); }
+  .progress i.cur { background: var(--primary); }
+  .stepnum { font-size: 0.85rem; color: var(--ink-2); }
+  .step h2 { margin-top: 0.2rem; }
+  .q { font-size: 1.08rem; font-weight: 600; margin: 0.8rem 0 0.2rem; }
+  .where { font-size: 0.92rem; color: var(--ink-2); }
+  .fix { border-top: 1px solid var(--hair); margin-top: 1rem; padding-top: 0.6rem; }
+  .fix ol, .fix ul { padding-left: 1.2rem; margin: 0.4rem 0; }
+  .fix li { margin: 0.25rem 0; }
+  .bubble { background: var(--info-bg); border-radius: 12px 12px 12px 3px; padding: 0.55rem 0.75rem; margin: 0.4rem 0; font-size: 0.93rem; }
+  .bubble.me { background: var(--primary); color: var(--primary-ink); border-radius: 12px 12px 3px 12px; margin-left: auto; width: fit-content; }
+  .bubble .who { display: block; font-size: 0.75rem; opacity: 0.75; }
+  .summary li { margin: 0.35rem 0; }
+  .tag { font-size: 0.75rem; font-weight: 700; padding: 0.05rem 0.45rem; border-radius: 999px; margin-left: 0.3rem; vertical-align: 1px; }
+  .tag.ok { background: var(--accent); color: #0b0b0b; }
+  .tag.fixed { background: var(--warn-bar); color: #0b0b0b; }
+  .tag.skip { box-shadow: inset 0 0 0 1px var(--axis); color: var(--ink-2); }
+  .setup-link { display: inline-block; margin-top: 0.4rem; font-weight: 600; }
+  #levels .row { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0; border-bottom: 1px solid var(--hair); }
+  .viewall { margin-top: 1.5rem; }
+  .card.example { margin: 0.6rem 0; }
+</style>
+</head>
+<body><div id="ef-preview-banner" role="note" style="position:sticky;top:0;z-index:99999;margin:0;padding:8px 12px;background:#ffd54f;color:#000;font:600 14px/1.35 system-ui,sans-serif;text-align:center">Preview of the 2027 EF Mesh site. Not final: things may change or not work yet. Flashing firmware is not available in this preview. <a href="/" style="color:#000">Current site</a></div>
+<header class="topbar"><span id="logo"></span><span class="site">EF Mesh</span><span class="page">· Why can't I talk?</span></header>
+<main>
+  <h1>Why can't I talk?</h1>
+  <p class="muted">Nine quick checks, most likely first. Answer each one; if something's off, we'll show the fix. You'll need the Meshtastic® app open, and your node on.</p>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <section id="stepbox" class="card step" aria-live="polite"></section>
+  <div class="btn-row"><button class="btn" id="back" type="button">Back</button><button class="btn" id="restart" type="button">Start over</button></div>
+  <details class="viewall"><summary>See every check on one page</summary><div id="all"></div></details>
+</main>
+<footer>Meshtastic® is a registered trademark of Meshtastic LLC. EF Mesh is a community project and is not affiliated with or endorsed by the Meshtastic project.</footer>
+<script type="module" src="assets/talk.js"></script>
+</body>
+</html>

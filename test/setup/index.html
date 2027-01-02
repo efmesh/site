@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'sha256-hPoAbyAbjhek+NifTgrEc7/BUjFHuBb0+N2aHQeNGnc=' 'sha256-OZTA36xCyluk2/7lylQvJ3zRbUePoEsH6JzX8Y9ZsYM='; img-src 'self' data:; connect-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EF Mesh: start here</title>
+<style>
+:root{color-scheme:light dark;--ink:#1d1b26;--muted:#5b5770;--bg:#fbfaff;--card:#fff;--line:#d9d4ea;--brand:#5b2bb5;--brand-ink:#fff;--ok:#1d7a46;--warn:#9a5b00;--bad:#b3261e;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px}
+@media (prefers-color-scheme:dark){:root{--ink:#eeeaf8;--muted:#b4adc9;--bg:#16141d;--card:#211e2b;--line:#3b364b;--brand:#b493ff;--brand-ink:#16141d;--ok:#6fd49b;--warn:#f0b75a;--bad:#ff8a80}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:1rem 1rem 3rem}
+h1{font-size:1.7rem;line-height:1.2;margin:.5rem 0}
+h2{font-size:1.45rem;line-height:1.25;margin:.25rem 0 .75rem}
+h1:focus,h2:focus{outline:none}
+a{color:var(--brand)}
+p,li{max-width:62ch}
+.muted{color:var(--muted)}.small{font-size:.85rem}
+button,.btn{font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.6rem 1.1rem;border-radius:12px;border:2px solid var(--brand);background:transparent;color:var(--brand);cursor:pointer;text-decoration:none;text-align:center}
+button.primary,.btn.primary{background:var(--brand);color:var(--brand-ink)}
+button.big,.btn.big{width:100%;min-height:60px;font-size:1.1rem;font-weight:600}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+button[disabled]{opacity:.5;cursor:not-allowed}
+input,textarea,select{font:inherit;min-height:48px;padding:.5rem .7rem;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:5rem}
+label{display:block;margin:.75rem 0 .25rem;font-weight:600}
+label.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}
+label.check input{width:1.5rem;min-height:1.5rem;margin-top:.15rem;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin:1rem 0}
+.doors{display:grid;gap:1rem;margin:1.25rem 0}
+.door{display:grid;grid-template-columns:64px 1fr;gap:1rem;align-items:center;text-align:left;width:100%;min-height:110px;padding:1rem 1.2rem;border-radius:18px;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.door:hover{border-color:var(--brand)}
+.door{text-decoration:none}
+.checklist h3{margin:1.25rem 0 .25rem}
+.checklist>li.group{border:0;padding:0;background:none;margin:0}
+.checklist summary{font-weight:600;cursor:pointer;min-height:48px;display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;padding:.4rem .9rem;margin:.75rem 0 .25rem}
+.door b{display:block;font-size:1.2rem}.door span{color:var(--muted)}
+.door svg{width:64px;height:64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem 0}
+.top a{font-weight:600;text-decoration:none}
+#progress-wrap{margin:.25rem 0 1rem}
+progress{width:100%;height:14px;accent-color:var(--brand)}
+.nav{display:flex;gap:.75rem;justify-content:space-between;margin-top:1.5rem}
+.nav button{flex:1}
+.alert{border-radius:12px;padding:.75rem 1rem;margin:1rem 0;border:2px solid var(--bad);color:var(--ink)}
+.alert.info{border-color:var(--brand)}.alert.warn{border-color:var(--warn)}
+.alert:empty{display:none}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1rem;margin:0}
+.facts dt{font-weight:600}.facts dd{margin:0}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn-t{color:var(--warn)}
+.report{list-style:none;padding:0;margin:0}
+.report>li{border:1px solid var(--line);border-radius:14px;padding:.75rem 1rem;margin:.6rem 0;background:var(--card)}
+.report .head{display:flex;gap:.6rem;align-items:flex-start;font-weight:600}
+.report .icon{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;display:inline-grid;place-items:center;font-size:1rem;color:#fff}
+.icon.ok{background:var(--ok)}.icon.red{background:var(--bad)}.icon.yellow{background:var(--warn)}
+.report ul{margin:.5rem 0 0;padding-left:2.2rem}
+.report li li{margin:.4rem 0}
+.report li li button,.report li li a.btn{min-height:40px;padding:.3rem .8rem;margin-top:.3rem}
+.choices{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.choices button{flex-direction:column;align-items:flex-start;text-align:left;min-height:84px}
+.choices button span{font-size:.85rem;color:var(--muted)}
+.choices button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
+.choices button[aria-pressed=true] span{color:var(--brand-ink)}
+.qrs{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.qrs figure{margin:0;text-align:center}
+.qrs img,.qrimg{width:100%;max-width:260px;height:auto;background:#fff;padding:8px;border-radius:12px;image-rendering:pixelated}
+figcaption{font-size:.9rem;color:var(--muted);text-align:left}
+.pic{width:100%;max-width:420px;height:auto;display:block;margin:.5rem auto}
+.steps{padding-left:1.4rem}.steps li{margin:.5rem 0}
+.row{display:flex;gap:.5rem;flex-wrap:wrap}
+.row input{flex:1 1 220px}
+video{width:100%;max-width:420px;border-radius:12px;background:#000;display:block;margin:.5rem 0}
+.devices{list-style:none;padding:0;display:grid;gap:.5rem}
+.devices li{border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem;background:var(--card)}
+.devices b{display:block}
+.checklist{list-style:none;padding:0}
+.checklist li{border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem;margin:.5rem 0;background:var(--card)}
+.where{font-weight:600;display:block}
+code{word-break:break-all;font-size:.9em}
+.pic .s{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pic .f{fill:currentColor}.pic .b{fill:var(--brand)}.pic .card-f{fill:var(--card);stroke:var(--line);stroke-width:2}
+.pic text{fill:currentColor;font:14px system-ui,sans-serif}.pic text.wt{fill:#fff}.pic .hl{fill:var(--brand);opacity:.18}
+footer{max-width:760px;margin:0 auto;padding:1rem;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:no-preference){.screen{animation:in .18s ease-out}@keyframes in{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}
+  .top,.nav,footer,#progress-wrap,.noprint,button{display:none!important}
+  body.print-invite main>*:not(#invite-host){display:none!important}
+  body.print-invite #invite-host{display:block!important}
+  .qrs img{max-width:2.4in}
+}
+</style></head><body><div id="ef-preview-banner" role="note" style="position:sticky;top:0;z-index:99999;margin:0;padding:8px 12px;background:#ffd54f;color:#000;font:600 14px/1.35 system-ui,sans-serif;text-align:center">Preview of the 2027 EF Mesh site. Not final: things may change or not work yet. Flashing firmware is not available in this preview. <a href="/" style="color:#000">Current site</a></div>
+<main>
+<div class="top noprint"><a href="/test/" aria-label="EF Mesh home">EF Mesh</a><button type="button" id="restart" class="small">Start over</button></div>
+<div id="progress-wrap" hidden><progress id="progress" max="7" value="1" aria-labelledby="progress-label"></progress><p id="progress-label" class="small muted" aria-live="polite"></p></div>
+<p id="status" class="alert info" role="status" aria-live="polite"></p>
+<p id="error" class="alert" role="alert"></p>
+
+<!-- ============ Welcome ============ -->
+<section class="screen" id="s-welcome" data-step="welcome" aria-labelledby="h-welcome">
+  <h1 id="h-welcome" tabindex="-1">EF Mesh: start here</h1>
+  <p>Get your node ready for Electric Forest in about 5 minutes. A <b>node</b> is a small radio that lets you text your friends and see where they are, with no cell service.</p>
+  <p class="alert warn" id="at-home"><b>Set up at home, before you go.</b> It takes about 5 minutes and needs Wi-Fi or phone signal. There's almost no signal at the festival, so don't leave it until you're there.</p>
+  <p id="waiting" class="alert info" hidden>Welcome back! Got your node? Pick how you'll set it up.</p>
+  <h2>How do you want to set it up?</h2>
+  <div class="doors">
+    <a class="door" id="door-app" href="/test/docs/2027/app.html">
+      <svg viewBox="0 0 64 64" aria-hidden="true" class="pic"><rect x="18" y="4" width="28" height="56" rx="5" class="s"/><path d="M28 52h8" class="s"/><path d="M32 14l8 14h-5l6 10H23l6-10h-5z" class="f"/></svg>
+      <div><b>Phone: the EF Mesh app</b><span>Easiest on a phone. The app sets up your node, your squad and the festival map for you. Free for iPhone and Android (coming soon to the stores).</span></div>
+    </a>
+    <button type="button" class="door" id="door-usb">
+      <svg viewBox="0 0 64 64" aria-hidden="true" class="pic"><rect x="6" y="12" width="40" height="28" rx="3" class="s"/><path d="M2 46h48" class="s"/><rect x="50" y="22" width="10" height="18" rx="2" class="s"/><path d="M46 31h4" class="s"/></svg>
+      <div><b>I have a computer and a USB cable</b><span>We set everything up for you in Chrome or Edge, in one click.</span></div>
+    </button>
+    <button type="button" class="door" id="door-phone">
+      <svg viewBox="0 0 64 64" aria-hidden="true" class="pic"><rect x="18" y="4" width="28" height="56" rx="5" class="s"/><path d="M28 52h8" class="s"/><rect x="24" y="14" width="16" height="16" class="s"/><path d="M28 18h3v3h-3zM33 25h3v3h-3z" class="f"/></svg>
+      <div><b>I already use the Meshtastic app</b><span>Keep the official app: scan a QR code, then tick a short checklist.</span></div>
+    </button>
+    <button type="button" class="door" id="door-nonode">
+      <svg viewBox="0 0 64 64" aria-hidden="true" class="pic"><path d="M6 10h8l6 30h30l6-20H18" class="s"/><circle cx="24" cy="50" r="4" class="s"/><circle cx="46" cy="50" r="4" class="s"/></svg>
+      <div><b>I don't have a node yet</b><span>See which ones work well at Forest, then come back.</span></div>
+    </button>
+  </div>
+  <p class="muted small">Everything happens on this page, in your browser. Nothing about your squad is sent to us. <a href="card.html">Print the EF Mesh card</a> for your camp.</p>
+</section>
+
+<!-- ============ Unsupported browser ============ -->
+<section class="screen" id="s-unsupported" data-step="unsupported" hidden aria-labelledby="h-unsupported">
+  <h2 id="h-unsupported" tabindex="-1">This browser can't do USB</h2>
+  <p id="unsup-text"></p>
+  <div class="row"><a class="btn primary" href="/test/docs/2027/app.html">Get the EF Mesh app</a><button type="button" id="unsup-phone">Use the Meshtastic app instead</button><button type="button" id="unsup-copy">Copy this page's link</button></div>
+  <p class="muted small">Chrome: google.com/chrome. Edge comes with Windows. Then open <b>efmesh.com/setup</b> and pick "I have a computer".</p>
+</section>
+
+<!-- ============ USB 1: plug in ============ -->
+<section class="screen" id="s-plug" data-step="plug" hidden aria-labelledby="h-plug">
+  <h2 id="h-plug" tabindex="-1">Plug in your node</h2>
+  <p id="plug-resume" class="alert info" hidden></p>
+  <ol class="steps">
+    <li>Turn your node on.</li>
+    <li>Plug it into this computer with a USB cable.</li>
+    <li>Press <b>Connect</b>. A small box opens: pick your node and press <b>Connect</b> in that box.</li>
+  </ol>
+  <svg class="pic" viewBox="0 0 420 210" role="img" aria-labelledby="pick-title pick-desc">
+    <title id="pick-title">What the connect box looks like</title>
+    <desc id="pick-desc">A box titled "efmesh.com wants to connect to a serial port" lists ports. The line that says USB JTAG/serial debug unit is highlighted: pick that one. The Bluetooth line is not your node. The Connect button is at the bottom right.</desc>
+    <rect x="10" y="8" width="400" height="194" rx="10" class="card-f"/>
+    <text x="28" y="38" font-weight="600">efmesh.com wants to connect to a serial port</text>
+    <rect x="24" y="56" width="372" height="34" rx="6" class="hl"/>
+    <text x="36" y="78">USB JTAG/serial debug unit (cu.usbmodem1101)</text>
+    <text x="36" y="114" opacity=".6">Bluetooth-Incoming-Port</text>
+    <path d="M380 73l-14-8v16z" class="b"/>
+    <rect x="232" y="150" width="76" height="34" rx="8" class="card-f"/><text x="246" y="172">Cancel</text>
+    <rect x="318" y="150" width="78" height="34" rx="8" class="b"/><text x="330" y="172" class="wt">Connect</text>
+  </svg>
+  <p class="muted">Pick the line with your node's name, or one that says <b>USB serial</b>, <b>USB JTAG</b>, <b>CP210x</b>, <b>CH340</b>, <b>CH9102</b> or <b>cu.usbmodem</b>. Skip anything that says Bluetooth.</p>
+  <button type="button" class="primary big" id="connect">Connect</button>
+  <details class="card"><summary>Nothing shows up in the box?</summary>
+    <ul><li>Some cables only charge. Try another cable, ideally the one that came with your node.</li>
+    <li>Unplug the node and plug it back in, then press Connect again.</li>
+    <li>Close other tabs or apps that use the node (the Meshtastic web app, a flasher).</li>
+    <li>On Windows, a Heltec or T-Beam may need the CP210x or CH340 driver from its maker.</li></ul>
+  </details>
+</section>
+
+<!-- ============ USB 2: read ============ -->
+<section class="screen" id="s-read" data-step="read" hidden aria-labelledby="h-read">
+  <h2 id="h-read" tabindex="-1">Here's your node</h2>
+  <dl class="facts" id="facts"></dl>
+  <p class="muted" id="read-note">Something in red? Don't worry. The next steps fix it.</p>
+</section>
+
+<!-- ============ USB 3: firmware ============ -->
+<section class="screen" id="s-firmware" data-step="firmware" hidden aria-labelledby="h-firmware">
+  <h2 id="h-firmware" tabindex="-1">Update firmware first</h2>
+  <p id="fw-text"></p>
+  <p id="fw-warn" class="alert warn" hidden></p>
+  <a class="btn primary big" id="flash-link" href="/test/flash/">Update firmware first</a>
+  <p class="muted">This opens the EF Mesh Flasher. It takes about 3 minutes. When it says it's done, come back to this page and press <b>Connect</b> again. We'll remember where you were.</p>
+  <p class="muted small"><b>Firmware</b> is the software inside your node. The EF version has the Forest settings built in.</p>
+  <button type="button" id="fw-skip">Skip, keep my current firmware</button>
+</section>
+
+<!-- ============ Squad (USB and phone) ============ -->
+<section class="screen" id="s-squad" data-step="squad" hidden aria-labelledby="h-squad">
+  <h2 id="h-squad" tabindex="-1">Your squad</h2>
+  <p>Your squad is a private channel for your crew. Only people with your squad's QR code can read it or see where you are.</p>
+  <div class="choices" role="group" aria-label="Squad">
+    <button type="button" id="sq-new" aria-pressed="false"><b>Start a new squad</b><span>I'm the first in my crew.</span></button>
+    <button type="button" id="sq-join" aria-pressed="false"><b>Join a friend's squad</b><span>A friend already made one.</span></button>
+    <button type="button" id="sq-keep" aria-pressed="false" hidden><b>Keep the squad on my node</b><span>It's already set up.</span></button>
+    <button type="button" id="sq-skip" aria-pressed="false"><b>Skip for now</b><span>You can add one later.</span></button>
+  </div>
+
+  <div id="pane-new" class="card" hidden>
+    <label for="new-name">Squad name</label>
+    <input id="new-name" maxlength="11" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="new-hint new-msg">
+    <p id="new-hint" class="muted small">Up to 11 letters. Capitals matter: <code>Owls</code> and <code>owls</code> are different squads.</p>
+    <button type="button" class="primary" id="new-make">Make my squad</button>
+    <p id="new-msg" class="bad" aria-live="polite"></p>
+    <p class="muted small">We make a fresh, strong key right here in your browser. It's never sent to us or saved.</p>
+  </div>
+
+  <div id="pane-join" class="card" hidden>
+    <p>Ask your friend to show you their squad's QR code (on their phone, from this page or the Meshtastic app).</p>
+    <div class="row" id="scan-row"><button type="button" id="scan-cam">Scan it with my camera</button><button type="button" id="scan-photo-btn">Use a photo of it</button></div>
+    <input type="file" id="scan-photo" accept="image/*" hidden>
+    <video id="scan-video" playsinline muted hidden aria-label="Camera view"></video>
+    <button type="button" id="scan-stop" hidden>Stop the camera</button>
+    <p id="scan-none" class="muted small" hidden>Your browser can't read QR codes here. Paste the link your friend sent instead.</p>
+    <label for="join-link">Or paste the link your friend sent</label>
+    <textarea id="join-link" autocomplete="off" spellcheck="false" placeholder="https://meshtastic.org/e/#..."></textarea>
+    <button type="button" class="primary" id="join-go">Join this squad</button>
+    <div id="join-pick" hidden><label for="join-pick-sel">This link has more than one private channel. Which one is your squad?</label><select id="join-pick-sel"></select><button type="button" id="join-pick-go">Use this one</button></div>
+    <details><summary>No link? Type the name and key</summary>
+      <label for="join-name">Exact squad name</label><input id="join-name" maxlength="11" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <label for="join-key">Squad key</label><input id="join-key" autocomplete="off" spellcheck="false">
+      <button type="button" id="join-manual">Join</button>
+    </details>
+    <p id="join-msg" class="bad" aria-live="polite"></p>
+    <p class="muted small">Share squads in person or by private message only. Anyone with the QR can see where your squad is.</p>
+  </div>
+
+  <div id="pane-keep" class="card" hidden>
+    <label for="keep-sel">Which channel is your EF squad?</label>
+    <select id="keep-sel"></select>
+    <button type="button" class="primary" id="keep-go">Use this squad</button>
+  </div>
+
+  <p id="sq-chosen" class="alert info" hidden></p>
+  <div id="sq-phone" class="card" hidden>
+    <b>Now put it on your own node</b>
+    <p>This link has the EF settings with your squad in the right place. Tap it on this phone (or scan the QR with your phone's camera) and choose <b>Replace</b>.</p>
+    <img id="sq-phone-qr" class="qrimg" alt="QR code: EF settings with your squad">
+    <a class="btn primary big" id="sq-phone-link" href="#">Open in the Meshtastic app</a>
+  </div>
+  <div id="invite-host"></div>
+</section>
+
+<!-- ============ USB 5: name your radio ============ -->
+<section class="screen" id="s-name" data-step="name" hidden aria-labelledby="h-name">
+  <h2 id="h-name" tabindex="-1">What should your squad call you?</h2>
+  <p>They see it next to your messages and on the map.</p>
+  <p class="card" id="name-now"></p>
+  <label for="name-long">Your name</label>
+  <input id="name-long" autocomplete="nickname" autocapitalize="words" spellcheck="false" placeholder="Your first name or a nickname" aria-describedby="name-long-hint name-msg">
+  <p id="name-long-hint" class="muted small">Up to 24 letters.</p>
+  <label for="name-short">Short name (shown on radio screens and the map)</label>
+  <input id="name-short" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="name-short-hint name-msg">
+  <p id="name-short-hint" class="muted small">Up to 4 letters. We make it from your name. Change it if you like.</p>
+  <p class="muted small">Anyone at Forest with a radio can see your name, so pick one you're happy for strangers to read.</p>
+  <p id="name-msg" class="bad" aria-live="polite"></p>
+  <div class="row"><button type="button" class="primary big" id="name-go">Continue</button>
+  <button type="button" class="big" id="name-keep">Keep my radio's name</button></div>
+  <p class="muted small">Your radio saves the name together with the Forest settings on the next step, then restarts once.</p>
+</section>
+
+<!-- ============ USB 6: apply ============ -->
+<section class="screen" id="s-apply" data-step="apply" hidden aria-labelledby="h-apply">
+  <h2 id="h-apply" tabindex="-1">Apply the EF setup</h2>
+  <p>One click sets your node up for Forest. It saves and restarts once.</p>
+  <div class="card"><b>What we'll set</b><ul id="apply-list"></ul></div>
+  <div id="apply-dropped" class="alert warn" hidden><p id="apply-dropped-text"></p>
+    <label class="check"><input type="checkbox" id="apply-ok"> I understand. Remove them.</label></div>
+  <div class="card">
+    <label class="check"><input type="checkbox" id="sharing" checked> <span><b>Share with EF Mesh</b><br><span class="muted small">Mesh-health data: no messages, no exact location. It helps us find dead spots and fix the network. Your squad is never shared, and you can turn this off anytime. Off also turns off your rough area on forest-chat. Nodes without Wi-Fi send it through your phone: a little phone data (a few MB a day), only while the Meshtastic app is connected. (In the EF Mesh app, a separate switch, <b>Share network health through my phone</b>, decides whether your phone carries it.) <a href="/test/docs/2027/mqtt.html">What we keep</a></span></span></label>
+  </div>
+  <button type="button" class="primary big" id="apply-go">Apply EF setup</button>
+</section>
+
+<!-- ============ USB 6: check ============ -->
+<section class="screen" id="s-check" data-step="check" hidden aria-labelledby="h-check">
+  <h2 id="h-check" tabindex="-1">Checking your node</h2>
+  <p id="check-summary"></p>
+  <ul class="report" id="report"></ul>
+  <div class="row"><button type="button" class="primary" id="fix-all" hidden>Fix everything that's safe</button><button type="button" id="recheck">Check again</button></div>
+</section>
+
+<!-- ============ USB 7: done ============ -->
+<section class="screen" id="s-done" data-step="done" hidden aria-labelledby="h-done">
+  <h2 id="h-done" tabindex="-1">You're set for Forest!</h2>
+  <p>Your node is on the EF settings. Here's how to make sure it works.</p>
+  <div class="card" id="test-card">
+    <b>Send a test message to your squad</b>
+    <p id="test-text" class="muted"></p>
+    <button type="button" class="primary" id="test-send">Send test message</button>
+    <p id="test-status" aria-live="polite"></p>
+  </div>
+  <button type="button" id="done-invite">Show my squad's invite for friends</button>
+  <div id="done-share" class="card" hidden><label for="done-share-sel">Which channel do you want to share?</label><select id="done-share-sel"></select>
+    <p class="muted small">Check the name first. This shows that channel's QR, which lets people read it and see where you are.</p>
+    <button type="button" id="done-share-go">Show its QR</button></div>
+  <div id="invite-host-done"></div>
+  <h3>What next</h3>
+  <ul>
+    <li id="next-app">Get an app for your phone: <a href="/test/docs/2027/app.html">the EF Mesh app</a> or the official Meshtastic app. It's the same mesh, so either works. Then pair your phone with the node: see <a href="#" id="to-pair">the phone steps</a>.</li>
+    <li>Seeing people but can't message them? <a href="/test/talk/">Why can't I talk?</a></li>
+    <li>Nobody in your list? <a href="/test/docs/2027/cant-see-anyone.html">Can't see anyone?</a></li>
+    <li>Setting up a camp? <a href="card.html">Print the EF Mesh card</a>.</li>
+  </ul>
+</section>
+
+<!-- ============ Phone 1: app ============ -->
+<section class="screen" id="s-app" data-step="app" hidden aria-labelledby="h-app">
+  <h2 id="h-app" tabindex="-1">Get the Meshtastic app</h2>
+  <p>It's free. It's made by the Meshtastic project, not by us. Do this at home: you need Wi-Fi or signal.</p>
+  <p class="muted small">Would rather not do it by hand? The <a href="/test/docs/2027/app.html">EF Mesh app</a> does all of these steps for you.</p>
+  <div class="row"><a class="btn primary" href="https://apps.apple.com/app/meshtastic/id1586432531" rel="noopener noreferrer">iPhone and iPad: App Store</a><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.geeksville.mesh" rel="noopener noreferrer">Android: Google Play</a></div>
+  <svg class="pic" viewBox="0 0 420 160" role="img" aria-labelledby="app-t"><title id="app-t">Search for Meshtastic in your app store and install it</title>
+    <rect x="150" y="8" width="120" height="144" rx="14" class="s"/><rect x="186" y="40" width="48" height="48" rx="11" class="b"/><path d="M198 74l10-20 10 20M206 74l8-14 8 14" class="s" stroke="#fff"/><text x="174" y="112">Meshtastic</text><rect x="180" y="122" width="60" height="18" rx="9" class="hl"/><text x="196" y="136">Get</text></svg>
+</section>
+
+<!-- ============ Phone 2: pair ============ -->
+<section class="screen" id="s-pair" data-step="pair" hidden aria-labelledby="h-pair">
+  <h2 id="h-pair" tabindex="-1">Pair your phone with your node</h2>
+  <ol class="steps">
+    <li>Turn your node on. Turn your phone's Bluetooth on.</li>
+    <li>Open the Meshtastic app and go to the <b>Bluetooth</b> (or <b>Connect</b>) tab.</li>
+    <li>Tap your node in the list.</li>
+    <li>Type the 6-digit PIN. It shows on your node's screen. No screen? Try <b>123456</b>.</li>
+  </ol>
+  <svg class="pic" viewBox="0 0 420 170" role="img" aria-labelledby="pair-t pair-d"><title id="pair-t">Pairing in three pictures</title><desc id="pair-d">First, the app's Bluetooth tab lists nearby nodes. Second, tap your node. Third, type the PIN that your node's screen shows.</desc>
+    <rect x="10" y="10" width="110" height="150" rx="12" class="s"/><path d="M58 40l18 14-18 14V26l18 14z" class="s"/><rect x="24" y="88" width="82" height="16" rx="4" class="hl"/><text x="28" y="101" font-size="11">Meshtastic_1a2b</text><text x="40" y="140" font-size="12">1. Bluetooth</text>
+    <rect x="155" y="10" width="110" height="150" rx="12" class="s"/><rect x="169" y="50" width="82" height="22" rx="5" class="b"/><text x="174" y="66" font-size="11" class="wt">Meshtastic_1a2b</text><path d="M232 82l8 14 6-4 10 16" class="s"/><text x="174" y="140" font-size="12">2. Tap your node</text>
+    <rect x="300" y="10" width="110" height="150" rx="12" class="s"/><text x="316" y="60" font-size="12">PIN</text><rect x="314" y="68" width="82" height="26" rx="5" class="card-f"/><text x="322" y="87">123456</text><text x="316" y="140" font-size="12">3. Type the PIN</text></svg>
+  <p class="muted">Not in the list? Move closer, turn the node off and on, and wait 10 seconds.</p>
+</section>
+
+<!-- ============ Phone 3: EF QR ============ -->
+<section class="screen" id="s-efqr" data-step="efqr" hidden aria-labelledby="h-efqr">
+  <h2 id="h-efqr" tabindex="-1">Load the EF settings</h2>
+  <p>This QR code sets your node up for Forest: the radio settings and the public channels everyone uses.</p>
+  <figure class="qrs"><img id="pub-qr" class="qrimg" alt="QR code with the EF Mesh 2027 settings"><figcaption><b>On this phone?</b> Tap the button below. <b>Looking at a computer or a printed card?</b> Point your phone's camera at the QR and tap the link that pops up.</figcaption></figure>
+  <a class="btn primary big" id="pub-link" href="#">Open the EF settings in the Meshtastic app</a>
+  <ol class="steps"><li>The app asks how to add the channels. Choose <b>Replace</b>.</li><li>Your node restarts. That's normal. Wait for it to reconnect.</li></ol>
+  <p class="muted small">It comes with a sample squad called <code>chgme-squad</code>. Everyone has its key, so it never shares your location. The next step swaps it for your real squad.</p>
+</section>
+
+<!-- ============ Phone 5: checklist ============ -->
+<section class="screen" id="s-checklist" data-step="checklist" hidden aria-labelledby="h-checklist">
+  <h2 id="h-checklist" tabindex="-1">Double-check in the app</h2>
+  <p>The QR code sets most things. Check these once, by hand. In the app, tap your node, then <b>Settings</b> (or <b>Radio Configuration</b>). Start with the four under <b>Must check</b>; the rest can wait.</p>
+  <ul class="checklist" id="checklist"></ul>
+  <p>All ticked? You're set for Forest. Ask a squad-mate to send you a message to test it.</p>
+  <ul><li>Seeing people but can't message them? <a href="/test/talk/">Why can't I talk?</a></li><li>Nobody in your list? <a href="/test/docs/2027/cant-see-anyone.html">Can't see anyone?</a></li><li>Have a computer later? The USB path checks all of this for you.</li></ul>
+</section>
+
+<!-- ============ No node ============ -->
+<section class="screen" id="s-devices" data-step="devices" hidden aria-labelledby="h-devices">
+  <h2 id="h-devices" tabindex="-1">Get a node</h2>
+  <p>Any of these work with the EF firmware. Not sure? Get our pick, the <b>SenseCAP MeshTracker X1</b>. It's small, the battery lasts the weekend, and it has GPS.</p>
+  <ul class="devices" id="devices"></ul>
+  <p><a href="/test/docs/recommended-hardware.html">Buying tips and where to get them</a></p>
+  <button type="button" class="primary big" id="got-node">I've got my node. Start setup</button>
+</section>
+
+<div class="nav noprint" id="nav" hidden><button type="button" id="back">Back</button><button type="button" class="primary" id="next">Next</button></div>
+</main>
+
+<template id="invite-tpl">
+  <div class="card invite">
+    <h3>Invite your crew to <span class="inv-name"></span></h3>
+    <div class="qrs">
+      <figure><img class="inv-full" alt="QR code: full EF setup with your squad"><figcaption><b>Best for most friends.</b> They scan it and choose <b>Replace</b>. It sets everything for Forest, with your squad first. It removes other channels on their node.</figcaption></figure>
+      <figure><img class="inv-add" alt="QR code: your squad only"><figcaption><b>Squad only.</b> For a node with other channels to keep. They scan it and choose <b>Add</b>, then check the order. No computer? In the Meshtastic app, set position on <code>forest-chat</code> to off, or tap <b>Set up for Electric Forest</b> in the EF Mesh app.</figcaption></figure>
+    </div>
+    <label>Share link (best for most friends)<input class="inv-link" readonly></label>
+    <div class="row noprint"><button type="button" class="inv-copy">Copy link</button><button type="button" class="inv-share" hidden>Share</button><button type="button" class="inv-print">Print</button></div>
+    <p class="inv-msg small" aria-live="polite"></p>
+    <p class="warn-t small"><b>Share it privately:</b> in person or by private message. Never in a group chat or online. Anyone with this can see where your squad is. If it leaks, make a new squad.</p>
+  </div>
+</template>
+
+<footer class="small muted"><p><a href="/test/docs/2027/mqtt.html">Privacy (how EF Mesh uses MQTT)</a></p><p>Meshtastic® is a registered trademark of Meshtastic LLC. EF Mesh is a community project and is not affiliated with or endorsed by the Meshtastic project, Electric Forest, Insomniac, or Madison House Presents.</p></footer>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,474 @@
+{
+  "schema": "efmesh-flasher/ef27/v1",
+  "frozen": "EF build: real binaries from firmware commit e74568c (local test build: MQTT password is the test value, NOT for release). Official build: placeholder files until freeze (May 15). Version label, source link and binaries must name the same commit.",
+  "builds": [
+    {
+      "id": "ef27",
+      "kind": "ef",
+      "default": true,
+      "title": "EF Mesh firmware",
+      "version": "2.8.4.ef27-e74568c",
+      "summary": "EF settings built in (MediumFast, US, EF channels, event mode) plus the EF position patch: your squad gets your exact position, and forest-chat gets an approximate one (about 90 m) that anyone at EF can see. Turn forest-chat position off to stop that.",
+      "source": "https://github.com/efmesh/firmware/tree/e74568c",
+      "targets": {
+        "heltec-v3": [
+          {
+            "role": "factory",
+            "path": "ef27/firmware-heltec-v3-2.8.4.e74568c.factory.bin",
+            "sha256": "71d648f6dcd57d6d1d102f9bfc37094a33236db2d13fdc2681723847132cee48",
+            "size": 2398416,
+            "offset": 0
+          },
+          {
+            "role": "littlefs",
+            "path": "ef27/littlefs-heltec-v3-2.8.4.e74568c.bin",
+            "sha256": "efb3701dd4b34e67b718d29f4b01229060cd13596d6887ad0e499e1d22bb91aa",
+            "size": 1572864,
+            "offset": 6750208
+          },
+          {
+            "role": "update",
+            "path": "ef27/firmware-heltec-v3-2.8.4.e74568c.bin",
+            "sha256": "c6ded5dcdc9cef32634eac74c629fbd5572978cc096fef4bcdee1e4b015051ba",
+            "size": 2332880
+          }
+        ],
+        "heltec-v4": [
+          {
+            "role": "factory",
+            "path": "ef27/firmware-heltec-v4-2.8.4.e74568c.factory.bin",
+            "sha256": "a7e80342fcf930ea667551e4ab65c083fe5f872d9c5c1690ad97766a19ae4205",
+            "size": 2419280,
+            "offset": 0
+          },
+          {
+            "role": "littlefs",
+            "path": "ef27/littlefs-heltec-v4-2.8.4.e74568c.bin",
+            "sha256": "8c82c019506665f6eecb51d1f0072fde69421a3e16ffd4c077a1b031e3acfc45",
+            "size": 3538944,
+            "offset": 13172736
+          },
+          {
+            "role": "update",
+            "path": "ef27/firmware-heltec-v4-2.8.4.e74568c.bin",
+            "sha256": "0086147d6b939ef3cd100dff48b6a73a395f836454ef9a429088bf4eb252e755",
+            "size": 2353744
+          }
+        ],
+        "tbeam": [
+          {
+            "role": "factory",
+            "path": "ef27/firmware-tbeam-2.8.4.e74568c.factory.bin",
+            "sha256": "bc6fd596778711e99009850ee083f506c751d0e9e448daf2f2b55c5694ef9acc",
+            "size": 2178544,
+            "offset": 0
+          },
+          {
+            "role": "littlefs",
+            "path": "ef27/littlefs-tbeam-2.8.4.e74568c.bin",
+            "sha256": "5e72fa0f3dbbcabe766a319d5a3e8da2dccb935bbb453b2b94fbcbc938f0880d",
+            "size": 1048576,
+            "offset": 3145728
+          },
+          {
+            "role": "update",
+            "path": "ef27/firmware-tbeam-2.8.4.e74568c.bin",
+            "sha256": "32820aa01905900a2a2181e55f509bf82afc7aa7a508ab0dae0d87cbd31b3667",
+            "size": 2113008
+          }
+        ],
+        "tbeam-s3-core": [
+          {
+            "role": "factory",
+            "path": "ef27/firmware-tbeam-s3-core-2.8.4.e74568c.factory.bin",
+            "sha256": "1499f40486be00a702a927b61a5a75a9a787b291edef4a1e9ef901e0f12f13d1",
+            "size": 2494368,
+            "offset": 0
+          },
+          {
+            "role": "littlefs",
+            "path": "ef27/littlefs-tbeam-s3-core-2.8.4.e74568c.bin",
+            "sha256": "efb3701dd4b34e67b718d29f4b01229060cd13596d6887ad0e499e1d22bb91aa",
+            "size": 1572864,
+            "offset": 6750208
+          },
+          {
+            "role": "update",
+            "path": "ef27/firmware-tbeam-s3-core-2.8.4.e74568c.bin",
+            "sha256": "01115e557da15334991171cb967a87a72567d54eabd7f3035157b4bf3edf2411",
+            "size": 2428832
+          }
+        ],
+        "station-g2": [
+          {
+            "role": "factory",
+            "path": "ef27/firmware-station-g2-2.8.4.e74568c.factory.bin",
+            "sha256": "3c945e62ea4c720f4432b460d44b516f89ee723d8ff139ec9f3f776d3f6bf893",
+            "size": 2409712,
+            "offset": 0
+          },
+          {
+            "role": "littlefs",
+            "path": "ef27/littlefs-station-g2-2.8.4.e74568c.bin",
+            "sha256": "8c82c019506665f6eecb51d1f0072fde69421a3e16ffd4c077a1b031e3acfc45",
+            "size": 3538944,
+            "offset": 13172736
+          },
+          {
+            "role": "update",
+            "path": "ef27/firmware-station-g2-2.8.4.e74568c.bin",
+            "sha256": "4e1074666a3c5220d4919bb657b0dff4114b4859c93891d3b7a4d349619d9983",
+            "size": 2344176
+          }
+        ],
+        "heltec-wireless-tracker": [
+          {
+            "role": "factory",
+            "path": "ef27/firmware-heltec-wireless-tracker-2.8.4.e74568c.factory.bin",
+            "sha256": "a694a42a5e1db07e9a816552fe334c41f88fbc864c84a7c93f94b53e6dad5ff9",
+            "size": 2460320,
+            "offset": 0
+          },
+          {
+            "role": "littlefs",
+            "path": "ef27/littlefs-heltec-wireless-tracker-2.8.4.e74568c.bin",
+            "sha256": "efb3701dd4b34e67b718d29f4b01229060cd13596d6887ad0e499e1d22bb91aa",
+            "size": 1572864,
+            "offset": 6750208
+          },
+          {
+            "role": "update",
+            "path": "ef27/firmware-heltec-wireless-tracker-2.8.4.e74568c.bin",
+            "sha256": "c30f47b907da52cd0426e9a9f31ca308075d6ee307beceb3d12e75765ab4156e",
+            "size": 2394784
+          }
+        ],
+        "t-deck": [
+          {
+            "role": "factory",
+            "path": "ef27/firmware-t-deck-2.8.4.e74568c.factory.bin",
+            "sha256": "42fe6e0ebffa48700416882ef26773c93717a8eb80ccd08256a78ff86ff247d1",
+            "size": 2530576,
+            "offset": 0
+          },
+          {
+            "role": "littlefs",
+            "path": "ef27/littlefs-t-deck-2.8.4.e74568c.bin",
+            "sha256": "8c82c019506665f6eecb51d1f0072fde69421a3e16ffd4c077a1b031e3acfc45",
+            "size": 3538944,
+            "offset": 13172736
+          },
+          {
+            "role": "update",
+            "path": "ef27/firmware-t-deck-2.8.4.e74568c.bin",
+            "sha256": "74737bd096a2969630ab0ffc7e60f08e7a3ec0a4a3c3c0966bdbbb7029112b86",
+            "size": 2465040
+          }
+        ],
+        "station-g3": [
+          {
+            "role": "factory",
+            "path": "ef27/firmware-station-g3-2.8.4.e74568c.factory.bin",
+            "sha256": "497382161b27e9d8db07e55e33431eed86c41b89caf6bc616f239fd7c8f74aad",
+            "size": 2412688,
+            "offset": 0
+          },
+          {
+            "role": "littlefs",
+            "path": "ef27/littlefs-station-g3-2.8.4.e74568c.bin",
+            "sha256": "8c82c019506665f6eecb51d1f0072fde69421a3e16ffd4c077a1b031e3acfc45",
+            "size": 3538944,
+            "offset": 13172736
+          },
+          {
+            "role": "update",
+            "path": "ef27/firmware-station-g3-2.8.4.e74568c.bin",
+            "sha256": "bd54bfb26bf3159e39d2b110f7b53bfb4a073f934c2c807663635c2d7f4d993d",
+            "size": 2347152
+          }
+        ],
+        "rak4631": [
+          {
+            "role": "uf2",
+            "path": "ef27/firmware-rak4631-2.8.4.e74568c.uf2",
+            "sha256": "eab869abc22ba669376fc82878af7c85f42e41e62b5a286402fbae02a8627546",
+            "size": 1508352
+          },
+          {
+            "role": "hex",
+            "path": "ef27/firmware-rak4631-2.8.4.e74568c.hex",
+            "sha256": "1f95617927fdb59b645299e4fc3df3b95be29453adc99dc4fb30ab8274899a24",
+            "size": 2121162
+          }
+        ],
+        "rak_wismesh_pocket": [
+          {
+            "role": "uf2",
+            "path": "ef27/firmware-rak_wismesh_pocket-2.8.4.e74568c.uf2",
+            "sha256": "807b8649d6f8fb0913b1c0ff76cb3cde114770fe07866e73e23ad2d2d53b5cf9",
+            "size": 1508864
+          },
+          {
+            "role": "hex",
+            "path": "ef27/firmware-rak_wismesh_pocket-2.8.4.e74568c.hex",
+            "sha256": "e451dbb06f7bc55b04a458e5821079f06b539cb0e75e865be5ea5e3b4cc41900",
+            "size": 2121895
+          }
+        ],
+        "rak_wismeshtag": [
+          {
+            "role": "uf2",
+            "path": "ef27/firmware-rak_wismeshtag-2.8.4.e74568c.uf2",
+            "sha256": "e97224d9ad8ac024ccd2c111dfa3b77e198e015bfaf9b7abadee34efb0b4d0e9",
+            "size": 1168896
+          },
+          {
+            "role": "hex",
+            "path": "ef27/firmware-rak_wismeshtag-2.8.4.e74568c.hex",
+            "sha256": "c330c63a62c61a2961da82e7bf19a9647e363e28d780495fbe7712b60280b527",
+            "size": 1643813
+          }
+        ],
+        "t-echo": [
+          {
+            "role": "uf2",
+            "path": "ef27/firmware-t-echo-2.8.4.e74568c.uf2",
+            "sha256": "d7c5243ea4058bbb39b7486fdca19f0a357f8c38282d41cd2d8005f47605f539",
+            "size": 1516032
+          },
+          {
+            "role": "hex",
+            "path": "ef27/firmware-t-echo-2.8.4.e74568c.hex",
+            "sha256": "7fd808c37b48e0a59bb24b0ce4d5c4b237416bf9396e68e60c5423133dc2bb8e",
+            "size": 2131991
+          }
+        ],
+        "tracker-t1000-e": [
+          {
+            "role": "uf2",
+            "path": "ef27/firmware-tracker-t1000-e-2.8.4.e74568c.uf2",
+            "sha256": "d2abb4d168988859771878301d719c551b2c4c55925105fd30b96447f046196d",
+            "size": 1053184
+          },
+          {
+            "role": "hex",
+            "path": "ef27/firmware-tracker-t1000-e-2.8.4.e74568c.hex",
+            "sha256": "f194ba0bd9c98f4ab6783c70a02e6b0258d5a4a81785b2d253b6cfb2a71af099",
+            "size": 1480851
+          }
+        ],
+        "heltec-mesh-node-t114": [
+          {
+            "role": "uf2",
+            "path": "ef27/firmware-heltec-mesh-node-t114-2.8.4.e74568c.uf2",
+            "sha256": "6c359263b6122fa2615047fac3b6ac9492aced96d1665dbf0901a82b66f5de4f",
+            "size": 1517056
+          },
+          {
+            "role": "hex",
+            "path": "ef27/firmware-heltec-mesh-node-t114-2.8.4.e74568c.hex",
+            "sha256": "5d3add259732f23d86e37c3f6129cbf8d17c5bed57ca825a41da65511c060ed1",
+            "size": 2133611
+          }
+        ],
+        "seeed_xiao_nrf52840_kit": [
+          {
+            "role": "uf2",
+            "path": "ef27/firmware-seeed_xiao_nrf52840_kit-2.8.4.e74568c.uf2",
+            "sha256": "6da04ee950c7e55aec16a2e37cfc97a32e9b3256c94911e113fcd25ce2bef8bb",
+            "size": 1492480
+          },
+          {
+            "role": "hex",
+            "path": "ef27/firmware-seeed_xiao_nrf52840_kit-2.8.4.e74568c.hex",
+            "sha256": "d047d6b511f5d4044308871417e336c94b12232cca1149aa56f973fa4e951075",
+            "size": 2098871
+          }
+        ],
+        "seeed_mesh_tracker_X1": [
+          {
+            "role": "uf2",
+            "path": "ef27/firmware-seeed_mesh_tracker_X1-2.8.4.e74568c.uf2",
+            "sha256": "6f20a93337742d05adeddaaafabf8a7a99e6e61246d71c0e4ef4844ae25559b3",
+            "size": 1057280
+          },
+          {
+            "role": "hex",
+            "path": "ef27/firmware-seeed_mesh_tracker_X1-2.8.4.e74568c.hex",
+            "sha256": "fd61e334b385480fed9f95a028ad38b7ee4535c11ce7492f392384976d944661",
+            "size": 1486685
+          }
+        ],
+        "rak3401-1watt": [
+          {
+            "role": "uf2",
+            "path": "ef27/firmware-rak3401-1watt-2.8.4.e74568c.uf2",
+            "sha256": "a0344ade59b2abd1416e636c31163a3be0983c2917a26632f9bbb289648e865d",
+            "size": 1502720
+          },
+          {
+            "role": "hex",
+            "path": "ef27/firmware-rak3401-1watt-2.8.4.e74568c.hex",
+            "sha256": "4d2ce8ef8e06bd3e3582420880bcca163252275c0b409048b02e0cbd0104b3fa",
+            "size": 2112821
+          }
+        ]
+      }
+    },
+    {
+      "id": "official",
+      "kind": "official",
+      "default": false,
+      "title": "Official firmware (unmodified)",
+      "version": "2.8.4.7e9e4b7",
+      "summary": "The unmodified upstream release, same version. No EF settings or patch: afterwards, open the setup page to add the EF settings.",
+      "source": "https://github.com/meshtastic/firmware/tree/7e9e4b7",
+      "targets": {
+        "heltec-v3": [
+          {
+            "role": "factory",
+            "path": "official/firmware-heltec-v3-2.8.4.7e9e4b7.factory.bin",
+            "sha256": "d3090bc92caa50c4f16574ef473e18cc9ee9127799206a686c2a018b5527302d",
+            "size": 16384,
+            "offset": 0
+          }
+        ],
+        "heltec-v4": [
+          {
+            "role": "factory",
+            "path": "official/firmware-heltec-v4-2.8.4.7e9e4b7.factory.bin",
+            "sha256": "db7c6285a010ff56393f3487d37c3bc6a964b183c022a5233c6fc49fed5ac21c",
+            "size": 16384,
+            "offset": 0
+          }
+        ],
+        "tbeam": [
+          {
+            "role": "factory",
+            "path": "official/firmware-tbeam-2.8.4.7e9e4b7.factory.bin",
+            "sha256": "06da92135b23cb96acdfe39efa03c2a7f15cfba3a796df2c2fb9ee74c373ba88",
+            "size": 16384,
+            "offset": 0
+          }
+        ],
+        "tbeam-s3-core": [
+          {
+            "role": "factory",
+            "path": "official/firmware-tbeam-s3-core-2.8.4.7e9e4b7.factory.bin",
+            "sha256": "4f1922de4c728843e7d8d20adfad023bc18fd72340ca2fc7ea8e4a01541dc2c4",
+            "size": 16384,
+            "offset": 0
+          }
+        ],
+        "station-g2": [
+          {
+            "role": "factory",
+            "path": "official/firmware-station-g2-2.8.4.7e9e4b7.factory.bin",
+            "sha256": "ca5d78d1e65aac6cfb1e292144f6a56b951d29d8f93ca03046be54859cbd91b6",
+            "size": 16384,
+            "offset": 0
+          }
+        ],
+        "heltec-wireless-tracker": [
+          {
+            "role": "factory",
+            "path": "official/firmware-heltec-wireless-tracker-2.8.4.7e9e4b7.factory.bin",
+            "sha256": "3ee6f7072724f4b1323f9098508f10f7cfe5702e3180a3a25bc13abeb120f52e",
+            "size": 16384,
+            "offset": 0
+          }
+        ],
+        "t-deck": [
+          {
+            "role": "factory",
+            "path": "official/firmware-t-deck-2.8.4.7e9e4b7.factory.bin",
+            "sha256": "8f9e197abfaa2038a81c5303ec992f330b00bc310072272231450d33319316c4",
+            "size": 16384,
+            "offset": 0
+          }
+        ],
+        "station-g3": [
+          {
+            "role": "factory",
+            "path": "official/firmware-station-g3-2.8.4.7e9e4b7.factory.bin",
+            "sha256": "e14609de676f27de5f9c344750a19cf37b96081ecc92216cc6e9ca31395beb2e",
+            "size": 16384,
+            "offset": 0
+          }
+        ],
+        "rak4631": [
+          {
+            "role": "uf2",
+            "path": "official/firmware-rak4631-2.8.4.7e9e4b7.uf2",
+            "sha256": "a37f91ad27e7bd1f52425159cc0562509c79121765d92a7b9a49b78aa15df9fb",
+            "size": 12288
+          }
+        ],
+        "rak_wismesh_pocket": [
+          {
+            "role": "uf2",
+            "path": "official/firmware-rak_wismesh_pocket-2.8.4.7e9e4b7.uf2",
+            "sha256": "de5353919a21895a2ce4677a3b4a29f919bfcf52c3e4b7733c38971a717abced",
+            "size": 12288
+          }
+        ],
+        "rak_wismeshtag": [
+          {
+            "role": "uf2",
+            "path": "official/firmware-rak_wismeshtag-2.8.4.7e9e4b7.uf2",
+            "sha256": "1ed49b6447a5ea76540aea999ae859c6976594266b49d67919c10658a1dfdda6",
+            "size": 12288
+          }
+        ],
+        "t-echo": [
+          {
+            "role": "uf2",
+            "path": "official/firmware-t-echo-2.8.4.7e9e4b7.uf2",
+            "sha256": "f2bb9d174c1ec9c3ac1dd1d3c50c33efc85d147521b6b0bf84611ae14d9b1ab7",
+            "size": 12288
+          }
+        ],
+        "tracker-t1000-e": [
+          {
+            "role": "uf2",
+            "path": "official/firmware-tracker-t1000-e-2.8.4.7e9e4b7.uf2",
+            "sha256": "ef41874b198d91fef9b732a5d682315d9e4b4cdc657d6f4ff64f79663c4eba2f",
+            "size": 12288
+          }
+        ],
+        "heltec-mesh-node-t114": [
+          {
+            "role": "uf2",
+            "path": "official/firmware-heltec-mesh-node-t114-2.8.4.7e9e4b7.uf2",
+            "sha256": "5f702d5e43f6e983a3732fabfe9371c5d344b59b9771c0e262bd46a92778e0ee",
+            "size": 12288
+          }
+        ],
+        "seeed_xiao_nrf52840_kit": [
+          {
+            "role": "uf2",
+            "path": "official/firmware-seeed_xiao_nrf52840_kit-2.8.4.7e9e4b7.uf2",
+            "sha256": "eb781ef4dde9caadfd7bb74f9e16385dbfc0d25fa6641fa2a2c8170ed1042401",
+            "size": 12288
+          }
+        ],
+        "seeed_mesh_tracker_X1": [
+          {
+            "role": "uf2",
+            "path": "official/firmware-seeed_mesh_tracker_X1-2.8.4.7e9e4b7.uf2",
+            "sha256": "8b05c6f97650ca3edd7c7edf8788723205a6a3a5516f4e83c29e2796e17ffe81",
+            "size": 12288
+          }
+        ],
+        "rak3401-1watt": [
+          {
+            "role": "uf2",
+            "path": "official/firmware-rak3401-1watt-2.8.4.7e9e4b7.uf2",
+            "sha256": "31348beb4a13776bb9d29aa32753613cacac30e83f92a2c2a47fa57786a928b7",
+            "size": 12288
+          }
+        ]
+      }
+    }
+  ]
+}
