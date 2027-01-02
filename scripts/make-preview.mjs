@@ -7,6 +7,7 @@
 // already built for the prefix by build-all.sh, so its own files are left alone except for the banner.
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { extname, join, relative, resolve } from 'node:path'
+import { createHash } from 'node:crypto'
 
 const [src, outRoot, prefixArg] = process.argv.slice(2)
 if (!src || !outRoot || !prefixArg) { console.error('usage: make-preview.mjs <build dir> <out root> </prefix/>'); process.exit(2) }
@@ -26,10 +27,29 @@ const already = new RegExp(`^${p}/`)
 // "/x" -> "/test/x" unless it is protocol-relative ("//") or already prefixed.
 const fix = u => (u.startsWith('/') && !u.startsWith('//') && !already.test(u)) ? p + u : u
 
-const BANNER = `<div id="ef-preview-banner" role="note" style="position:sticky;top:0;z-index:99999;margin:0;padding:8px 12px;`
-  + `background:#ffd54f;color:#000;font:600 14px/1.35 system-ui,sans-serif;text-align:center">`
+// The banner is styled by a class, never a style attribute: the tool pages' Content-Security-Policy blocks
+// inline styles. Where the CSP allows 'self' styles (flasher, talk) the page links preview-banner.css; where it
+// only allows hashed inline <style> blocks (setup) the rules go into that block and its hash in the CSP is
+// swapped for the new one. The policy stays exactly as strict. Pages without a CSP (MkDocs) get a <style>.
+const BANNER_CSS = '#ef-preview-banner{position:sticky;top:0;z-index:99999;margin:0;padding:8px 12px;'
+  + 'background:#ffd54f;color:#000;font:600 14px/1.35 system-ui,sans-serif;text-align:center}'
+  + '#ef-preview-banner a{color:#000;text-decoration:underline}'
+const BANNER = `<div id="ef-preview-banner" role="note">`
   + `Preview of the 2027 EF Mesh site. Not final: things may change or not work yet. `
-  + `Flashing firmware is not available in this preview. <a href="/" style="color:#000">Current site</a></div>`
+  + `Flashing firmware is not available in this preview. <a href="/">Current site</a></div>`
+const sha = t => `'sha256-${createHash('sha256').update(t, 'utf8').digest('base64')}'`
+function styleBanner(s) {
+  const m = s.match(/(<meta http-equiv="Content-Security-Policy" content=")([^"]*)(")/i)
+  if (!m) return s.replace(/<\/head>/i, `<style>${BANNER_CSS}</style></head>`)
+  const styleSrc = (m[2].match(/style-src([^;]*)/) || ['', ''])[1]
+  if (/'self'/.test(styleSrc)) return s.replace(/<\/head>/i, `<link rel="stylesheet" href="${p}/preview-banner.css"></head>`)
+  const block = [...s.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].find(b => styleSrc.includes(sha(b[1])))
+  if (!block) throw new Error('page CSP allows neither self styles nor a hashed <style> block: cannot style the banner')
+  const body = block[1] + BANNER_CSS
+  const csp = m[2].replace(sha(block[1]), sha(body))
+  return s.replace(block[0], block[0].replace(block[1], body)).replace(m[0], m[1] + csp + m[3])
+}
+writeFileSync(join(OUT, 'preview-banner.css'), BANNER_CSS + '\n')
 
 let html = 0, rewrites = 0
 for (const f of files) {
@@ -45,6 +65,7 @@ for (const f of files) {
     }
     s = s.replace(/<meta name="robots"[^>]*>/gi, '')
     s = s.replace(/<head([^>]*)>/i, `<head$1><meta name="robots" content="noindex, nofollow">`)
+    s = styleBanner(s)
     s = s.replace(/<body([^>]*)>/i, `<body$1>${BANNER}`)
     writeFileSync(f, s); html++
   } else if (!inFlasher && (ext === '.css')) {
