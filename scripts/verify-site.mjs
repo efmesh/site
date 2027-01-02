@@ -212,6 +212,29 @@ for (const path of pages) {
     await ctx.close()
   }
 }
+// Old addresses keep working: every page on the live site today is still there, and moved pages forward
+// (keeping the #section) to their new address.
+{
+  const LIVE = ['/', '/404.html', '/docs/advanced.html', '/docs/camp-nodes.html', '/docs/how-to-connect.html',
+    '/docs/recommended-hardware.html', '/docs/recommended-settings.html', '/docs/troubleshooting.html', '/docs/wish-machine-request.html']
+  const bad = []
+  for (const p of LIVE) { const r = await fetch(`${ORIGIN}${p}`); if (r.status !== 200) bad.push(`${p} ${r.status}`) }
+  check(`every address on the live site still loads (${LIVE.length})`, bad.length === 0, bad.join(', '))
+  const MOVED = [['/docs/2027/mqtt.html#how-to-opt-out', '/docs/2027/privacy.html#how-to-opt-out'],
+    ['/docs/2027/settings.html#firmware', '/docs/2027/by-hand.html#firmware'],
+    ['/docs/2027/cant-see-anyone.html#2-wrong-region', '/docs/2027/help.html#2-wrong-region'],
+    ['/talk/check.html', '/check/']]
+  const ctx = await browser.newContext()
+  for (const [from, to] of MOVED) {
+    const page = await ctx.newPage()
+    await page.goto(`${ORIGIN}${from}`, { waitUntil: 'networkidle' })
+    await page.waitForURL(u => u.pathname === to.split('#')[0], { timeout: 5000 }).catch(() => {})
+    const u = new URL(page.url())
+    check(`moved page forwards: ${from} -> ${to}`, u.pathname + u.hash === to || (u.pathname === to && !u.hash), page.url())
+    await page.close()
+  }
+  await ctx.close()
+}
 await browser.close()
 
 let broken = []
