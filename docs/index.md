@@ -9,7 +9,7 @@ hide:
    for the home page only. Material lifts each page's H2 section list into the
    primary drawer under the active page item AND exposes a chevron toggle (label
    for="__toc") that reveals "Table of contents → What is Meshtastic / Get
-   Started / ..." on tap. owner reported this as junk UX on Home. Fix: hide the
+   Started / ..." on tap. the owner reported this as junk UX on Home. Fix: hide the
    toggle label + chevron + secondary nav, and force the plain anchor (normally
    hidden on mobile when the toggle is present) back into view so the active
    "Home" row still renders. Scoped to Home only via inline <style> in
@@ -24,7 +24,7 @@ hide:
    (>=76.25em, where md-nav--primary becomes the left sidebar) it forced a lone,
    redundant "Home" row into the sidebar — the Home tab is a leaf with no
    children and its page TOC is hidden via `hide: [toc]`, so that anchor was the
-   only thing left, reading as a stray orphan item. owner reported it on desktop.
+   only thing left, reading as a stray orphan item. the owner reported it on desktop.
    Fix: restore the active anchor ONLY inside the mobile drawer (where the row
    is the meaningful active-page label), and on desktop hide it so the Home
    tab's left sidebar collapses to empty. Breakpoint mirrors Material's own
@@ -66,6 +66,25 @@ hide:
 </style>
 
 <div class="ef-hero" markdown>
+
+<div class="ef-hero__intro" markdown>
+
+<h1>Find your squad at Electric Forest, without cell service.</h1>
+
+A small radio clipped to your bag lets you text your friends and see where they are, **even when cell service is dead**. No SIM, no subscription, about $30 to $50. It runs [Meshtastic](https://meshtastic.org){ target=_blank }, free software made for this.
+
+</div>
+
+<div class="ef-hero__cta" markdown>
+
+<span class="ef-cta-buttons">
+    [Get started](docs/2027/start-here.md){ .md-button .md-button--primary }
+    [Pick a radio](docs/recommended-hardware.md){ .md-button }
+</span>
+
+*Set up at home, before you go: there's almost no signal at the festival.*{ .discord-helper }
+
+</div>
 
 <div class="ef-phone-anim" aria-hidden="true">
 <div class="ef-phone">
@@ -194,48 +213,17 @@ hide:
 </div>
 </div>
 </div>
-<p class="ef-phone-caption">Real chats from your squad &mdash; no cell tower needed.</p>
-</div>
-
-<div class="ef-hero__intro" markdown>
-
-<h1>Find Your Squad at Electric Forest — Without Cell Service.</h1>
-
-[Meshtastic](https://meshtastic.org){ target=_blank } is a tiny radio that clips to your pack and lets you text your friends across the Forest **even when cell service is dead**. No subscription. No SIM card. No monthly fee. About $30 to get on the mesh.
-
-This is the community guide for using it at Electric Forest.
-
-</div>
-
-<div class="ef-hero__cta" markdown>
-
-<div class="stats-row" markdown>
-<div class="stat"><span class="stat-num">400+</span><span class="stat-label">nodes last year</span></div>
-<div class="stat"><span class="stat-num">15,000+</span><span class="stat-label">messages last year</span></div>
-<div class="stat"><span class="stat-num">4</span><span class="stat-label">days of Forest</span></div>
-</div>
-
-<span class="ef-cta-buttons">
-    [:fontawesome-brands-discord: Join EF Meshtastic on Discord](https://discord.com/channels/260909643574935553/1514411058066882671){ .md-button .md-button--primary target="_blank"}
-    [:material-information-outline: New here? Start with How to Connect](docs/how-to-connect.md){ .md-button }
-</span>
-
-*Not in the Discord? Join at [discord.gg/electricforest](https://discord.gg/electricforest){ target=_blank } first.*{ .discord-helper }
-
+ <p class="ef-phone-caption">An example of a squad chat. No cell tower needed.</p>
 </div>
 
 </div>
 
----
+## How it works
 
-## What is Meshtastic?
-
-[Meshtastic](https://meshtastic.org){ target=_blank } is free messaging on tiny radios that talk directly to each other — your message hops phone-to-phone through everyone nearby until it reaches your friend, no cell service needed.
-
----
+<div class="ef-how" markdown>
 
 <div class="mesh-animation" aria-hidden="true">
-<svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animation of 12 phones across the Forest, with colored messages hopping phone-to-phone — each phone passes every message along to its neighbors, so a single text reaches the whole crowd in a few quick jumps.">
+<svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animation of 12 radios across the Forest, with colored messages hopping radio-to-radio — each radio passes every message along to its neighbors, so a single text reaches the whole crowd in a few quick jumps.">
   <defs>
     <symbol id="phone" viewBox="0 0 24 36">
       <rect x="2" y="2" width="20" height="32" rx="3" ry="3" fill="#2e1d4d" stroke="#a78bfa" stroke-width="1.5"/>
@@ -1373,63 +1361,59 @@ This is the community guide for using it at Electric Forest.
     <circle class="mesh-msg mesh-msg--cyan mesh-seg-g-l3-p3-p2"  r="5" style="animation-delay:-28.572s"/>
   </g>
 </svg>
-<p class="mesh-caption">Each phone passes the message along to every phone nearby — so even from the far side of the Forest, your message can hop through the crowd until it reaches your crew.</p>
 </div>
 
----
+<div class="ef-how__text" markdown>
 
-## Get Started in 3 Steps
+Your phone talks to your own radio over Bluetooth. Your radio passes each message to every radio nearby, and they pass it on, hop by hop across the Forest, until it reaches your crew. No cell service, no internet.
 
-<div class="grid cards" markdown>
-
--   :material-cart:{ .lg } **1. Get a radio**
-
-    ---
-
-    The easiest pick is the **SenseCAP MeshTracker X1** (~$50). It charges over USB-C. See our full picks.
-
-    [Recommended Hardware](docs/recommended-hardware.md){ .md-button }
-
--   :material-cog:{ .lg } **2. Configure it for the Forest**
-
-    ---
-
-    There are a few specific settings you need to use to be compatible with the EF mesh. Don't get creative — just follow the steps.
-
-    [How to Connect](docs/how-to-connect.md){ .md-button }
-
--   :material-account-group:{ .lg } **3. Find your squad**
-
-    ---
-
-    Scan the official EF channels QR, then set up your private squad channel. Then start texting.
+Every radio makes the mesh stronger for everyone. Use the free **EF Mesh app** or the official Meshtastic app: it's the same mesh either way.
 
 </div>
 
----
+</div>
 
-## Need Help?
+## Four steps
 
-The EF Meshtastic crew lives in the official Electric Forest Discord, in the dedicated Meshtastic thread. Setup questions, troubleshooting, "is my node working?" — drop in.
+<div class="grid cards ef-step-cards" markdown>
 
-<span style="display: flex; justify-content: center; margin: 1.5rem 0;">
-    [:fontawesome-brands-discord: Ask in the EF Discord Meshtastic Thread](https://discord.com/channels/260909643574935553/1514411058066882671){ .md-button .md-button--primary target="_blank"}
-</span>
+-   [**1. Get a radio**](docs/recommended-hardware.md)
 
-*Not in the Discord? Join at [discord.gg/electricforest](https://discord.gg/electricforest){ target=_blank } first.*{ .discord-helper }
+    About $30 to $50, with Meshtastic already on it.
 
----
+-   [**2. Get an app**](docs/2027/start-here.md#get-an-app)
 
-## Why Bring Meshtastic to the Forest?
+    The EF Mesh app <span class="ef-soon">Coming soon</span> or the official Meshtastic app, and pair over Bluetooth.
 
-Bebop'n around the Forest solo (and a little lost) is part of the magic. But there are moments where you actually need to find your squad — and cell service in Sherwood is famously spotty.
+-   [**3. Set it up for Forest**](docs/2027/start-here.md#set-up)
 
-We had real success bringing these little radios to Forest last year. Setup is easier than it looks. And once you have one, you have it for every festival, backpacking trip, and emergency for years.
+    The Forest settings and your squad, your crew's private channel, in one go.
 
-These devices **mesh** — every additional radio in the Forest makes the whole network stronger for everyone. Bring one. Bring two. Get your squad on.
+-   [**4. Test it**](docs/2027/start-here.md#test)
 
----
+    Check that other radios hear yours, and send a message. Not working? A quick check shows the fix.
+
+</div>
+
+Used EF Mesh in 2026? Step 3 also fixes three settings that shared your exact spot.
+
+## Something not working?
+
+<div class="grid cards ef-help-cards" markdown>
+
+-   [**Is my radio working?**](/check/): type your radio's name and see whether other radios have heard it.
+-   [**Help**](docs/2027/help.md): fixes for every step, most likely first.
+-   [**Why can't I talk?**](/talk/): nine quick questions when you see people but can't message them.
+-   [**Ask on Discord**](https://discord.com/channels/260909643574935553/1514411058066882671){ target=_blank }: the EF Discord's Meshtastic thread. Not in it? [Join first](https://discord.gg/electricforest){ target=_blank }.
+
+</div>
+
+<div class="ef-door" markdown>
+
+**Want to go deeper?** Every setting and why, the official app by hand, the command line, camp nodes: [Do It Yourself](docs/2027/by-hand.md).
+
+</div>
 
 <div class="ef-disclaimer" markdown>
-**Heads up — this is unofficial.** This site is run by Forest fam, not by Electric Forest, Insomniac, or Madison House Presents. It's just a friendly guide to help you and your squad stay connected on-grounds. Everything here is community knowledge, shared in good faith.
+**Unofficial.** Run by Forest fam, not by Electric Forest, Insomniac, or Madison House Presents. Community knowledge, shared in good faith.
 </div>

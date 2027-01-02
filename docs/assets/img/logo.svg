@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EF Mesh">
+  <!-- EF Mesh mark, original artwork: three radios linked in a mesh, with a signal arc. -->
+  <g fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 44 L32 18 L48 44 Z" opacity="0.75"/>
+    <path d="M22 13 Q32 5 42 13" opacity="0.9"/>
+  </g>
+  <g fill="#b6f0a8" stroke="#ffffff" stroke-width="2.5">
+    <circle cx="32" cy="18" r="6.5"/>
+    <circle cx="16" cy="44" r="6.5"/>
+    <circle cx="48" cy="44" r="6.5"/>
+  </g>
+</svg>

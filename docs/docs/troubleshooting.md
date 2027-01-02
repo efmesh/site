@@ -6,6 +6,9 @@ title: Troubleshooting
 
 # :material-help-circle: Troubleshooting
 
+!!! tip "Setting up for 2027?"
+    The 2027 fixes, step by step, are on [Help](2027/help.md).
+
 Common gotchas and fixes. Still stuck after this? Drop in the [EF Discord](https://discord.com/channels/260909643574935553/1514411058066882671){ target=_blank } (not in the Discord? join at [discord.gg/electricforest](https://discord.gg/electricforest){ target=_blank } first) — we're happy to help.
 
 ---

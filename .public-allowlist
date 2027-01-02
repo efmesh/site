@@ -1,0 +1,5 @@
+# False positives for efmesh-app/scripts/export-public.sh: <path-glob> <rule> <regex>
+# The project's public role address for privacy questions and deletion requests, on the project's own
+# domain; published on purpose on the privacy pages. Not a person's address.
+docs/docs/2027/app.md email privacy@efmesh\.com
+docs/docs/2027/mqtt.md email privacy@efmesh\.com

@@ -5,9 +5,10 @@ site_url: https://efmesh.com/
 theme:
   name: material
   custom_dir: overrides
+  # No Google Fonts: system fonts, so no page makes a third-party request (EF27 site build check).
+  font: false
   favicon: assets/img/favicon/favicon.svg
-  icon:
-    logo: material/pine-tree
+  logo: assets/img/logo.svg
   features:
     - search.suggest
     - search.highlight
@@ -25,15 +26,15 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: deep purple
-      accent: light green
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: deep purple
-      accent: light green
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Switch to light mode
@@ -42,14 +43,24 @@ repo_name: efmesh
 repo_url: https://github.com/efmesh/site
 
 nav:
+  # The easy path first (2027 drafts until go-live). Privacy is linked from the footer; moved pages
+  # (mqtt, settings, cant-see-anyone) are redirect stubs and stay out of the menu.
   - Home: index.md
-  - How to Connect: docs/how-to-connect.md
-  - Recommended Hardware: docs/recommended-hardware.md
-  - Recommended Settings: docs/recommended-settings.md
-  - Camp Nodes: docs/camp-nodes.md
-  - Wish Machine Letter: docs/wish-machine-request.md
-  - Advanced Options: docs/advanced.md
-  - Troubleshooting: docs/troubleshooting.md
+  - Get Started:
+      - The four steps: docs/2027/start-here.md
+      - Is my radio working?: /check/
+  - Radios: docs/recommended-hardware.md
+  - The App: docs/2027/app.md
+  - Your Squad: docs/2027/squad.md
+  - Help: docs/2027/help.md
+  - Go Deeper:
+      - Do It Yourself: docs/2027/by-hand.md
+      - Camp Nodes (2026): docs/camp-nodes.md
+      - Advanced Options (2026): docs/advanced.md
+      - How to Connect (2026): docs/how-to-connect.md
+      - Recommended Settings (2026): docs/recommended-settings.md
+      - Troubleshooting (2026): docs/troubleshooting.md
+      - Wish Machine Letter (2026): docs/wish-machine-request.md
 
 plugins:
   - offline
@@ -67,9 +78,10 @@ markdown_extensions:
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 extra_css:
+  - assets/css/theme.css
   - assets/css/extra.css
 
-copyright: Copyright &copy; 2026 EF Meshtastic Community &middot; Not affiliated with or endorsed by Electric Forest, Insomniac, or Madison House Presents.
+copyright: '&copy; EF Meshtastic Community &middot; <a href="/docs/2027/privacy.html">Privacy</a> &middot; Not affiliated with or endorsed by Electric Forest, Insomniac, or Madison House Presents.'
 extra:
   social:
     - icon: fontawesome/brands/discord

@@ -1,0 +1,18 @@
+{#- A page that has moved. Front matter: template: redirect.html, redirect: <new page, relative .html>.
+    Keeps old addresses working: goes to the new page (keeping any #section) and shows a plain link if
+    scripts are off. -#}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Moved - {{ config.site_name }}</title>
+<link rel="canonical" href="{{ page.meta.redirect }}">
+<meta http-equiv="refresh" content="0; url={{ page.meta.redirect }}">
+<script>location.replace({{ page.meta.redirect | tojson }} + location.hash)</script>
+</head>
+<body>
+<p>This page has moved: <a href="{{ page.meta.redirect }}">{{ page.meta.redirect }}</a></p>
+</body>
+</html>
