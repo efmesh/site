@@ -49,4 +49,4 @@ export function el(name, attrs = {}, parent) {
   return e;
 }
 
-export const LOGO = `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 21v-3H4l4-5H5l4-5H7l5-6 5 6h-2l4 5h-3l4 5h-7v3z"/></svg>`;
+export const LOGO = `<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 44 L32 18 L48 44 Z" opacity="0.75"/><path d="M22 13 Q32 5 42 13"/></g><g fill="#b6f0a8" stroke="currentColor" stroke-width="3"><circle cx="32" cy="18" r="6.5"/><circle cx="16" cy="44" r="6.5"/><circle cx="48" cy="44" r="6.5"/></g></svg>`;

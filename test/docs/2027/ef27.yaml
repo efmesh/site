@@ -29,6 +29,7 @@ config:
   device:
     role: CLIENT                 # never Router/Repeater for attendees
     rebroadcastMode: ALL
+    buzzerMode: DISABLED         # radios stay silent; turn sound on in any app if you want it
   lora:
     usePreset: true
     modemPreset: MEDIUM_FAST     # same as 2026

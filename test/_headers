@@ -23,10 +23,18 @@
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'sha256-pRCDxNQD4rYYAJvm6XZpOdWOJO7yR6Ys3rt/AACLrqM='; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'
   Permissions-Policy: serial=(), usb=(), camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()
 
+/check
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'
+  Permissions-Policy: serial=(), usb=(), camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()
+
+/check/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'
+  Permissions-Policy: serial=(), usb=(), camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()
+
 /flash
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-poYiBq73BB8A4pn4hZDEZfLj7ChSaADbIQrSirMAgWo=' 'sha256-7ox/FBz8Cvlngfo+Z13vr9EcI5EH6pl7pzq4Bb2bDgg='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-q9ZmXIW2OqdMNJMivsvvX5hNFN3Zj05TUrWl8JjBRH8=' 'sha256-4QTLTj9oBaI7e96F1hpgoxTGmjB+KrAo2sHH2d4r+jc='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-ancestors 'none'
   Permissions-Policy: serial=(self), usb=(), camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()
 
 /flash/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-poYiBq73BB8A4pn4hZDEZfLj7ChSaADbIQrSirMAgWo=' 'sha256-7ox/FBz8Cvlngfo+Z13vr9EcI5EH6pl7pzq4Bb2bDgg='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-q9ZmXIW2OqdMNJMivsvvX5hNFN3Zj05TUrWl8JjBRH8=' 'sha256-4QTLTj9oBaI7e96F1hpgoxTGmjB+KrAo2sHH2d4r+jc='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-ancestors 'none'
   Permissions-Policy: serial=(self), usb=(), camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()

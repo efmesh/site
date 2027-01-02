@@ -1,9 +1,9 @@
 /* "Is my radio working?" page. Uses the colours from ef.css. */
-.demo-note { background: #ffe066; color: #1a1a1a; border-radius: 8px; padding: 0.5rem 0.75rem; margin: 0.6rem 0; font-size: 0.93rem; }
+.demo-note { background: #ffe066; color: #1a1a1a; border-radius: 12px; padding: 0.5rem 0.75rem; margin: 0.6rem 0; font-size: 0.93rem; }
 form.card { display: grid; gap: 0.35rem; }
 form label { font-weight: 600; margin-top: 0.5rem; }
 form .hint { font-weight: 400; color: var(--ink-2); font-size: 0.88rem; }
-form input { font: inherit; font-size: 1.1rem; padding: 0.6rem 0.7rem; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); width: 100%; box-sizing: border-box; }
+form input { font: inherit; font-size: 1.1rem; padding: 0.6rem 0.7rem; border-radius: 12px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); width: 100%; box-sizing: border-box; }
 form input:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
 form details { margin-top: 0.6rem; }
 form summary { cursor: pointer; color: var(--link); font-weight: 600; padding: 0.3rem 0; }

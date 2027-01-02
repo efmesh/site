@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'sha256-hPoAbyAbjhek+NifTgrEc7/BUjFHuBb0+N2aHQeNGnc=' 'sha256-OZTA36xCyluk2/7lylQvJ3zRbUePoEsH6JzX8Y9ZsYM='; img-src 'self' data:; connect-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'sha256-hPoAbyAbjhek+NifTgrEc7/BUjFHuBb0+N2aHQeNGnc=' 'sha256-KVqWoQ8bjIiP/mgTGuUJQzg0/54Y7TbPiPea2KNLKW0='; img-src 'self' data:; connect-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EF Mesh: start here</title>
 <style>
 :root{color-scheme:light dark;--ink:#1d1b26;--muted:#5b5770;--bg:#fbfaff;--card:#fff;--line:#d9d4ea;--brand:#5b2bb5;--brand-ink:#fff;--ok:#1d7a46;--warn:#9a5b00;--bad:#b3261e;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px}
@@ -87,7 +87,7 @@ footer{max-width:760px;margin:0 auto;padding:1rem;border-top:1px solid var(--lin
   body.print-invite #invite-host{display:block!important}
   .qrs img{max-width:2.4in}
 }
-</style></head><body><div id="ef-preview-banner" role="note" style="position:sticky;top:0;z-index:99999;margin:0;padding:8px 12px;background:#ffd54f;color:#000;font:600 14px/1.35 system-ui,sans-serif;text-align:center">Preview of the 2027 EF Mesh site. Not final: things may change or not work yet. Flashing firmware is not available in this preview. <a href="/" style="color:#000">Current site</a></div>
+#ef-preview-banner{position:sticky;top:0;z-index:99999;margin:0;padding:8px 12px;background:#ffd54f;color:#000;font:600 14px/1.35 system-ui,sans-serif;text-align:center}#ef-preview-banner a{color:#000;text-decoration:underline}</style></head><body><div id="ef-preview-banner" role="note">Preview of the 2027 EF Mesh site. Not final: things may change or not work yet. Flashing firmware is not available in this preview. <a href="/">Current site</a></div>
 <main>
 <div class="top noprint"><a href="/test/" aria-label="EF Mesh home">EF Mesh</a><button type="button" id="restart" class="small">Start over</button></div>
 <div id="progress-wrap" hidden><progress id="progress" max="7" value="1" aria-labelledby="progress-label"></progress><p id="progress-label" class="small muted" aria-live="polite"></p></div>
@@ -261,7 +261,7 @@ footer{max-width:760px;margin:0 auto;padding:1rem;border-top:1px solid var(--lin
   <div id="apply-dropped" class="alert warn" hidden><p id="apply-dropped-text"></p>
     <label class="check"><input type="checkbox" id="apply-ok"> I understand. Remove them.</label></div>
   <div class="card">
-    <label class="check"><input type="checkbox" id="sharing" checked> <span><b>Share with EF Mesh</b><br><span class="muted small">Mesh-health data: no messages, no exact location. It helps us find dead spots and fix the network. Your squad is never shared, and you can turn this off anytime. Off also turns off your rough area on forest-chat. Nodes without Wi-Fi send it through your phone: a little phone data (a few MB a day), only while the Meshtastic app is connected. (In the EF Mesh app, a separate switch, <b>Share network health through my phone</b>, decides whether your phone carries it.) <a href="/test/docs/2027/mqtt.html">What we keep</a></span></span></label>
+    <label class="check"><input type="checkbox" id="sharing" checked> <span><b>Share with EF Mesh</b><br><span class="muted small">On by default. Your node passes what it hears on the public channels to the EF Mesh server (through your phone if it has no Wi-Fi: a few MB a day) so we can find dead spots. We keep no message text and no exact location, and your squad is never shared. Off also turns off your rough area on forest-chat. <a href="/test/docs/2027/privacy.html">Details</a></span></span></label>
   </div>
   <button type="button" class="primary big" id="apply-go">Apply EF setup</button>
 </section>
@@ -369,6 +369,6 @@ footer{max-width:760px;margin:0 auto;padding:1rem;border-top:1px solid var(--lin
   </div>
 </template>
 
-<footer class="small muted"><p><a href="/test/docs/2027/mqtt.html">Privacy (how EF Mesh uses MQTT)</a></p><p>Meshtastic® is a registered trademark of Meshtastic LLC. EF Mesh is a community project and is not affiliated with or endorsed by the Meshtastic project, Electric Forest, Insomniac, or Madison House Presents.</p></footer>
+<footer class="small muted"><p><a href="/test/docs/2027/privacy.html">Privacy</a></p><p>Meshtastic® is a registered trademark of Meshtastic LLC. EF Mesh is a community project and is not affiliated with or endorsed by the Meshtastic project, Electric Forest, Insomniac, or Madison House Presents.</p></footer>
 <script src="app.js"></script>
 </body></html>

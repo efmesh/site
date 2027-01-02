@@ -13,10 +13,10 @@
         <link rel="canonical" href="https://efmesh.com/docs/advanced.html">
       
       
-        <link rel="prev" href="wish-machine-request.html">
+        <link rel="prev" href="camp-nodes.html">
       
       
-        <link rel="next" href="troubleshooting.html">
+        <link rel="next" href="how-to-connect.html">
       
       
         
@@ -48,6 +48,8 @@
     
       
     
+    
+      <link rel="stylesheet" href="../assets/css/theme.css">
     
       <link rel="stylesheet" href="../assets/css/extra.css">
     
@@ -82,14 +84,14 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Electric Forest illuminated heart-shaped floral entrance arch at night">
+  <meta property="og:image:alt" content="EF Mesh: find your squad without cell service. Radios linked in a mesh on a purple night sky.">
 
   
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Advanced Options - EF Meshtastic">
   <meta name="twitter:description" content="An unofficial community guide for using Meshtastic at Electric Forest. Find your squad without cell service.">
   <meta name="twitter:image" content="https://efmesh.com/assets/img/social/og-image.jpg">
-  <meta name="twitter:image:alt" content="Electric Forest illuminated heart-shaped floral entrance arch at night">
+  <meta name="twitter:image:alt" content="EF Mesh: find your squad without cell service. Radios linked in a mesh on a purple night sky.">
 
   
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon/favicon.svg">
@@ -98,9 +100,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon/favicon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/img/favicon/favicon-512.png">
   <link rel="manifest" href="../manifest.webmanifest">
-  <meta name="theme-color" content="#5E35B1">
+  <meta name="theme-color" content="#5b2bb5">
 
-  </head>
+  <style>#ef-preview-banner{position:sticky;top:0;z-index:99999;margin:0;padding:8px 12px;background:#ffd54f;color:#000;font:600 14px/1.35 system-ui,sans-serif;text-align:center}#ef-preview-banner a{color:#000;text-decoration:underline}</style></head>
   
   
     
@@ -110,7 +112,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-green"><div id="ef-preview-banner" role="note" style="position:sticky;top:0;z-index:99999;margin:0;padding:8px 12px;background:#ffd54f;color:#000;font:600 14px/1.35 system-ui,sans-serif;text-align:center">Preview of the 2027 EF Mesh site. Not final: things may change or not work yet. Flashing firmware is not available in this preview. <a href="/" style="color:#000">Current site</a></div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"><div id="ef-preview-banner" role="note">Preview of the 2027 EF Mesh site. Not final: things may change or not work yet. Flashing firmware is not available in this preview. <a href="/">Current site</a></div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -126,6 +128,17 @@
     </div>
     <div data-md-component="announce">
       
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <strong>Draft for 2027:</strong> the EF Mesh app and flashing from this site are coming soon.
+  <a href="how-to-connect.html">2026 guide</a>
+
+          </div>
+          
+        </aside>
+      
     </div>
     
     
@@ -137,8 +150,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../index.html" title="EF Meshtastic" class="md-header__button md-logo" aria-label="EF Meshtastic" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 21v-3H3l5-5H5l5-5H7l5-5 5 5h-3l5 5h-3l5 5h-7v3z"/></svg>
+  <img src="../assets/img/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -168,7 +180,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-green"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
@@ -178,7 +190,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="light-green"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
@@ -285,14 +297,34 @@
   
   
   
+    
+    
+      <li class="md-tabs__item">
+        <a href="2027/start-here.html" class="md-tabs__link">
+          
+  
+  
+  Get Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
     <li class="md-tabs__item">
-      <a href="2027/start-here.html" class="md-tabs__link">
+      <a href="recommended-hardware.html" class="md-tabs__link">
         
   
   
     
   
-  Start Here
+  Radios
 
       </a>
     </li>
@@ -311,26 +343,7 @@
   
     
   
-  Get the App
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="2027/by-hand.html" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Do It Yourself
+  The App
 
       </a>
     </li>
@@ -362,70 +375,13 @@
   
   
     <li class="md-tabs__item">
-      <a href="2027/settings.html" class="md-tabs__link">
+      <a href="2027/help.html" class="md-tabs__link">
         
   
   
     
   
-  EF27 Settings
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="2027/cant-see-anyone.html" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Can't See Anyone?
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="2027/mqtt.html" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Privacy
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="recommended-hardware.html" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Hardware
+  Help
 
       </a>
     </li>
@@ -442,11 +398,11 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="how-to-connect.html" class="md-tabs__link">
+        <a href="2027/by-hand.html" class="md-tabs__link">
           
   
   
-  Archive (2026)
+  Go Deeper
 
         </a>
       </li>
@@ -486,8 +442,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../index.html" title="EF Meshtastic" class="md-nav__button md-logo" aria-label="EF Meshtastic" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 21v-3H3l5-5H5l5-5H7l5-5 5 5h-3l5 5h-3l5 5h-7v3z"/></svg>
+  <img src="../assets/img/logo.svg" alt="logo">
 
     </a>
     EF Meshtastic
@@ -540,6 +495,56 @@
   
   
   
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="2027/start-here.html" class="md-nav__link">
         
@@ -548,7 +553,70 @@
   <span class="md-ellipsis">
     
   
-    Start Here
+    The four steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/test/check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Is my radio working?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="recommended-hardware.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Radios
   
 
     
@@ -575,34 +643,7 @@
   <span class="md-ellipsis">
     
   
-    Get the App
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2027/by-hand.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Do It Yourself
+    The App
   
 
     
@@ -649,95 +690,14 @@
   
   
     <li class="md-nav__item">
-      <a href="2027/settings.html" class="md-nav__link">
+      <a href="2027/help.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    EF27 Settings
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2027/cant-see-anyone.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Can't See Anyone?
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="2027/mqtt.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Privacy
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="recommended-hardware.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Hardware
+    Help
   
 
     
@@ -773,17 +733,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
     
   
-    Archive (2026)
+    Go Deeper
   
 
     
@@ -794,12 +754,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Archive (2026)
+    Go Deeper
   
 
           </label>
@@ -812,42 +772,14 @@
   
   
     <li class="md-nav__item">
-      <a href="how-to-connect.html" class="md-nav__link">
+      <a href="2027/by-hand.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    How to Connect (2026)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="recommended-settings.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Recommended Settings (2026)
+    Do It Yourself
   
 
     
@@ -876,34 +808,6 @@
     
   
     Camp Nodes (2026)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="wish-machine-request.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Wish Machine Letter (2026)
   
 
     
@@ -1138,6 +1042,62 @@
   
   
     <li class="md-nav__item">
+      <a href="how-to-connect.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Connect (2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="recommended-settings.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recommended Settings (2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="troubleshooting.html" class="md-nav__link">
         
   
@@ -1146,6 +1106,34 @@
     
   
     Troubleshooting (2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wish-machine-request.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wish Machine Letter (2026)
   
 
     
@@ -1477,7 +1465,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 EF Meshtastic Community &middot; <a href="/test/docs/2027/mqtt.html">Privacy</a> &middot; Not affiliated with or endorsed by Electric Forest, Insomniac, or Madison House Presents.
+      &copy; EF Meshtastic Community &middot; <a href="/test/docs/2027/privacy.html">Privacy</a> &middot; Not affiliated with or endorsed by Electric Forest, Insomniac, or Madison House Presents.
     </div>
   
   

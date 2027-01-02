@@ -13,10 +13,10 @@
         <link rel="canonical" href="https://efmesh.com/docs/2027/app.html">
       
       
-        <link rel="prev" href="start-here.html">
+        <link rel="prev" href="../recommended-hardware.html">
       
       
-        <link rel="next" href="by-hand.html">
+        <link rel="next" href="squad.html">
       
       
         
@@ -48,6 +48,8 @@
     
       
     
+    
+      <link rel="stylesheet" href="../../assets/css/theme.css">
     
       <link rel="stylesheet" href="../../assets/css/extra.css">
     
@@ -82,14 +84,14 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Electric Forest illuminated heart-shaped floral entrance arch at night">
+  <meta property="og:image:alt" content="EF Mesh: find your squad without cell service. Radios linked in a mesh on a purple night sky.">
 
   
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Get the EF Mesh App - EF Meshtastic">
   <meta name="twitter:description" content="An unofficial community guide for using Meshtastic at Electric Forest. Find your squad without cell service.">
   <meta name="twitter:image" content="https://efmesh.com/assets/img/social/og-image.jpg">
-  <meta name="twitter:image:alt" content="Electric Forest illuminated heart-shaped floral entrance arch at night">
+  <meta name="twitter:image:alt" content="EF Mesh: find your squad without cell service. Radios linked in a mesh on a purple night sky.">
 
   
   <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon/favicon.svg">
@@ -98,9 +100,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="../../assets/img/favicon/favicon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="../../assets/img/favicon/favicon-512.png">
   <link rel="manifest" href="../../manifest.webmanifest">
-  <meta name="theme-color" content="#5E35B1">
+  <meta name="theme-color" content="#5b2bb5">
 
-  </head>
+  <style>#ef-preview-banner{position:sticky;top:0;z-index:99999;margin:0;padding:8px 12px;background:#ffd54f;color:#000;font:600 14px/1.35 system-ui,sans-serif;text-align:center}#ef-preview-banner a{color:#000;text-decoration:underline}</style></head>
   
   
     
@@ -110,7 +112,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-green"><div id="ef-preview-banner" role="note" style="position:sticky;top:0;z-index:99999;margin:0;padding:8px 12px;background:#ffd54f;color:#000;font:600 14px/1.35 system-ui,sans-serif;text-align:center">Preview of the 2027 EF Mesh site. Not final: things may change or not work yet. Flashing firmware is not available in this preview. <a href="/" style="color:#000">Current site</a></div>
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"><div id="ef-preview-banner" role="note">Preview of the 2027 EF Mesh site. Not final: things may change or not work yet. Flashing firmware is not available in this preview. <a href="/">Current site</a></div>
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -126,6 +128,17 @@
     </div>
     <div data-md-component="announce">
       
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <strong>Draft for 2027:</strong> the EF Mesh app and flashing from this site are coming soon.
+  <a href="../how-to-connect.html">2026 guide</a>
+
+          </div>
+          
+        </aside>
+      
     </div>
     
     
@@ -137,8 +150,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../index.html" title="EF Meshtastic" class="md-header__button md-logo" aria-label="EF Meshtastic" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 21v-3H3l5-5H5l5-5H7l5-5 5 5h-3l5 5h-3l5 5h-7v3z"/></svg>
+  <img src="../../assets/img/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -168,7 +180,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="light-green"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
@@ -178,7 +190,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="light-green"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
@@ -285,14 +297,34 @@
   
   
   
+    
+    
+      <li class="md-tabs__item">
+        <a href="start-here.html" class="md-tabs__link">
+          
+  
+  
+  Get Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
     <li class="md-tabs__item">
-      <a href="start-here.html" class="md-tabs__link">
+      <a href="../recommended-hardware.html" class="md-tabs__link">
         
   
   
     
   
-  Start Here
+  Radios
 
       </a>
     </li>
@@ -313,26 +345,7 @@
   
     
   
-  Get the App
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="by-hand.html" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Do It Yourself
+  The App
 
       </a>
     </li>
@@ -364,70 +377,13 @@
   
   
     <li class="md-tabs__item">
-      <a href="settings.html" class="md-tabs__link">
+      <a href="help.html" class="md-tabs__link">
         
   
   
     
   
-  EF27 Settings
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="cant-see-anyone.html" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Can't See Anyone?
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="mqtt.html" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Privacy
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../recommended-hardware.html" class="md-tabs__link">
-        
-  
-  
-    
-  
-  Hardware
+  Help
 
       </a>
     </li>
@@ -442,11 +398,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="../how-to-connect.html" class="md-tabs__link">
+        <a href="by-hand.html" class="md-tabs__link">
           
   
   
-  Archive (2026)
+  Go Deeper
 
         </a>
       </li>
@@ -486,8 +442,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../index.html" title="EF Meshtastic" class="md-nav__button md-logo" aria-label="EF Meshtastic" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 21v-3H3l5-5H5l5-5H7l5-5 5 5h-3l5 5h-3l5 5h-7v3z"/></svg>
+  <img src="../../assets/img/logo.svg" alt="logo">
 
     </a>
     EF Meshtastic
@@ -540,6 +495,56 @@
   
   
   
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="start-here.html" class="md-nav__link">
         
@@ -548,7 +553,70 @@
   <span class="md-ellipsis">
     
   
-    Start Here
+    The four steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="/test/check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Is my radio working?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recommended-hardware.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Radios
   
 
     
@@ -584,7 +652,7 @@
   <span class="md-ellipsis">
     
   
-    Get the App
+    The App
   
 
     
@@ -602,7 +670,7 @@
   <span class="md-ellipsis">
     
   
-    Get the App
+    The App
   
 
     
@@ -661,10 +729,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#privacy-in-plain-words" class="md-nav__link">
+  <a href="#privacy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Privacy, in plain words
+        Privacy
       
     </span>
   </a>
@@ -686,33 +754,6 @@
   
 </nav>
       
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="by-hand.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Do It Yourself
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -751,95 +792,14 @@
   
   
     <li class="md-nav__item">
-      <a href="settings.html" class="md-nav__link">
+      <a href="help.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    EF27 Settings
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="cant-see-anyone.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Can't See Anyone?
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="mqtt.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Privacy
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../recommended-hardware.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Hardware
+    Help
   
 
     
@@ -870,17 +830,17 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
     
   
-    Archive (2026)
+    Go Deeper
   
 
     
@@ -891,16 +851,100 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_10">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Archive (2026)
+    Go Deeper
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="by-hand.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Do It Yourself
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../camp-nodes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camp Nodes (2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced Options (2026)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -965,14 +1009,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../camp-nodes.html" class="md-nav__link">
+      <a href="../troubleshooting.html" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Camp Nodes (2026)
+    Troubleshooting (2026)
   
 
     
@@ -1001,62 +1045,6 @@
     
   
     Wish Machine Letter (2026)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../advanced.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Advanced Options (2026)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../troubleshooting.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Troubleshooting (2026)
   
 
     
@@ -1139,10 +1127,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#privacy-in-plain-words" class="md-nav__link">
+  <a href="#privacy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Privacy, in plain words
+        Privacy
       
     </span>
   </a>
@@ -1183,16 +1171,8 @@
 
 
 <h1 id="get-the-ef-mesh-app">Get the EF Mesh App</h1>
-<div class="admonition warning">
-<p class="admonition-title">Draft, not live yet</p>
-<p>This is a draft for EF Mesh 2027. The app isn't in the App Store or Google Play yet, and details may change before it is. Until then, use the <a href="/test/setup/">setup page</a> and the free Meshtastic® app, as described on <a href="start-here.html">Start Here</a>.</p>
-</div>
-<div class="admonition tip">
-<p class="admonition-title">Set up at home, before you go</p>
-<p>Install the app and set up your node where you have Wi-Fi or signal: it takes about 5 minutes. There's almost no signal at the festival. After that, the app works with no signal at all: the map, your squad and chat all go over your node's radio.</p>
-</div>
-<p><strong>The same mesh, just simpler.</strong> You don't need this app: the official Meshtastic® app works at Forest too, and you talk to the same people either way (<a href="by-hand.html">Do It Yourself</a> has every step). The EF Mesh app just does the setup for you.</p>
-<p><strong>One app for your node at Forest.</strong> Turn your node on, open the app, and in about two minutes you're talking to your squad and seeing them on the festival map. No Meshtastic know-how needed. The app calls your node "your radio" and your channels "chats", so you never have to learn the radio words.</p>
+<p><span class="ef-soon">Coming soon</span> The app isn't in the App Store or Google Play yet. Until it is, use the free official Meshtastic® app and the <a href="/test/setup/">setup page</a>: see <a href="start-here.html#get-an-app">Get Started</a>.</p>
+<p><strong>One app for your radio at Forest.</strong> Turn your radio on, open the app, and in about two minutes you're talking to your squad and seeing them on the festival map. No Meshtastic know-how needed. You don't <em>need</em> it: the official Meshtastic app talks to the same mesh, and the same people.</p>
 <table>
 <thead>
 <tr>
@@ -1219,30 +1199,30 @@
 <hr />
 <h2 id="get-going-in-five-steps">Get going in five steps</h2>
 <ol>
-<li><strong>Turn your node on</strong> and keep it next to your phone.</li>
+<li><strong>Turn your radio on</strong> and keep it next to your phone.</li>
 <li><strong>Open the app</strong> and tap <strong>Continue</strong>. It asks for Bluetooth and location once, on one screen, and says why first.</li>
-<li><strong>Pick your node.</strong> The app asks which code your node's screen shows (4 characters, like <code>9f2a</code>), so you know it's yours. If the node asks for a PIN, it's the 6 digits on its screen. <strong>No screen (like the X1)?</strong> Pick the one at the top of the list (the closest), and the PIN is <code>123456</code>.</li>
-<li><strong>Scan a friend's code</strong>, or tap <strong>Make my squad</strong> if you're the first. The app shows what will change in plain words, asks what your squad should call you, then sets everything up at once. Your node restarts once.</li>
+<li><strong>Pick your radio.</strong> The app asks which code your radio's screen shows (4 characters, like <code>9f2a</code>), so you know it's yours. If the radio asks for a PIN, it's the 6 digits on its screen. <strong>No screen (like the X1)?</strong> Pick the one at the top of the list (the closest), and the PIN is <code>123456</code>.</li>
+<li><strong>Scan a friend's code</strong>, or tap <strong>Make my squad</strong> if you're the first. The app shows what will change in plain words, asks what your squad should call you, then sets everything up at once. Your radio restarts once.</li>
 <li><strong>Say hi.</strong> You land in your squad chat with the keyboard up.</li>
 </ol>
 <hr />
 <h2 id="what-the-app-does">What the app does</h2>
 <ul>
-<li><strong>Checks your node for Forest.</strong> Green means you're ready. If anything needs changing, one button, <strong>Set up for Electric Forest</strong>, fixes it all: the same settings and checks as the <a href="/test/setup/">setup page</a>.</li>
+<li><strong>Checks your radio for Forest.</strong> Green means you're ready. If anything needs changing, one button, <strong>Set up for Electric Forest</strong>, fixes it all: the same settings and checks as the <a href="/test/setup/">setup page</a>.</li>
 <li><strong>Squads.</strong> Start one (the app makes a strong key on your phone) or join a friend's by scanning their code. Before anything changes it asks "Join Glowworms?" (with your squad's name). The invite screen shows the same two QR codes as the setup page, so friends without the app can join too.</li>
 <li><strong>The festival map, offline.</strong> Stages, water, medical, toilets, food, info, camping, art, gates and shuttles, with a button to show or hide each kind, and search. <strong>Nearest: Water · Toilets · Medical</strong> gives you the closest one with distance and an arrow. You and your squad are on it, each friend with how long ago they were last heard ("2 min ago"). Tap a friend to message them or find them. The map shows which year's layout it is. <strong>Until the 2027 venue map is out, the app shows the 2026 layout</strong>, and an app update brings the new one before the festival.</li>
-<li><strong>How busy is each stage?</strong> The map shows Quiet, Normal, Busy or Packed for each stage, or "Not sure" when too few radios are around to tell. <strong>Your phone works this out by itself</strong> from the radios your node already hears nearby, using the rough areas they share on <code>forest-chat</code>. Nothing is asked over the mesh, nothing is sent anywhere, and no names or counts are shown. It's an estimate: only people carrying radios count.</li>
+<li><strong>How busy is each stage?</strong> The map shows Quiet, Normal, Busy or Packed for each stage, or "Not sure" when too few radios are around to tell. <strong>Your phone works this out by itself</strong> from the radios your radio already hears nearby, using the rough areas they share on <code>forest-chat</code>. Nothing is asked over the mesh, nothing is sent anywhere, and no names or counts are shown. It's an estimate: only people carrying radios count.</li>
 <li><strong>Chat.</strong> Your squad chat first, then <code>forest-chat</code> and private messages, with "sent", "delivered" or "not delivered yet" on each, and <strong>Send again</strong> when one didn't make it.</li>
-<li><strong>Messages while your phone is in your pocket.</strong> While the app is connected to your node, new squad messages and private messages show as notifications. <code>forest-chat</code> never pings you. The app asks for notifications only the first time a message comes in that it couldn't show.</li>
-<li><strong>Help when it doesn't work.</strong> <strong>Why can't I talk?</strong> checks your phone, your node and your squad live, and tells you the one thing to fix: Bluetooth off, the node out of reach, a setting that stops you talking, too far away, or a friend on a different squad (it shows a short check code you can compare with theirs).</li>
+<li><strong>Messages while your phone is in your pocket.</strong> While the app is connected to your radio, new squad messages and private messages show as notifications. <code>forest-chat</code> never pings you. The app asks for notifications only the first time a message comes in that it couldn't show.</li>
+<li><strong>Help when it doesn't work.</strong> <strong>Why can't I talk?</strong> checks your phone, your radio and your squad live, and tells you the one thing to fix: Bluetooth off, the radio out of reach, a setting that stops you talking, too far away, or a friend on a different squad (it shows a short check code you can compare with theirs).</li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Try without a radio</p>
-<p>No node yet, or just curious? Tap <strong>Try without a radio</strong> on the first screen. You get a made-up squad and messages on the real festival map, with a <strong>Demo</strong> label on every screen. Nothing is sent anywhere.</p>
+<p>No radio yet, or just curious? Tap <strong>Try without a radio</strong> on the first screen. You get a made-up squad and messages on the real festival map, with a <strong>Demo</strong> label on every screen. Nothing is sent anywhere.</p>
 </div>
 <hr />
 <h2 id="how-it-fits-with-the-setup-page-and-the-flasher">How it fits with the setup page and the Flasher</h2>
-<p>The app and the <a href="/test/setup/">setup page</a> use <strong>the same EF settings and the same checks</strong>, so a node set up with one passes the other. Squads are the same too: a squad made in the app works with a friend who used the setup page or the Meshtastic app, and the other way round.</p>
+<p>The app and the <a href="/test/setup/">setup page</a> use <strong>the same EF settings and the same checks</strong>, so a radio set up with one passes the other. Squads are the same too: a squad made in the app works with a friend who used the setup page or the Meshtastic app, and the other way round.</p>
 <table>
 <thead>
 <tr>
@@ -1252,15 +1232,15 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Set up your node from your phone, chat, and see the map</td>
+<td style="text-align: left;">Set up your radio from your phone, chat, and see the map</td>
 <td style="text-align: left;"><strong>The app</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;">Set up your node from a computer with a USB cable</td>
+<td style="text-align: left;">Set up your radio from a computer with a USB cable</td>
 <td style="text-align: left;"><strong>The <a href="/test/setup/">setup page</a></strong></td>
 </tr>
 <tr>
-<td style="text-align: left;">Update your node's firmware</td>
+<td style="text-align: left;">Update your radio's firmware</td>
 <td style="text-align: left;"><strong>The <a href="/test/flash/">EF Mesh Flasher</a></strong> on a computer. The app tells you when your firmware is too old and sends you there.</td>
 </tr>
 <tr>
@@ -1269,29 +1249,16 @@
 </tr>
 </tbody>
 </table>
-<p>Already happy with the official Meshtastic app? Keep it. The EF Mesh app never removes your other channels without a clear <strong>Replace</strong> warning first. Your node talks to one app at a time. Before you open the EF Mesh app, disconnect the Meshtastic app (its Bluetooth tab → disconnect) or force-close it. If the EF Mesh app says it can't find your radio, the other app holding on to it is the most likely reason.</p>
+<p>Already happy with the official Meshtastic app? Keep it. The EF Mesh app never removes your other channels without a clear <strong>Replace</strong> warning first. Your radio talks to one app at a time. Before you open the EF Mesh app, disconnect the Meshtastic app (its Bluetooth tab → disconnect) or force-close it. If the EF Mesh app says it can't find your radio, the other app holding on to it is the most likely reason.</p>
 <hr />
-<h2 id="privacy-in-plain-words">Privacy, in plain words</h2>
-<p>The app follows the same rules as the rest of EF Mesh. The full details are on the <a href="mqtt.html">privacy page</a>.</p>
-<ul>
-<li><strong>No account, no sign-in, no ads, no analytics, no tracking.</strong></li>
-<li><strong>Your squad sees your exact spot.</strong> It goes over your private squad channel only. The squad key is made on your phone and goes straight to your node. It's never sent to us.</li>
-<li><strong><code>forest-chat</code> sees about 90 meters,</strong> never your exact spot. Anyone on <code>forest-chat</code> can see that rough area, and on the EF firmware your node sends it every 30 minutes. Other people's EF Mesh apps also use it, on their own phones, for the stage busy estimate. Don't want that? Turn off <code>forest-chat</code> under <strong>Help → Advanced</strong>, or turn off the sharing switch under <strong>Squad → Who can see where I am</strong>. Your squad still gets your exact spot.</li>
-<li><strong>Two sharing switches, two different jobs.</strong><ul>
-<li><strong>Share with EF Mesh</strong> (the radio switch; the same one as on the <a href="/test/setup/">setup page</a>): whether your node's public packets may reach the EF Mesh server at all, and whether <code>forest-chat</code> gets your rough area. In the app it's the switch under <strong>Squad → Who can see where I am</strong>, and <strong>Help → Advanced → Sharing with EF Mesh</strong>.</li>
-<li><strong>Share network health through my phone</strong> (<strong>Help → Advanced</strong>): only whether your phone carries those packets to us. Like the Meshtastic app, the EF Mesh app passes on the <strong>public</strong> packets your node would send to MQTT (<code>forest-chat</code> and the default channel), using a little of your phone's data. It is <strong>on by default</strong>, and <strong>off by itself whenever your node has its own Wi-Fi</strong> (your node sends then, not your phone). The app only ever connects to the EF Mesh server, over an encrypted connection.</li>
-</ul>
-</li>
-<li><strong>What those packets hold:</strong> your node's rough area (about 90 m), signal numbers, and its regular battery reports. <strong>Our server throws the battery numbers away and never stores them</strong>; it keeps only what <a href="mqtt.html#what-reaches-us-and-what-we-keep">the privacy page</a> lists. <strong>Your squad channel never leaves the mesh.</strong> Private messages you send from the EF Mesh app travel on your squad channel, so they don't either. (In the Meshtastic app, a private message sent before the two radios have swapped keys goes out on the public channel, and a gateway can pass it to our server.) <strong>Our server never stores message text from any channel</strong>: it only counts messages per channel, per hour.</li>
-<li><strong>Your phone's location</strong> goes to your node only while the app is open, and only if your node has no GPS of its own.</li>
-</ul>
-<p>Questions or a deletion request: <a href="mailto:privacy@efmesh.com">privacy@efmesh.com</a>.</p>
+<h2 id="privacy">Privacy</h2>
+<p>No account, no sign-in, no ads, no analytics, no tracking. Your squad sees your exact spot; <code>forest-chat</code> sees about 90 m. Your squad key is made on your phone and never sent to us. Sharing with EF Mesh is on by default and can be turned off under <strong>Squad → Who can see where I am</strong>; whether your phone carries your radio's public packets is a separate switch under <strong>Help → Advanced</strong>. Everything else: <a href="privacy.html">Privacy</a>.</p>
 <hr />
 <h2 id="stuck">Stuck?</h2>
 <ul>
-<li><strong>Nobody shows up?</strong> See <a href="cant-see-anyone.html">Can't See Anyone?</a>.</li>
+<li><strong>Nobody shows up?</strong> See <a href="help.html#cant-see-anyone">Help</a>.</li>
 <li><strong>You see people but can't message them?</strong> See <a href="/test/talk/">Why can't I talk?</a>, or tap <strong>Help → Why can't I talk?</strong> in the app.</li>
-<li><strong>Want to know every setting, and why?</strong> See <a href="settings.html">EF27 Settings</a>.</li>
+<li><strong>Want to know every setting, and why?</strong> See <a href="by-hand.html">Do It Yourself</a>.</li>
 </ul>
 <p>The app is free and open source (GPL-3.0): <a href="https://github.com/efmesh/app" target="_blank">efmesh/app</a> (the shared spec, map and tests), <a href="https://github.com/efmesh/app-ios" target="_blank">efmesh/app-ios</a> and <a href="https://github.com/efmesh/app-android" target="_blank">efmesh/app-android</a>. Store links are coming soon.</p>
 <hr />
@@ -1330,7 +1297,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2026 EF Meshtastic Community &middot; <a href="/test/docs/2027/mqtt.html">Privacy</a> &middot; Not affiliated with or endorsed by Electric Forest, Insomniac, or Madison House Presents.
+      &copy; EF Meshtastic Community &middot; <a href="/test/docs/2027/privacy.html">Privacy</a> &middot; Not affiliated with or endorsed by Electric Forest, Insomniac, or Madison House Presents.
     </div>
   
   

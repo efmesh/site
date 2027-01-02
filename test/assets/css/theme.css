@@ -1,0 +1,282 @@
+/* EF Mesh look: colours, type and components on top of Material for MkDocs.
+   One palette for the whole product: the same values as the setup page (/setup/) and the
+   "Why can't I talk?" page (/talk/). Change a colour here and in those two, nowhere else.
+   Contrast (WCAG AA): every text colour below is at least 4.5:1 on its background, in both schemes.
+   extra.css holds the page-specific parts (home hero, animations, hardware pick). */
+
+/* ---- Palette -------------------------------------------------------------------------------- */
+:root,
+[data-md-color-scheme="default"] {
+  --ef-ink: #1d1b26;      /* body text, 16:1 on --ef-bg */
+  --ef-muted: #5b5770;    /* secondary text, 7:1 */
+  --ef-bg: #fbfaff;       /* page */
+  --ef-card: #ffffff;     /* cards, boxes */
+  --ef-tint: #f1ecfc;     /* soft purple fill */
+  --ef-line: #d9d4ea;     /* borders */
+  --ef-brand: #5b2bb5;    /* links, buttons, header: 7.6:1 on --ef-bg */
+  --ef-brand-ink: #ffffff;
+  --ef-brand-strong: #45208c;
+  --ef-head: #5b2bb5;     /* header bar */
+  --ef-head-ink: #ffffff;
+  --ef-ok: #1d7a46;
+  --ef-warn-bar: #c27400;
+  --ef-radius: 14px;
+
+  --md-primary-fg-color: var(--ef-brand);
+  --md-primary-fg-color--light: #7a52c7;
+  --md-primary-fg-color--dark: var(--ef-brand-strong);
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: var(--ef-brand-strong);
+  --md-accent-fg-color--transparent: rgba(91, 43, 181, 0.1);
+  --md-default-bg-color: var(--ef-bg);
+  --md-default-fg-color: var(--ef-ink);
+  --md-default-fg-color--light: var(--ef-muted);
+  --md-default-fg-color--lighter: rgba(29, 27, 38, 0.32);
+  --md-default-fg-color--lightest: var(--ef-line);
+  --md-typeset-color: var(--ef-ink);
+  --md-typeset-a-color: var(--ef-brand);
+  --md-code-bg-color: var(--ef-tint);
+  --md-code-fg-color: #2d2147;
+  --md-footer-bg-color: #211a33;
+  --md-footer-bg-color--dark: #19142a;
+}
+
+[data-md-color-scheme="slate"] {
+  --ef-ink: #eeeaf8;      /* 15:1 on --ef-bg */
+  --ef-muted: #b4adc9;    /* 8:1 */
+  --ef-bg: #16141d;
+  --ef-card: #211e2b;
+  --ef-tint: #2a2440;
+  --ef-line: #3b364b;
+  --ef-brand: #b493ff;    /* 7.5:1 on --ef-bg */
+  --ef-brand-ink: #16141d;
+  --ef-brand-strong: #cbb4ff;
+  --ef-head: #211e2b;
+  --ef-head-ink: #eeeaf8;
+  --ef-ok: #6fd49b;
+  --ef-warn-bar: #f0b75a;
+
+  --md-hue: 258;
+  --md-primary-fg-color: var(--ef-brand);
+  --md-primary-fg-color--light: var(--ef-brand-strong);
+  --md-primary-fg-color--dark: #9a74f0;
+  --md-primary-bg-color: var(--ef-brand-ink);
+  --md-accent-fg-color: var(--ef-brand-strong);
+  --md-accent-fg-color--transparent: rgba(180, 147, 255, 0.12);
+  --md-default-bg-color: var(--ef-bg);
+  --md-default-fg-color: var(--ef-ink);
+  --md-default-fg-color--light: var(--ef-muted);
+  --md-default-fg-color--lighter: rgba(238, 234, 248, 0.32);
+  --md-default-fg-color--lightest: var(--ef-line);
+  --md-typeset-color: var(--ef-ink);
+  --md-typeset-a-color: var(--ef-brand);
+  --md-code-bg-color: var(--ef-tint);
+  --md-code-fg-color: #e4dcff;
+  --md-footer-bg-color: #100e16;
+  --md-footer-bg-color--dark: #0b0a10;
+}
+
+/* ---- Header, tabs, draft bar ----------------------------------------------------------------- */
+.md-header,
+.md-tabs {
+  background-color: var(--ef-head);
+  color: var(--ef-head-ink);
+}
+.md-header--shadow { box-shadow: 0 1px 0 var(--ef-line); }
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg { height: 1.6rem; width: auto; }
+.md-header__topic:first-child { font-weight: 700; letter-spacing: 0.01em; }
+.md-tabs__link { font-size: 0.75rem; font-weight: 600; opacity: 0.85; }
+.md-tabs__item--active .md-tabs__link,
+.md-tabs__link:hover { opacity: 1; }
+.md-tabs__item--active .md-tabs__link { text-decoration: underline; text-underline-offset: 0.45em; text-decoration-thickness: 2px; }
+
+.md-banner {
+  background: var(--ef-tint);
+  color: var(--ef-ink);
+  font-size: 0.7rem;
+}
+.md-banner a { color: var(--ef-brand); text-decoration: underline; }
+.md-banner__inner { margin: 0.5rem auto; }
+
+/* ---- Type ------------------------------------------------------------------------------------- */
+.md-typeset {
+  font-size: 0.85rem;     /* 17 px: easier on a phone in the sun */
+  line-height: 1.65;
+}
+.md-typeset h1 {
+  color: var(--ef-ink);
+  font-weight: 800;
+  font-size: 1.9em;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.8em;
+}
+.md-typeset h2 {
+  font-weight: 750;
+  font-size: 1.35em;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 2em 0 0.6em;
+}
+.md-typeset h3 { font-weight: 700; font-size: 1.1em; margin: 1.6em 0 0.5em; }
+.md-typeset a { text-underline-offset: 0.15em; }
+.md-typeset p a, .md-typeset li a, .md-typeset td a { text-decoration: underline; text-decoration-thickness: 1px; }
+.md-typeset hr { border-bottom-color: var(--ef-line); margin: 2em 0; }
+.md-typeset code { border-radius: 6px; padding: 0.05em 0.35em; }
+.md-typeset small { color: var(--ef-muted); }
+
+/* Keyboard focus: always visible. */
+.md-typeset a:focus-visible,
+.md-typeset summary:focus-visible,
+.md-button:focus-visible,
+.md-tabs__link:focus-visible {
+  outline: 3px solid var(--ef-brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---- Buttons (same shape as the setup page's) ------------------------------------------------- */
+.md-typeset .md-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2.75em;      /* 44 px touch target */
+  padding: 0.55em 1.2em;
+  border: 2px solid var(--ef-brand);
+  border-radius: 12px;
+  color: var(--ef-brand);
+  background: transparent;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+  margin: 0.2em 0.3em 0.2em 0;
+}
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus-visible {
+  background: var(--ef-tint);
+  color: var(--ef-brand);
+  border-color: var(--ef-brand);
+}
+.md-typeset .md-button--primary {
+  background: var(--ef-brand);
+  color: var(--ef-brand-ink);
+}
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus-visible {
+  background: var(--ef-brand-strong);
+  border-color: var(--ef-brand-strong);
+  color: var(--ef-brand-ink);
+}
+
+/* ---- Boxes: admonitions, folded "Something's not working?" ------------------------------------ */
+.md-typeset .admonition,
+.md-typeset details {
+  border: 1px solid var(--ef-line);
+  border-left-width: 4px;
+  border-radius: var(--ef-radius);
+  background: var(--ef-card);
+  box-shadow: none;
+  font-size: 0.9em;
+}
+.md-typeset .admonition-title,
+.md-typeset summary { font-weight: 700; }
+.md-typeset details.question {
+  border-left-width: 1px;
+  border-color: var(--ef-line);
+  background: var(--ef-card);
+}
+.md-typeset details.question > summary { background: transparent; }
+.md-typeset details.question > summary::before { background-color: var(--ef-brand); }
+
+/* ---- Cards (Material "grid cards") ------------------------------------------------------------ */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  border: 1px solid var(--ef-line);
+  border-radius: var(--ef-radius);
+  background: var(--ef-card);
+  padding: 1rem 1.1rem;
+  transition: border-color 0.15s;
+}
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid > .card:hover {
+  border-color: var(--ef-brand);
+  box-shadow: none;
+}
+
+/* ---- Tables ----------------------------------------------------------------------------------- */
+.md-typeset table:not([class]) {
+  font-size: 0.82rem;
+  border: 1px solid var(--ef-line);
+  border-radius: var(--ef-radius);
+  background: var(--ef-card);
+  box-shadow: none;
+}
+.md-typeset table:not([class]) th { background: var(--ef-tint); }
+
+/* ---- Get Started: each step reads as a block -------------------------------------------------- */
+.md-typeset .ef-steps > h2 {
+  border-top: 1px solid var(--ef-line);
+  padding-top: 1.4rem;
+  margin-top: 1.8rem;
+}
+.md-typeset .ef-steps > h2:first-child { border-top: 0; padding-top: 0; margin-top: 0.5rem; }
+
+/* ---- Footer ----------------------------------------------------------------------------------- */
+.md-footer-meta { font-size: 0.7rem; }
+.md-copyright a { text-decoration: underline; }
+
+/* ---- Home: cards, door, disclaimer ------------------------------------------------------------ */
+.md-typeset .ef-step-cards > ul { grid-template-columns: 1fr; }
+@media screen and (min-width: 30em) { .md-typeset .ef-step-cards > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media screen and (min-width: 60em) { .md-typeset .ef-step-cards > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.md-typeset .ef-step-cards > ul > li > p:first-child { font-size: 1.05em; margin-top: 0; }
+.md-typeset .ef-help-cards > ul { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.md-typeset .ef-help-cards > ul > li { font-size: 0.92em; }
+
+.ef-door {
+  margin: 2rem 0 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--ef-radius);
+  background: var(--ef-tint);
+}
+.ef-door p { margin: 0; }
+
+.ef-disclaimer {
+  margin: 1.5rem 0;
+  font-size: 0.82em;
+  color: var(--ef-muted);
+}
+
+/* Home step cards: the whole card is the link (the title's link covers it). */
+.md-typeset .ef-step-cards > ul > li { position: relative; }
+.md-typeset .ef-step-cards > ul > li > p:first-child a { text-decoration: none; color: var(--ef-ink); }
+.md-typeset .ef-step-cards > ul > li > p:first-child a::after { content: ""; position: absolute; inset: 0; border-radius: var(--ef-radius); }
+.md-typeset .ef-step-cards > ul > li > p:first-child a:focus-visible { outline: none; }
+.md-typeset .ef-step-cards > ul > li:focus-within { outline: 3px solid var(--ef-brand); outline-offset: 2px; }
+.md-typeset .ef-step-cards > ul > li > p:last-child { margin-bottom: 0; color: var(--ef-muted); }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .ef-step-cards > ul > li { padding: 0.8rem 1rem; }
+}
+
+/* Home hero headline */
+.md-typeset .ef-hero__intro h1 { font-size: 2.1em; margin-bottom: 0.6em; }
+@media screen and (min-width: 76.25em) {
+  .md-typeset .ef-hero__intro h1 { font-size: 2.6em; }
+  .md-typeset .ef-hero__cta .ef-cta-buttons { justify-content: flex-start; }
+  .md-typeset .ef-hero__cta .discord-helper { text-align: left; }
+}
+
+/* "Coming soon" badge: for things not public yet (remove the badges at go-live). */
+.ef-soon {
+  display: inline-block;
+  padding: 0.05em 0.55em;
+  border-radius: 999px;
+  background: var(--ef-tint);
+  color: var(--ef-brand);
+  border: 1px solid var(--ef-brand);
+  font-size: 0.78em;
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: 0.08em;
+}

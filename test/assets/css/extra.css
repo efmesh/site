@@ -1,41 +1,5 @@
 /* EF Meshtastic Community — forest-festival accents */
 
-/* Hero CTA buttons sit nicer with the dark-purple palette */
-.md-button--primary {
-  background-color: var(--md-primary-fg-color) !important;
-  border-color: var(--md-primary-fg-color) !important;
-}
-
-/* Disclaimer banner on Home */
-.ef-disclaimer {
-  border-left: 4px solid #ff9100;
-  background: rgba(255, 145, 0, 0.08);
-  padding: 0.9rem 1.1rem;
-  border-radius: 4px;
-  margin: 1.4rem 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-}
-
-[data-md-color-scheme="slate"] .ef-disclaimer {
-  background: rgba(255, 145, 0, 0.12);
-}
-
-/* Hardware/comparison tables — readable on mobile */
-.md-typeset table:not([class]) {
-  font-size: 0.78rem;
-}
-
-/* Step headers feel more substantial */
-.md-typeset h2 {
-  margin-top: 2.2rem;
-}
-
-/* Discord button stays vibrant in both modes */
-.md-button[href*="discord"] {
-  font-weight: 600;
-}
-
 /* QR code blocks stand out */
 .ef-qr-block {
   text-align: center;
@@ -938,57 +902,6 @@
   }
 }
 
-/* Social-proof stats row */
-.stats-row {
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  margin: 1.4rem auto 1.8rem auto;
-  max-width: 720px;
-}
-/* Desktop: stats live in the left hero column — left-align + drop the auto
-   centering so they sit under the intro copy, and tighten the gap between
-   them and the CTA below for an even vertical rhythm. */
-@media screen and (min-width: 76.25em) {
-  .ef-hero__cta .stats-row {
-    /* Centered to match the centered CTA buttons below, so the left-column
-       cta block reads as one coherent centered section (not lopsided). */
-    justify-content: center;
-    margin: 0 0 0.4rem 0;
-    max-width: none;
-  }
-  .ef-hero__cta .stats-row .stat {
-    flex: 0 0 auto;
-    min-width: 0;
-  }
-}
-.stats-row .stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 110px;
-  flex: 1 1 110px;
-}
-.stats-row .stat-num {
-  font-size: 2.1rem;
-  font-weight: 700;
-  color: var(--md-primary-fg-color);
-  line-height: 1.1;
-}
-[data-md-color-scheme="slate"] .stats-row .stat-num {
-  color: var(--md-accent-fg-color);
-}
-.stats-row .stat-label {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--md-default-fg-color--light);
-  margin-top: 0.2rem;
-  text-align: center;
-}
-
 /* Advanced page — embedded reference images (photos, diagrams) */
 .ef-advanced-img {
   display: block;
@@ -1116,4 +1029,14 @@
   }
   .md-typeset .ef-product-cards li > p,
   .md-typeset .ef-product-cards li > hr { margin-left: 0.6rem; margin-right: 0.6rem; }
+}
+
+/* Home: "How it works", the mesh drawing beside its text on wide screens */
+.ef-how { display: grid; gap: 0.5rem; align-items: center; }
+.ef-how .mesh-animation { margin: 0; }
+@media screen and (min-width: 60em) {
+  .ef-how { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem; }
+}
+@media screen and (max-width: 44.9375em) {
+  .ef-phone-anim { max-width: 220px; }
 }
