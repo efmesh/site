@@ -23,9 +23,10 @@ Pick the way that fits you:
 
 | You have... | What happens |
 |:--|:--|
-| **A phone** | **Easiest: the free EF Mesh app.** Turn your node on, open the app, and it sets everything up for Forest: your squad, the festival map and chat. See [Get the EF Mesh App](app.md). |
+| **A phone** | **Easiest: the free EF Mesh app.** Turn your node on, open the app, and it sets everything up for Forest: your squad, the festival map and chat. See [Get the EF Mesh App](app.md). It's the same mesh as the official Meshtastic app, just simpler: you can use either. |
 | **A computer and a USB cable** | The [setup page](/setup/) sets everything up for you in one click. Needs Chrome or Edge on a computer. |
 | **The Meshtastic app already** | Keep it. Scan the EF settings QR and tick a short checklist: [steps below](#prefer-the-official-meshtastic-app). |
+| **Time and patience** | Type every setting in yourself, in the official app or on the command line: [Do It Yourself](by-hand.md) has every step and value, and why. |
 | **No node yet** | See [Hardware](../recommended-hardware.md) for the ones that work well at Forest. Come back when it arrives. |
 
 !!! danger "Used EF Mesh in 2026? Change these 3 settings"
@@ -51,7 +52,7 @@ Then send a test message to your squad. That's it.
 
 ## Prefer the official Meshtastic app?
 
-That works too. The [setup page](/setup/) (the "I already use the Meshtastic app" door) shows pictures for each step.
+That works too: it's the same mesh. The [setup page](/setup/) (the "I already use the Meshtastic app" door) shows pictures for each step. Every way in, with every value, is on [Do It Yourself](by-hand.md).
 
 1. **Get the Meshtastic app.** It's free on the App Store and Google Play.
 2. **Pair your phone with your node.** Turn on Bluetooth, open the app's Bluetooth tab, and tap your node. The PIN shows on the node's screen. No screen? Try `123456`.
@@ -71,7 +72,7 @@ Print the **[EF Mesh in 5 steps](/setup/card.html)** card. It fits on one page a
 
 - **Nobody shows up in your node list?** See [Can't See Anyone?](cant-see-anyone.md).
 - **You see people but can't message them?** See [Why can't I talk?](/talk/).
-- **Like doing things by hand?** Every setting, and why, is on [EF27 Settings](settings.md).
+- **Like doing things by hand?** Every step and setting, and why, is on [Do It Yourself](by-hand.md).
 
 ---
 

@@ -48,6 +48,7 @@ nav:
   # 2027 first (drafts until go-live: each page keeps its draft banner). The 2026 guide is archived below.
   - Start Here: docs/2027/start-here.md
   - Get the App: docs/2027/app.md
+  - Do It Yourself: docs/2027/by-hand.md
   - Your Squad: docs/2027/squad.md
   - EF27 Settings: docs/2027/settings.md
   - Can't See Anyone?: docs/2027/cant-see-anyone.md

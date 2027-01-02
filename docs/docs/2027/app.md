@@ -12,6 +12,8 @@ title: Get the EF Mesh App
 !!! tip "Set up at home, before you go"
     Install the app and set up your node where you have Wi-Fi or signal: it takes about 5 minutes. There's almost no signal at the festival. After that, the app works with no signal at all: the map, your squad and chat all go over your node's radio.
 
+**The same mesh, just simpler.** You don't need this app: the official Meshtastic® app works at Forest too, and you talk to the same people either way ([Do It Yourself](by-hand.md) has every step). The EF Mesh app just does the setup for you.
+
 **One app for your node at Forest.** Turn your node on, open the app, and in about two minutes you're talking to your squad and seeing them on the festival map. No Meshtastic know-how needed. The app calls your node "your radio" and your channels "chats", so you never have to learn the radio words.
 
 | | Store | Source code |

@@ -40,6 +40,8 @@ rm -rf "$OUT" "$BUILD/mkdocs"
 mkdir -p "$OUT" "$BUILD"
 
 say "1/5 MkDocs (strict)"
+# The by-hand settings list and ef27.yaml must match efmesh-setup src/profile.js (one source, no drift).
+SETUP_REPO="$SETUP_REPO" node "$SITE/scripts/gen-by-hand.mjs" --check
 wait_load
 (cd "$SITE" && nice -n 10 "$MKDOCS" build --strict --site-dir "$BUILD/mkdocs")
 cp -R "$BUILD/mkdocs/." "$OUT/"

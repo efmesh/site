@@ -35,6 +35,7 @@ config:
     region: US
     hopLimit: 3
     txEnabled: true
+    channelNum: 0                # frequency slot 0 (the preset's default)
     configOkToMqtt: true         # "OK to MQTT". Set false to opt out of sharing.
   position:
     positionBroadcastSecs: 3600              # 1 hour
@@ -67,7 +68,9 @@ module_config:
     encryptionEnabled: true
     jsonEnabled: false
     tlsEnabled: true
-    proxyToClientEnabled: true     # phone acts as gateway (pending owner decision)
+    proxyToClientEnabled: true     # "MQTT via phone": on, unless this node joins Wi-Fi (then false)
     mapReportingEnabled: false
   externalNotification:
     enabled: false
+  storeForward:
+    enabled: false                 # floods a festival mesh
