@@ -1,79 +1,81 @@
 ---
 hide:
   - navigation
-title: Start Here
+title: Get Started
+description: From no radio to texting your squad at Electric Forest, in four steps. No experience needed.
 ---
 
-# Start Here: EF Mesh in 5 Minutes
+# Get Started
 
-!!! warning "Draft, not live yet"
-    This is a draft for EF Mesh 2027. Until it goes live, follow [How to Connect](../how-to-connect.md).
+Four steps, no experience needed. Do them **at home, before you go**: you need Wi-Fi or signal for the setup, and there's almost none at the festival. After that, everything works with no signal at all.
 
-!!! tip "Set up at home, before you go"
-    It takes about 5 minutes and needs Wi-Fi or phone signal, to get the app and (if you use it) the setup page. There's almost no signal at the festival. Once your radio is set up, everything works with no signal at all.
+<div class="ef-steps" markdown>
 
-**New to all this? You're in the right place.** This page gets your node ready for Electric Forest. No experience needed.
+## 1. Get a radio { #get-a-radio }
 
-A **node** is a small radio. It lets you text your friends and see where they are, with no cell service. **Meshtastic®** is the free software it runs.
+Meshtastic runs on a small radio (about $30 to $50) that clips to your bag. Your phone talks to it over Bluetooth; it talks to every other radio nearby.
 
-[:material-cellphone: Get the EF Mesh app](app.md){ .md-button .md-button--primary }
-[:material-rocket-launch: Open the setup page](/setup/){ .md-button }
+The radios we point to come with Meshtastic already on them, so there's nothing to install.
 
-Pick the way that fits you:
+[:material-radio-handheld: Pick a radio](../recommended-hardware.md){ .md-button .md-button--primary }
 
-| You have... | What happens |
-|:--|:--|
-| **A phone** | **Easiest: the free EF Mesh app.** Turn your node on, open the app, and it sets everything up for Forest: your squad, the festival map and chat. See [Get the EF Mesh App](app.md). It's the same mesh as the official Meshtastic app, just simpler: you can use either. |
-| **A computer and a USB cable** | The [setup page](/setup/) sets everything up for you in one click. Needs Chrome or Edge on a computer. |
-| **The Meshtastic app already** | Keep it. Scan the EF settings QR and tick a short checklist: [steps below](#prefer-the-official-meshtastic-app). |
-| **Time and patience** | Type every setting in yourself, in the official app or on the command line: [Do It Yourself](by-hand.md) has every step and value, and why. |
-| **No node yet** | See [Hardware](../recommended-hardware.md) for the ones that work well at Forest. Come back when it arrives. |
+??? question "Something's not working?"
+    - **Sold out or slow to ship?** Order early: shipping can take 2 to 4 weeks. [Radios](../recommended-hardware.md) lists other good picks.
+    - **Already have one?** Any radio on the [list](../recommended-hardware.md#every-radio-we-support) works. Go to step 2.
 
-!!! danger "Used EF Mesh in 2026? Change these 3 settings"
-    The 2026 guide said **Precise Location: Enabled** for `forest-chat` and `Weather`, which shares your exact spot with anyone. For 2027: `forest-chat` position about 90 m (or off), `Weather` position off, and delete `chgme-squad` (or turn its position off). The EF Mesh app and the setup page both check this and fix it. More on [EF27 Settings](settings.md#firmware).
+## 2. Get an app and connect { #get-an-app }
 
----
+Charge the radio, turn it on, and keep it next to your phone. Then pick an app: both talk to the same mesh, so you and your friends can use different ones.
 
-## What the setup page does
+- **The EF Mesh app** :material-clock-outline:{ title="Coming soon" } *Coming soon to the App Store and Google Play.* It does steps 2 to 4 for you, and adds the festival map. [About the app](app.md)
+- **The official Meshtastic® app** works today, free on the App Store and Google Play. Open it, go to the Bluetooth tab and tap your radio.
 
-1. **Reads your node.** It shows the model, the firmware, and the radio settings, in plain words.
-2. **Updates the firmware if needed.** *Firmware* is the software inside your node. If yours is old, a button takes you to the [EF Mesh Flasher](/flash/) with your node already picked. Come back when it's done. The page remembers where you were.
-3. **Sets up your squad.** Your *squad* is a private channel for your crew. Start a new one (the page makes a strong key just for you) or join a friend's by scanning their QR code.
-4. **Names your radio.** Type the name your squad sees next to your messages and on the map (up to 24 letters), and a short name for radio screens (up to 4 letters; the page makes one from your name). Anyone at Forest with a radio can see it. Happy with the name it has? Press **Keep my radio's name**.
-5. **Applies the EF settings in one click.** Your node saves them (and your new name) and restarts once. The **Share with EF Mesh** switch (on unless you turn it off) lets nodes pass public-channel mesh-health data to us: no messages, no exact location. A node without Wi-Fi sends it through your phone: a few MB of phone data a day, and only while the Meshtastic app is connected.
-6. **Checks everything.** You get a green tick for each thing that's right, and a **Fix it** button for anything that isn't.
+If it asks for a PIN, it's the 6 digits on the radio's screen. **No screen?** Use `123456`.
 
-Then send a test message to your squad. That's it.
+??? question "Something's not working?"
+    - **The radio won't turn on.** Charge it for an hour, then hold its button for a few seconds.
+    - **It doesn't show up in the app.** Turn Bluetooth on and allow the app to use it (Android also asks for location). Only one app can connect at a time: close the other Meshtastic app first.
+    - **Pairing fails.** In your phone's Bluetooth settings, forget the radio, then try again from the app.
+    - More fixes: [Help](help.md#cant-connect-to-my-radio).
 
-!!! tip "Your squad stays private"
-    The squad key is made in your browser (or the app) and goes straight to your node. It's never sent to us, and the page never saves it. Share your squad's QR in person or by private message only.
+## 3. Set it up for Forest { #set-up }
 
----
+This puts the Forest settings on your radio and makes your **squad**: your crew's private channel, where they see your messages and where you are.
 
-## Prefer the official Meshtastic app?
+- **With the EF Mesh app:** tap **Set up for Electric Forest**, then **Make my squad** (or scan a friend's squad code).
+- **With the Meshtastic app, on your phone:** open the [setup page](/setup/) and pick **I already use the Meshtastic app**. It makes your squad (or reads a friend's) and gives you one link with everything. Tap it, and choose **Replace** in the Meshtastic app.
+- **With a computer and a USB cable:** open the [setup page](/setup/) in Chrome or Edge and pick **I have a computer and a USB cable**. It does everything in one click.
 
-That works too: it's the same mesh. The [setup page](/setup/) (the "I already use the Meshtastic app" door) shows pictures for each step. Every way in, with every value, is on [Do It Yourself](by-hand.md).
+Already have a friend's squad? Scan their invite code and choose **Replace**. More on [Your Squad](squad.md).
 
-1. **Get the Meshtastic app.** It's free on the App Store and Google Play.
-2. **Pair your phone with your node.** Turn on Bluetooth, open the app's Bluetooth tab, and tap your node. The PIN shows on the node's screen. No screen? Try `123456`.
-3. **Scan the EF settings QR** on the [setup page](/setup/). Choose **Replace** when the app asks. Replace removes any other channels on your node.
-4. **Make or join your squad** on the setup page. It gives you one link with the EF settings and your squad in the right order.
-5. **Tick the checklist.** The setup page splits it in three: **Must check** (radio preset and region, role, channel order, position: 4 items), **Recommended** (battery and screen), and **Optional: become a gateway** (MQTT). The gateway step makes your node pass public-channel data (never your squad) to EF Mesh, with a Copy button for each field. Opted out of sharing? Skip it. A node without Wi-Fi sends that data through your phone: a few MB a day, and only while the Meshtastic app is connected.
+!!! note "Used EF Mesh in 2026?"
+    The 2026 guide shared your exact spot on public channels. The app and the setup page spot this and fix it. Doing it by hand: `forest-chat` position about 90 m or off, `Weather` position off, and delete `chgme-squad`.
 
----
+??? question "Something's not working?"
+    - **The link doesn't open the Meshtastic app.** Open the setup page on another screen (a computer, a friend's phone) and scan its QR code with your phone's camera instead.
+    - **The setup page can't find my radio (USB).** Most often it's the cable: many only charge. Try the cable that came with the radio, or another one. Use Chrome or Edge, and make sure the radio is on.
+    - **It says the firmware is too old.** The radio needs updating first. *Updating from this site is coming soon*; meanwhile use the official [Meshtastic Web Flasher](https://flasher.meshtastic.org){ target=_blank }, then come back. Updating erases the radio, so do it before you join a squad.
+    - More fixes: [Help](help.md#setting-it-up).
 
-## Setting up a camp?
+## 4. Test it { #test }
 
-Print the **[EF Mesh in 5 steps](/setup/card.html)** card. It fits on one page and has the two QR codes people need. Tape it up at your camp or hand it out. It never holds anyone's squad.
+Send a message to your squad, or to `forest-chat`. Within a few minutes, other radios nearby should show up in your app's node list.
 
----
+If that works, you're set for Forest. If not, **Why can't I talk?** asks nine quick questions, most likely first, and shows the fix for each.
 
-## Stuck?
+[:material-check-circle: Why can't I talk?](/talk/){ .md-button .md-button--primary }
 
-- **Nobody shows up in your node list?** See [Can't See Anyone?](cant-see-anyone.md).
-- **You see people but can't message them?** See [Why can't I talk?](/talk/).
-- **Like doing things by hand?** Every step and setting, and why, is on [Do It Yourself](by-hand.md).
+??? question "Something's not working?"
+    - **Nobody nearby to test with?** At home, a friend's radio is the best test. The setup page's last step also checks every setting and shows a green tick for each one that's right.
+    - **Nobody shows up at all.** Four settings cause almost every case: see [Can't see anyone?](help.md#cant-see-anyone).
+    - **You see people but can't message them.** Go through [Why can't I talk?](/talk/).
 
----
+</div>
 
-<small>Meshtastic® is a registered trademark of Meshtastic LLC. EF Mesh is a community project and is not affiliated with or endorsed by the Meshtastic project.</small>
+## Still stuck?
+
+Ask in the EF Discord's Meshtastic thread: people there are happy to help. [Help](help.md) has every fix in one place.
+
+[:fontawesome-brands-discord: Ask on Discord](https://discord.com/channels/260909643574935553/1514411058066882671){ .md-button target=_blank }
+
+Want every setting, the command line, or to skip the apps? See [Go deeper](by-hand.md).
