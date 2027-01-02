@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Is my radio working? · EF Mesh</title>
+<link rel="stylesheet" href="assets/ef.css">
+<link rel="stylesheet" href="assets/check.css">
+</head>
+<body>
+<div id="ef-preview-banner" role="note" style="position:sticky;top:0;z-index:99999;margin:0;padding:8px 12px;background:#ffd54f;color:#000;font:600 14px/1.35 system-ui,sans-serif;text-align:center">Preview of the 2027 EF Mesh site. Not final: things may change or not work yet. Flashing firmware is not available in this preview. <a href="/" style="color:#000">Current site</a></div>
+<header class="topbar"><span id="logo"></span><span class="site">EF Mesh</span><span class="page">· Is my radio working?</span></header>
+<main>
+  <p class="demo-note" role="note"><strong>Demo.</strong> This page uses made-up radios and checks nothing real yet. Try the names listed at the bottom.</p>
+  <h1>Is my radio working?</h1>
+  <p class="muted">Type your radio's name exactly as you set it. We'll tell you if other radios have heard it today.</p>
+
+  <form id="form" class="card" autocomplete="off" novalidate>
+    <label for="long1">Your radio's name <span class="hint">(the long name)</span></label>
+    <input id="long1" name="long1" type="text" inputmode="text" autocapitalize="off" spellcheck="false" maxlength="40" required>
+    <label for="short1">Its short name <span class="hint">(up to 4 letters or an emoji, shown on the radio's screen and in the app)</span></label>
+    <input id="short1" name="short1" type="text" autocapitalize="off" spellcheck="false" maxlength="8" required>
+
+    <details id="two">
+      <summary>Check two radios: are they reaching each other?</summary>
+      <label for="long2">Second radio's name</label>
+      <input id="long2" name="long2" type="text" autocapitalize="off" spellcheck="false" maxlength="40">
+      <label for="short2">Its short name</label>
+      <input id="short2" name="short2" type="text" autocapitalize="off" spellcheck="false" maxlength="8">
+    </details>
+
+    <div class="btn-row"><button class="btn primary" type="submit">Check</button></div>
+    <p id="formerr" class="err" role="alert" hidden></p>
+  </form>
+
+  <section id="answer" aria-live="polite"></section>
+
+  <section class="card alone">
+    <h2>On your own, or no phone signal?</h2>
+    <p>Plug your radio into a computer with a USB cable and we'll read its settings to check it's set up right. Nothing is changed and nothing leaves your computer.</p>
+    <p class="muted"><strong>Coming soon.</strong> It will use the same checks the <a href="../setup/">setup page</a> runs at its last step.</p>
+  </section>
+
+  <p class="stuck">Still stuck? <a href="../talk/">Why can't I talk?</a> walks through the usual fixes, or ask in the <a href="https://discord.com/channels/260909643574935553/1514411058066882671" rel="noopener">EF Discord Meshtastic thread</a>.</p>
+
+  <details class="demo-names">
+    <summary>Demo radios to try</summary>
+    <ul id="demo-list"></ul>
+  </details>
+</main>
+<footer>Meshtastic® is a registered trademark of Meshtastic LLC. EF Mesh is a community project and is not affiliated with or endorsed by the Meshtastic project.</footer>
+<script type="module" src="assets/check.js"></script>
+</body>
+</html>

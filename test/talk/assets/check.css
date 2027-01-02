@@ -1,0 +1,24 @@
+/* "Is my radio working?" page. Uses the colours from ef.css. */
+.demo-note { background: #ffe066; color: #1a1a1a; border-radius: 8px; padding: 0.5rem 0.75rem; margin: 0.6rem 0; font-size: 0.93rem; }
+form.card { display: grid; gap: 0.35rem; }
+form label { font-weight: 600; margin-top: 0.5rem; }
+form .hint { font-weight: 400; color: var(--ink-2); font-size: 0.88rem; }
+form input { font: inherit; font-size: 1.1rem; padding: 0.6rem 0.7rem; border-radius: 8px; border: 1px solid var(--axis); background: var(--page); color: var(--ink); width: 100%; box-sizing: border-box; }
+form input:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
+form details { margin-top: 0.6rem; }
+form summary { cursor: pointer; color: var(--link); font-weight: 600; padding: 0.3rem 0; }
+.err { color: #b00020; font-weight: 600; margin: 0.4rem 0 0; }
+@media (prefers-color-scheme: dark) { .err { color: #ff8a80; } }
+.result { border-left: 6px solid var(--axis); margin-top: 1rem; }
+.result.ok { border-left-color: var(--accent); }
+.result.warn { border-left-color: var(--warn-bar); }
+.result h2 { margin: 0.1rem 0 0.4rem; font-size: 1.25rem; }
+.result ol { padding-left: 1.2rem; }
+.result li { margin: 0.3rem 0; }
+.cant { font-size: 0.93rem; color: var(--ink-2); border-top: 1px solid var(--hair); padding-top: 0.5rem; }
+.pairnote { margin-top: 1rem; }
+.alone { margin-top: 1.5rem; }
+.alone h2 { margin-top: 0; }
+.stuck { margin: 1.2rem 0; }
+.demo-names { margin: 1rem 0 2rem; }
+.demo-names summary { cursor: pointer; font-weight: 600; color: var(--link); }
