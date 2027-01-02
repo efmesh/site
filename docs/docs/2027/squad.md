@@ -22,16 +22,16 @@ There's one question: **new squad or existing squad?**
 
 1. **Pick a squad name.** Keep it to 11 letters or fewer, with no emoji. Capitals matter: `TacoTuesday` and `tacotuesday` are two different squads.
 2. **Get a fresh key.** The setup page makes a new 256-bit key (the strongest Meshtastic® offers) right in your browser. **It's never sent to us, logged, or stored by us.**
-3. **Save it to your node.** The setup page puts your squad where the sample squad `chgme-squad` was (it replaces it), or in the first free slot if there isn't one, with exact position on and MQTT uplink off. It then checks the order and offers to move your squad up if another channel with position on comes first.
+3. **Save it to your radio.** The setup page puts your squad where the sample squad `chgme-squad` was (it replaces it), or in the first free slot if there isn't one, with exact position on and MQTT uplink off. It then checks the order and offers to move your squad up if another channel with position on comes first.
 4. **Invite your crew.** You'll get an invite screen with two QR codes and a copy button:
-    - **Full EF setup + squad (recommended for new nodes and iPhones).** Friends scan it and choose **Replace**. In one step it sets everything for EF, with your squad first, so their exact location goes to the squad. **Replace removes any other channels on their node**, so it's best for a node used only at EF.
-    - **Squad only.** For friends whose node has other channels they need to keep. They scan it, choose **Add**, then check the order (step 5 under [Existing squad](#existing-squad)).
+    - **Full EF setup + squad (recommended for new radios and iPhones).** Friends scan it and choose **Replace**. In one step it sets everything for EF, with your squad first, so their exact location goes to the squad. **Replace removes any other channels on their radio**, so it's best for a radio used only at EF.
+    - **Squad only.** For friends whose radio has other channels they need to keep. They scan it, choose **Add**, then check the order (step 5 under [Existing squad](#existing-squad)).
     - a copy button for the name and key, for friends using our setup page.
 
 !!! tip "Doing it by hand instead?"
     In the Meshtastic app, open your squad channel, change the name, and tap the **blue lock** (or key) icon to make a fresh key. Then share it the way described under [Existing squad](#existing-squad).
 
-**Open the setup page:** [efmesh.com/setup](/setup/). With a computer and a USB cable (Chrome or Edge), it puts the squad on your node for you. With just a phone, it gives you one link with the EF settings and your squad in the right order. If your firmware is old, the page sends you to the [EF Mesh Flasher](/flash/) first and picks up where you left off.
+**Open the setup page:** [efmesh.com/setup](/setup/). With a computer and a USB cable (Chrome or Edge), it puts the squad on your radio for you. With just a phone, it gives you one link with the EF settings and your squad in the right order. If your firmware is old, the page sends you to the [EF Mesh Flasher](/flash/) first and picks up where you left off.
 
 ---
 
@@ -40,7 +40,7 @@ There's one question: **new squad or existing squad?**
 Ask a friend who's already in the squad to share it with you.
 
 !!! tip "Easiest: ask for the Full EF setup QR"
-    If your friend made the squad on our setup page, ask them for the **Full EF setup + squad** QR. Scan it and choose **Replace**, and you're done: the right settings, with the squad first. Only skip this if your node has other channels you want to keep. Then use the steps below.
+    If your friend made the squad on our setup page, ask them for the **Full EF setup + squad** QR. Scan it and choose **Replace**, and you're done: the right settings, with the squad first. Only skip this if your radio has other channels you want to keep. Then use the steps below.
 
 **Your friend does this:**
 
@@ -55,10 +55,10 @@ Ask a friend who's already in the squad to share it with you.
 2. Scan your friend's QR with your phone's camera, or with the Meshtastic app.
 3. When the app asks, choose **Add**. **Not Replace.** Replace wipes your other channels.
 4. Check that the squad shows up in your channel list with the exact same name, capital letters included.
-5. **Check the order.** "Add" puts the new squad at the **bottom** of your list. Your node sends your location automatically to only one channel (see [Where your position goes](#where-your-position-goes)), so the squad needs to be the first channel with position on. If `forest-chat` sits above your squad, your squad gets nothing automatic. Fix it with whatever you have:
+5. **Check the order.** "Add" puts the new squad at the **bottom** of your list. Your radio sends your location automatically to only one channel (see [Where your position goes](#where-your-position-goes)), so the squad needs to be the first channel with position on. If `forest-chat` sits above your squad, your squad gets nothing automatic. Fix it with whatever you have:
     - **Just a phone, Meshtastic app:** open **Channels → `forest-chat`** and set its position to **off**. Check `Weather` and the first channel are off too. Now your squad is the first channel with position on. (The cost: strangers no longer see your rough area on `forest-chat`, which is more private anyway.)
     - **The EF Mesh app:** connect once and tap **Set up for Electric Forest**. It runs the same checks as the setup page and fixes this over Bluetooth.
-    - **A computer:** plug your node in and open our [setup page](/setup/). It spots the problem and moves your squad up in one click.
+    - **A computer:** plug your radio in and open our [setup page](/setup/). It spots the problem and moves your squad up in one click.
     - **The EF firmware** doesn't care about the order: your squad always gets your exact location ([Do It Yourself](by-hand.md#the-ef-firmware-optional-recommended)).
 
 !!! note "Using our setup page instead?"
@@ -94,7 +94,7 @@ It takes a couple of minutes, and the old key becomes useless to whoever has it.
 
 ## Where your position goes
 
-Your node sends its automatic position updates to **only one channel**: the **first** one in your list that has position turned on. It skips the rest.
+Your radio sends its automatic position updates to **only one channel**: the **first** one in your list that has position turned on. It skips the rest.
 
 That's why the EF settings keep position **off** on channel 0, the public primary. With channel 0 off, your squad in slot 1 is the first channel with position on, so **your squad gets your exact location** and the public channel doesn't.
 
@@ -109,7 +109,7 @@ That's why the EF settings keep position **off** on channel 0, the public primar
 A few more things to know:
 
 - **No squad yet?** Then `forest-chat` becomes your first position channel. That's why the EF settings keep `forest-chat` to about 90 meters, never exact. Remember that anyone with `forest-chat` can see that rough area.
-- **Position requests are different.** When someone asks for your location on a channel, your node replies at that channel's precision. If position is off on that channel, it doesn't reply.
+- **Position requests are different.** When someone asks for your location on a channel, your radio replies at that channel's precision. If position is off on that channel, it doesn't reply.
 - **Order matters.** If you add channels by hand, or join a squad with "Add", your squad may end up below `forest-chat`. Your location then goes to `forest-chat` (about 90 meters, visible to anyone with that channel) and **not to your squad**. Move the squad up, or use the setup page to fix it.
 - **On the EF firmware** this is handled for you: your most precise channel (your squad) always gets your location, wherever it sits in the list. Every other channel with position on gets a copy every 30 minutes **at that channel's own precision**: `forest-chat` never finer than about 90 m, `chgme-squad` nothing at all, but any other channel set to precise gets your exact location.
 - **On stock firmware, precise means exact.** A public channel (`forest-chat`, `Weather`, channel 0) or `chgme-squad` set to precise gives your exact location to anyone who asks on it. The 2026 guide said **Precise Location: Enabled** for `forest-chat` and `Weather`; for 2027 turn that down. The setup page's checker flags it in red and fixes it.

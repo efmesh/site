@@ -27,7 +27,7 @@ The radios we point to come with Meshtastic already on them, so there's nothing 
 
 Charge the radio, turn it on, and keep it next to your phone. Then pick an app: both talk to the same mesh, so you and your friends can use different ones.
 
-- **The EF Mesh app** :material-clock-outline:{ title="Coming soon" } *Coming soon to the App Store and Google Play.* It does steps 2 to 4 for you, and adds the festival map. [About the app](app.md)
+- **The EF Mesh app** <span class="ef-soon">Coming soon</span> to the App Store and Google Play. It does steps 2 to 4 for you, and adds the festival map. [About the app](app.md)
 - **The official Meshtastic® app** works today, free on the App Store and Google Play. Open it, go to the Bluetooth tab and tap your radio.
 
 If it asks for a PIN, it's the 6 digits on the radio's screen. **No screen?** Use `123456`.
@@ -54,7 +54,7 @@ Already have a friend's squad? Scan their invite code and choose **Replace**. Mo
 ??? question "Something's not working?"
     - **The link doesn't open the Meshtastic app.** Open the setup page on another screen (a computer, a friend's phone) and scan its QR code with your phone's camera instead.
     - **The setup page can't find my radio (USB).** Most often it's the cable: many only charge. Try the cable that came with the radio, or another one. Use Chrome or Edge, and make sure the radio is on.
-    - **It says the firmware is too old.** The radio needs updating first. *Updating from this site is coming soon*; meanwhile use the official [Meshtastic Web Flasher](https://flasher.meshtastic.org){ target=_blank }, then come back. Updating erases the radio, so do it before you join a squad.
+    - **It says the firmware is too old.** The radio needs updating first. Updating from this site is <span class="ef-soon">Coming soon</span>; meanwhile use the official [Meshtastic Web Flasher](https://flasher.meshtastic.org){ target=_blank }, then come back. Updating erases the radio, so do it before you join a squad.
     - More fixes: [Help](help.md#setting-it-up).
 
 ## 4. Test it { #test }

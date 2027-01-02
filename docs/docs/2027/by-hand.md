@@ -78,7 +78,7 @@ meshtastic --configure ef27.yaml
     - **`channel_url`**: your EF27 channel link with **your own squad** in it. Get it from the [squad step](squad.md).
     - **MQTT address, username and password**: the address and username are in [the settings](#every-value) below; the password is on the [setup page](/setup/).
 
-    Your node's name isn't in the file. Set that yourself.
+    Your radio's name isn't in the file. Set that yourself.
 
 ---
 
@@ -137,7 +137,7 @@ Firmware: 2.7 or newer; the EF build is 2.8.4. Delete the 2026 sample squad `chg
 
 `forest-chat` gets your position at about 90 m (300 ft, 19 bits): fine enough to tell small stages apart, so the EF Mesh app can estimate how busy each stage is (on each phone, from the radios it hears; nothing is sent), and never an exact pin.
 
-- **It's public.** Anyone with the `forest-chat` key (printed below) can see your node in an area about 90 by 65 m (300 by 215 ft), under your node's name. On the EF firmware that's every 30 minutes, day and night, so someone recording all weekend sees roughly where you camp too ([more](privacy.md#what-the-forest-chat-copy-is-plainly)).
+- **It's public.** Anyone with the `forest-chat` key (printed below) can see your radio in an area about 90 by 65 m (300 by 215 ft), under your radio's name. On the EF firmware that's every 30 minutes, day and night, so someone recording all weekend sees roughly where you camp too ([more](privacy.md#what-the-forest-chat-copy-is-plainly)).
 - **To stop it,** set forest-chat position to off (0), or turn off **Share with EF Mesh** on the setup page or in the app, which turns it off for you. (Turning off OK to MQTT alone only keeps you off our server.)
 - **On the EF firmware,** forest-chat gets a copy at about 90 m every 30 minutes, or sooner when you move into a different area, while your squad gets the exact one.
 - **On stock firmware,** only your first position channel (your squad) gets automatic updates, so forest-chat gets none, but it still answers anyone who asks at whatever precision it's set to: **keep it at 19 bits or off, never precise** (see [Firmware](#firmware)).
@@ -146,13 +146,13 @@ Firmware: 2.7 or newer; the EF build is 2.8.4. Delete the 2026 sample squad `chg
 
 ## Firmware
 
-You need firmware **2.7 or newer**. Older nodes may not send your position to your squad, and newer nodes may not hear you at all. We'll name the exact EF27 firmware version in May 2027.
+You need firmware **2.7 or newer**. Older radios may not send your position to your squad, and newer radios may not hear you at all. We'll name the exact EF27 firmware version in May 2027.
 
 ### The EF firmware (optional, recommended)
 
 Each year we build an EF version of the official firmware from the same source code, with two changes:
 
-- **The public channel never carries locations.** The event setting built into Meshtastic stops your node sending its location on the public channel, and stops it relaying anyone else's there.
+- **The public channel never carries locations.** The event setting built into Meshtastic stops your radio sending its location on the public channel, and stops it relaying anyone else's there.
 - **Your squad always gets your exact location**, wherever the squad sits in your channel list. That fixes the "Add puts the squad at the bottom" problem. Every other channel with position on also gets a copy, **at that channel's own precision**: every 30 minutes, or when you move into a different area, and never more than once every 15 minutes. These copies are position updates only, never text, and wait for a quiet moment on the air.
     - `forest-chat` never gets anything finer than about 90 m on the EF firmware, whatever it's set to.
     - The sample squad `chgme-squad` never gets a position at all, because its key is public.
@@ -161,7 +161,7 @@ Each year we build an EF version of the official firmware from the same source c
 Stock firmware works fine at EF too. Just keep your squad as the first channel with position on (the setup page checks this for you).
 
 !!! danger "On stock firmware, a channel set to precise sends your exact location"
-    The 90 m limit on `forest-chat` is a setting on your node, not a lock. On stock firmware, if `forest-chat`, `Weather` or channel 0 is set to **precise**, your node sends your exact location there whenever someone asks for it, and automatically if that channel is first in your list. Anyone can read those channels, and so can anyone with the public `chgme-squad` key.
+    The 90 m limit on `forest-chat` is a setting on your radio, not a lock. On stock firmware, if `forest-chat`, `Weather` or channel 0 is set to **precise**, your radio sends your exact location there whenever someone asks for it, and automatically if that channel is first in your list. Anyone can read those channels, and so can anyone with the public `chgme-squad` key.
 
     **If you followed the 2026 [Recommended Settings](../recommended-settings.md)**, they said **Precise Location: Enabled** for `forest-chat` and `Weather`. For 2027, change that: `forest-chat` to about 90 m (19 bits) or off, `Weather` off, and position off on `chgme-squad` (or delete it).
 
@@ -179,7 +179,7 @@ Optional: the [setup page](/setup/) (over USB, in Chrome or Edge) or the EF Mesh
 
 ## More for tinkerers
 
-- [Camp Nodes (2026)](../camp-nodes.md): a solar radio up high at your camp helps everyone nearby.
+- [Camp Radios (2026)](../camp-nodes.md): a solar radio up high at your camp helps everyone nearby.
 - [Advanced Options (2026)](../advanced.md) and the rest of the 2026 guide, under **Go deeper** in the menu.
 - [Privacy](privacy.md): what reaches the EF Mesh server, what it keeps, and how to opt out.
 

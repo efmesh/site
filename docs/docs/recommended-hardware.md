@@ -50,7 +50,7 @@ Links go straight to the store. We don't earn anything from them.
 
 ## Every radio we support { #every-radio-we-support }
 
-Any radio that runs Meshtastic works on the mesh. These are the ones the [EF Mesh Flasher](/flash/) and the setup page know by name, with our EF firmware built for each. We test each on a real radio before the festival:
+Any radio that runs Meshtastic works on the mesh. These are the ones the [EF Mesh Flasher](/flash/) and the setup page know by name, with our EF firmware built for each. We are testing each one on a real radio before the festival:
 
 | Radio | EF firmware |
 |:--|:--|

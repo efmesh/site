@@ -53,7 +53,7 @@ Open **Channels**. The first channel's name should be **blank**. (Your phone sho
 
 Tap your radio and look at the **firmware version**. You need **2.7 or newer**.
 
-**Fix:** update it from a computer in Chrome or Edge. *The [EF Mesh Flasher](/flash/) is coming soon*; meanwhile, the official [Meshtastic Web Flasher](https://flasher.meshtastic.org){ target=_blank } works for every radio. **On most radios, updating erases everything**: your squad, channels and name. Keep a friend's squad invite handy and re-join afterwards.
+**Fix:** update it from a computer in Chrome or Edge. The [EF Mesh Flasher](/flash/) is <span class="ef-soon">Coming soon</span>; meanwhile, the official [Meshtastic Web Flasher](https://flasher.meshtastic.org){ target=_blank } works for every radio. **On most radios, updating erases everything**: your squad, channels and name. Keep a friend's squad invite handy and re-join afterwards.
 
 ### Still nothing?
 
