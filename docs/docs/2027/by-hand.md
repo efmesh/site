@@ -48,7 +48,7 @@ Stock firmware 2.7 or newer is fine for all of them. [Firmware](#firmware) has t
 No QR codes, no setup page. Menu names differ a little between iPhone and Android; the list uses the usual ones.
 
 1. **Pair** your phone with your radio, as in Way 1.
-2. **LoRa first:** Region **United States**, preset **Medium Range - Fast** (row 2). The radio restarts.
+2. **LoRa first:** Region **United States**, preset **Medium Range - Fast**. The radio restarts.
 3. **Channels, in this order** ([the four channels](#the-four-channels)):
     - **Slot 0:** leave the name **blank** and the key as it is (`AQ==`). Don't type "Primary". Position off.
     - **Slot 1, your squad:** a name up to 11 letters (capitals matter), and a new random key: let the app make one. Position **on, precise**. If you join a friend's squad instead, type their name and key exactly, or scan their invite.
@@ -169,7 +169,7 @@ Stock firmware works fine at EF too. Just keep your squad as the first channel w
 
 ### Opting out of sharing
 
-Turn off **OK to MQTT** (row 10), turn off **MQTT** (row 11), and set `forest-chat` position to **off**. Nothing changes on the mesh: your squad, chat and map work the same. More on [Privacy](privacy.md#how-to-opt-out).
+Turn off **OK to MQTT**, turn off **MQTT**, and set `forest-chat` position to **off**. Nothing changes on the mesh: your squad, chat and map work the same. More on [Privacy](privacy.md#how-to-opt-out).
 
 ### Want it checked?
 
